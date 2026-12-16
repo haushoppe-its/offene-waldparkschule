@@ -2,8 +2,13 @@
 // Die neuesten Beiträge als Liste: Schildchen (Termin oder Stichwort), Titel, Kurzfassung und ein Link.
 import { beitraege, beitragPfad, datumIso, datumLang } from '../lib/inhalte';
 
-interface Props { anzahl: number }
-const liste = await beitraege(Math.min(Astro.props.anzahl, 5));
+interface Props {
+  anzahl: number;
+  /** Beitrag, der nicht in der Liste stehen soll (auf seiner eigenen Seite). */
+  ohne?: string;
+}
+const { anzahl, ohne } = Astro.props;
+const liste = (await beitraege()).filter((b) => b.id !== ohne).slice(0, Math.min(anzahl, 5));
 ---
 <ol class="beitraege">
   {liste.map((b) => {

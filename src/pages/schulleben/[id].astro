@@ -1,9 +1,12 @@
 ---
-// Ein Beitrag auf eigener Seite: Bühne mit Titel und Kurzfassung, darunter Text und Fotos, falls vorhanden.
+// Ein Beitrag auf eigener Seite: Bühne mit Titel und Kurzfassung, darunter Text und Fotos, falls vorhanden,
+// und die weiteren Beiträge.
 import { render } from 'astro:content';
 import Seite from '../../layouts/Seite.astro';
 import Buehne from '../../components/Buehne.astro';
 import Fotowand from '../../components/Fotowand.astro';
+import Beitraege from '../../components/Beitraege.astro';
+import Termine from '../../components/Termine.astro';
 import { beitraege, datumLang, type Beitrag } from '../../lib/inhalte';
 
 export async function getStaticPaths() {
@@ -28,4 +31,18 @@ const hatText = Boolean(b.body?.trim());
       </div>
     </section>
   )}
+
+  <section class="section" aria-labelledby="weitere-titel">
+    <div class="wrap haupt-neben">
+      <div class="haupt">
+        <div class="head"><h2 id="weitere-titel">Mehr aus dem Schulleben.</h2></div>
+        <Beitraege anzahl={3} ohne={b.id} />
+        <p class="linkreihe"><a class="link-arrow" href="/schulleben/#aktuelles">Alle Beiträge</a></p>
+      </div>
+      <aside class="neben" aria-labelledby="termine-titel">
+        <h2 class="titel-s" id="termine-titel">Termine.</h2>
+        <Termine anzahl={3} />
+      </aside>
+    </div>
+  </section>
 </Seite>
