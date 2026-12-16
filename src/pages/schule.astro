@@ -1,0 +1,83 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+import Fotowand from '../components/Fotowand.astro';
+import Marker from '../components/Marker.astro';
+import { tier } from '../lib/bilder';
+
+const tierreihe = [
+  ['fuchs', 'Der Fuchs'],
+  ['singvogel', 'Das Vögelchen'],
+  ['igel', 'Der Igel'],
+  ['eule', 'Die Eule'],
+  ['dachs', 'Der Frechdachs'],
+].map(([name, titel]) => ({ bild: tier(`${name}-klein`), titel }));
+---
+<Seite bereich="schule" beschreibung="Wie an der Waldparkschule gelernt wird: drei Niveaustufen, alle Abschlüsse, Lernbüro und Coaching, Ganztag ab Klasse 5.">
+  <Buehne tier="eule" ton="orange" titel="Unsere Schule."
+    satz="Eine Schule mit Ausblick – eine Schule mit Weitblick – für Schülerinnen und Schüler mit Durchblick."
+    knopf={['So lernen wir', '#lernen']} knopf2={['Unser Kollegium', '/kollegium/']} />
+
+  <section class="section" id="lernen" aria-labelledby="lernen-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="lernen-titel">So lernen wir <Marker>hier</Marker>.</h2>
+        <p class="lead">An der Waldparkschule wird auf drei Niveaustufen gearbeitet. Es kann der Hauptschulabschluss oder Realschulabschluss erworben werden. Zudem kann auf erweitertem Niveau gearbeitet werden. Hiermit ist ein Wechsel auf ein Gymnasium möglich. Über den Bildungsgang der Gemeinschaftsschule kann das Abitur erworben werden. Ein Aufstieg von einem zum anderen Leistungsniveau ist während der gesamten Schulzeit möglich.</p>
+      </div>
+      <ul class="features features-4">
+        <li class="feature"><h3>Lernbüro und Coaching</h3><p class="text">Jedes Kind hat im Lernbüro einen eigenen Arbeitsplatz. Ab Klasse 5 kommt jede Woche ein Coachinggespräch dazu.</p></li>
+        <li class="feature"><h3>Ganztag ab Klasse 5</h3><p class="text">An drei Nachmittagen lernen alle Kinder verbindlich in der Schule, an den beiden anderen gibt es freiwillige Angebote. In Klasse 5 beginnt der Tag gleitend zwischen 7.50 und 8.35 Uhr.</p></li>
+        <li class="feature"><h3>Sprachen und Profile</h3><p class="text">Ab Klassenstufe 6 wird an der Waldparkschule Französisch als zweite Fremdsprache angeboten. Ab Klasse 8 legen wir einen besonderen Schwerpunkt auf unsere Profilfächer „Naturwissenschaft und Technik“, „Spanisch“ sowie „Bildende Kunst“.</p></li>
+        <li class="feature"><h3>Gespräche mit Eltern</h3><p class="text">Neben den Zeugnissen erhalten Sie zweimal im Jahr eine Quartalsinformation. Jedes Halbjahr sprechen Kind, Eltern und Lehrkraft gemeinsam über die Lernentwicklung.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="rundgang" aria-labelledby="rundgang-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="rundgang-titel">Ein Rundgang.</h2>
+        <p class="lead">Im Lernbüro hat jedes Kind seinen eigenen Arbeitsplatz. Im Input-Raum wird gecoacht, und in der Aula treffen sich Lerngruppen im „Fuchsbau“.</p>
+      </div>
+      <Fotowand fotos={[
+        { datei: 'aula', alt: 'Die Aula mit dem Fuchsbau: ein großer hellgrüner Rahmen, darin rote und grüne Sitzpolster im Kreis', satz: 'Die Aula mit dem „Fuchsbau“' },
+        { datei: 'lernbuero', alt: 'Ein Arbeitsplatz im Lernbüro mit Stuhl, Regal und Ordnern vor der Tafel', satz: 'Das Lernbüro' },
+        { datei: 'inputraum', alt: 'Der Input-Raum mit Gruppentischen und einem Rollcontainer voller Ablagefächer', satz: 'Der Input-Raum' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section" id="tiere" aria-labelledby="tiere-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="tiere-titel">Unsere fünf Waldparktiere.</h2>
+        <p class="lead">Der Künstler Mehrdad Zaeri hat sie für uns gezeichnet, nach einem Workshop mit Kindern von Klasse 1 bis 10. Wofür jedes Tier steht, entdecken die Kinder selbst. Wir nehmen jedes Kind an, wie es ist.</p>
+      </div>
+      <ul class="tierreihe">
+        {tierreihe.map(({ bild, titel }) => (
+          <li><img class="tier" src={bild.src} width={bild.width} height={bild.height} alt="" loading="lazy"><h3>{titel}</h3></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="beruf" aria-labelledby="beruf-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="beruf-titel">Den Beruf im Blick.</h2>
+        <p class="lead">Ab Klasse 1 führt jedes Kind ein Portfolio über seine Leistungen und Erfolge. Ab Klasse 5 bereiten wir Schritt für Schritt auf Ausbildung und Studium vor.</p>
+        <Fotowand fotos={[
+          { datei: 'embl-mikroskop', alt: 'Ein Mädchen schaut im Labor durch ein Stereomikroskop', satz: 'Einblick in die Forschung am EMBL' },
+          { datei: 'embl-zebrafische', alt: 'Kleine Zebrafische in einem durchsichtigen Laborbecken', satz: 'Zebrafische im Labor' },
+        ]} />
+      </div>
+      <ul class="termine">
+        <li><span class="datum">Kl. 5</span><span class="text">Im Projekt „Neue Ufer“ geht es um soziales Miteinander, Technik und die eigene Lebensplanung.</span></li>
+        <li><span class="datum">Kl. 6</span><span class="text">Die Kinder besuchen die Kinderuni und nehmen am Girls’ and Boys’ Day teil.</span></li>
+        <li><span class="datum">Kl. 7</span><span class="text">Das Fach Wirtschaft, Berufs- und Studienorientierung beginnt, dazu das Modul „Ich kenne meine Stärken“.</span></li>
+        <li><span class="datum">Kl. 8</span><span class="text">Die Jugendlichen machen zwei Wochen Praktikum, besuchen das ABB-Ausbildungszentrum und erstellen im Berufsinformationszentrum ihr Begabungsprofil.</span></li>
+        <li><span class="datum">Kl. 9</span><span class="text">Eine weitere Woche Praktikum, die Berufsbörse an der Schule und die Sprechstunde der Agentur für Arbeit helfen bei der Wahl des Weges.</span></li>
+      </ul>
+    </div>
+  </section>
+</Seite>

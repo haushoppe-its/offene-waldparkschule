@@ -1,0 +1,1253 @@
+/* Bausteine der Website. Sie wissen nichts über Inhalte; was auf einer Seite steht, entscheidet die
+   Seite. Jeder Baustein steht in DESIGN_SYSTEM.md. Farben, Schriftfamilien, Schatten und
+   die Abstände zwischen Elementen kommen aus Tokens; Maße, die nur ein Baustein hat (Polster,
+   Mindesthöhe, eigene Schriftgröße), stehen an ihm.
+
+   Kein Baustein setzt einen äußeren Abstand (margin) und keiner einen Abstand zwischen Text-
+   elementen: Beides regelt das Abstandssystem in base.css. Bausteine regeln nur ihr Inneres:
+   Anordnung (gap), Polster (padding), Linien, Farben, Größen. Eine Klasse beschreibt genau einen
+   Baustein; zwei Bausteine auf einem Element gibt es nicht, nur Baustein plus Ton (.ton-*). */
+
+/* ---------- Töne ----------
+   Setzt Fläche und Schriftfarbe für .section-ton und .chip. */
+.ton-gruen {
+  --wps-ton: var(--wps-ton-gruen);
+}
+
+.ton-tuerkis {
+  --wps-ton: var(--wps-ton-tuerkis);
+}
+
+.ton-orange {
+  --wps-ton: var(--wps-ton-orange);
+}
+
+.ton-gelb {
+  --wps-ton: var(--wps-ton-gelb);
+}
+
+/* Grau: die Bühne des Igels. Rot ist keine Fläche; auf dem warmen Grau stehen der weiße Körper und
+   die rote Mütze. Gleich hell wie Grün und Türkis, Schrift schwarz. */
+.ton-grau {
+  --wps-ton: var(--wps-ton-grau);
+}
+
+/* ---------- Bereich ----------
+   Die Farbe des Bereichs steht nur auf der Bühne (Kopf und Einstieg) als Fläche. Darunter bleibt
+   alles weiß; die Farbe lebt in Details weiter: Striche über Spalten und Beiträgen, Kante der
+   Hinweise, Marker hinter einem Wort einer Überschrift. Rot (Igel) erscheint so nur als Linie. */
+body {
+  --wps-line-strong: var(--wps-bereich);
+}
+
+body[data-tier="fuchs"] {
+  --wps-bereich: var(--wps-ton-gruen);
+}
+
+body[data-tier="singvogel"] {
+  --wps-bereich: var(--wps-ton-tuerkis);
+}
+
+body[data-tier="eule"] {
+  --wps-bereich: var(--wps-ton-orange);
+}
+
+body[data-tier="dachs"] {
+  --wps-bereich: var(--wps-ton-gelb);
+}
+
+body[data-tier="igel"] {
+  --wps-bereich: var(--wps-ton-rot);
+}
+
+/* Marker: ein Wort einer Überschrift, mit Textmarker in der Farbe des Bereichs unterlegt, höchstens
+   eines je Überschrift, nur auf Weiß (nie auf der Bühne). Fünf Strichformen (marker/marker-1 bis -5,
+   erzeugt mit tools/marker-erzeugen.py), je ein einziger Zug, verschieden auf- und abgesetzt, das Ende fest lang über
+   das Wort hinaus. Welche Form ein Wort bekommt, folgt fest aus dem Wort (tools/seiten-erzeugen.py),
+   ohne Zufall beim Betrachten. Schwarz auf jedem Ton hält für große Schrift 3:1 (auf Rot 3,7:1,
+   sonst ab 6:1); der Hof (--wps-hof, base.css) hebt die Schrift zusätzlich ab. */
+.marker {
+  --marker-form: url("marker/marker-1.svg");
+  --marker-ende: url("marker/marker-1-ende.svg");
+  --marker-ende-breite: 0.55em; /* das Ende ist bei jedem Wort gleich lang */
+  position: relative;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.marker-2 {
+  --marker-form: url("marker/marker-2.svg");
+  --marker-ende: url("marker/marker-2-ende.svg");
+}
+
+.marker-3 {
+  --marker-form: url("marker/marker-3.svg");
+  --marker-ende: url("marker/marker-3-ende.svg");
+}
+
+.marker-4 {
+  --marker-form: url("marker/marker-4.svg");
+  --marker-ende: url("marker/marker-4-ende.svg");
+}
+
+.marker-5 {
+  --marker-form: url("marker/marker-5.svg");
+  --marker-ende: url("marker/marker-5-ende.svg");
+}
+
+/* Der Strich liegt unter der ganzen Überschrift, nicht nur unter seinem Wort: Sonst deckt das Ende
+   einen Punkt oder das nächste Wort zu, die rechts in seinen Strich ragen. */
+:has(> .marker) {
+  isolation: isolate;
+}
+
+/* Der Körper dehnt sich über das Wort, das Ende hängt mit fester Länge rechts darüber hinaus. */
+.marker::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.34em -0.4em 0.08em -0.14em;
+  background: var(--wps-bereich);
+  -webkit-mask-image: var(--marker-form), var(--marker-ende);
+  mask-image: var(--marker-form), var(--marker-ende);
+  -webkit-mask-position: left center, right center;
+  mask-position: left center, right center;
+  -webkit-mask-size: calc(100% - var(--marker-ende-breite) + 1px) 100%, var(--marker-ende-breite) 100%;
+  mask-size: calc(100% - var(--marker-ende-breite) + 1px) 100%, var(--marker-ende-breite) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transform: rotate(-1.2deg);
+}
+
+/* ---------- Tiere ----------
+   Freigestellte Zeichnungen, innen deckend weiß, Tusche kräftig schwarz, Mützen in ihrer Farbe
+   (tools/tiere-aufbereiten.py). Feste Höhe, die Breite folgt dem Tier; ist das Fenster schmaler,
+   wird das Tier kleiner statt beschnitten. */
+.tier {
+  width: auto; /* die Maße im HTML geben nur das Seitenverhältnis; die Höhe setzt der Baustein */
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* ---------- Knöpfe und Links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wps-space-2);
+  min-height: 48px;
+  padding: 0 26px;
+  border: 2px solid var(--wps-primary);
+  background: var(--wps-primary);
+  color: var(--wps-on-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--wps-primary-strong);
+  background: var(--wps-primary-strong);
+}
+
+.btn-secondary {
+  border-color: var(--wps-auf-ton);
+  background: transparent;
+  color: var(--wps-auf-ton);
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--wps-auf-ton) 10%, transparent);
+}
+
+/* Höchstens ein .btn und ein .btn-secondary nebeneinander; schmal untereinander in voller Breite. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wps-space-3);
+}
+
+@media (width < 480px) {
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Weiterführender Link mit Pfeil. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wps-space-2);
+  min-height: var(--wps-touch);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-arrow::after {
+  content: "→";
+  transition: transform 0.15s ease;
+}
+
+.link-arrow:hover::after {
+  transform: translateX(3px);
+}
+
+/* Mehrere weiterführende Links nebeneinander, am Ende eines Abschnitts. */
+.linkreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--wps-space-4);
+}
+
+/* Kurze Auszeichnung: Kategorie, Zustand. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 30px;
+  padding: 0 14px;
+  background: var(--wps-ton);
+  color: var(--wps-auf-ton);
+  font-size: var(--wps-text-label);
+  font-weight: 600;
+}
+
+/* Datum oder Kennzeichen im Akzent. */
+.chip-akzent {
+  background: var(--wps-accent);
+  color: var(--wps-on-accent);
+}
+
+/* ---------- Kopf ----------
+   Klebt oben: Er steht zuerst an seinem Platz und bleibt beim Scrollen am oberen Rand, auf jedem
+   Gerät, damit man jederzeit die Seite wechseln kann. Sobald gescrollt ist, setzt kopf.js
+   .gescrollt, und ein Schatten trennt ihn vom Inhalt. */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: box-shadow 0.2s ease;
+}
+
+.kopf:not(.section-ton) {
+  background: var(--wps-page);
+}
+
+.kopf.gescrollt {
+  box-shadow: var(--wps-shadow-kopf);
+}
+
+/* ---------- Kopfzeile ----------
+   Das Tier der Seite mit dem Namen und genau eine Navigation mit den fünf Bereichen. Breit steht
+   sie rechts in einer Zeile; schmal öffnet der Knopf „Menü“ rechts oben dieselbe Liste
+   untereinander (kopf.js). Ohne JavaScript steht die Liste schmal immer offen da. */
+.site-head-inner {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wps-space-2) var(--wps-space-4);
+  padding-block: var(--wps-kopf-polster);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wps-space-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.wordmark:hover {
+  color: inherit;
+}
+
+/* Das Zeichen ist das Tier der Seite, dasselbe wie auf der Bühne. Feste Höhe, die Breite folgt dem
+   Tier, damit zwischen Tier und Name kein leerer Raum bleibt. Schmal etwas kleiner. */
+.wordmark img {
+  width: auto;
+  height: var(--wps-kopf-tier);
+}
+
+.wordmark-name {
+  font-family: var(--wps-font-heading);
+  font-size: clamp(1.15rem, 5.5vw, 1.55rem);
+  line-height: 1;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--wps-space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--wps-touch);
+  padding: 0 14px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: color-mix(in srgb, var(--wps-ink) 8%, transparent);
+}
+
+.site-nav a[aria-current] {
+  font-weight: 600;
+}
+
+/* Der Strich unter dem aktiven Bereich ist ein eigenes Element, damit er beim Seitenwechsel zum
+   neuen Bereich rutschen kann (seitenwechsel.css). */
+.nav-text {
+  position: relative;
+}
+
+.nav-strich {
+  position: absolute;
+  inset: auto 0 -0.4em;
+  height: 2px;
+  background: currentColor;
+}
+
+.menu-knopf {
+  display: none;
+}
+
+@media (width < 900px) {
+  /* Name links, Menü-Knopf rechts in einer festen Zeile; die offene Liste darunter über die
+     ganze Breite. Wird es eng, schrumpft der Name, nie rutscht der Knopf in eine zweite Zeile. */
+  .site-head-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--wps-space-3);
+  }
+
+  .wordmark {
+    min-width: 0;
+  }
+
+  .wordmark-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-knopf {
+    justify-self: end;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .site-nav li + li {
+    border-top: 1px solid var(--wps-line);
+  }
+
+  .site-nav a {
+    min-height: 52px;
+    padding: 0;
+    font-size: 1.1rem;
+  }
+
+  .site-nav a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .js .menu-knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wps-space-2);
+    min-height: var(--wps-touch);
+    padding: 0 14px;
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Drei Striche aus Rahmen und Schatten, ohne Bilddatei. */
+  .js .menu-knopf::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -6px currentColor, 0 6px currentColor;
+  }
+
+  .js .menu-knopf[aria-expanded="true"]::before {
+    box-shadow: none;
+  }
+
+  .js .site-nav:not(.offen) {
+    display: none;
+  }
+}
+
+/* ---------- Bühne ----------
+   Der große Einstieg einer Seite auf dem Ton ihres Tiers: plakatgroßer Titel, ein Satz, Aktionen,
+   daneben groß das Tier. Fest so hoch wie --wps-buehne-hoehe, auf jeder Seite gleich, egal wie viel
+   Text darin steht; der Titel wächst mit Breite und Höhe des Fensters, damit er hineinpasst. Das
+   Tier steht unten über die Kante ins Weiß und rechts über den Inhaltsrand, nie über den
+   Fensterrand. Schmal steht der Text oben und das Tier kleiner unten rechts. */
+.hero {
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero-inner {
+  position: relative;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0 var(--wps-space-4);
+  height: var(--wps-buehne-hoehe);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 0;
+  align-self: center;
+  min-width: 0;
+  padding-block: var(--wps-space-4);
+}
+
+.hero h1 {
+  max-width: 9ch;
+  min-width: min-content;
+  font-size: var(--wps-text-display);
+  line-height: var(--wps-leading-display);
+}
+
+.hero-tier {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 1 auto;
+  max-width: 50%;
+  margin-left: auto;
+  margin-right: calc(-1 * var(--wps-bleed));
+  margin-bottom: calc(-1 * var(--wps-tier-ueberhang));
+  padding-top: var(--wps-space-4);
+}
+
+.hero-tier img {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--wps-buehne-hoehe) - var(--wps-space-4) + var(--wps-tier-ueberhang));
+}
+
+@media (width < 600px) {
+  .hero-inner {
+    flex-direction: column;
+  }
+
+  .hero-text {
+    align-self: stretch;
+  }
+
+  .hero .actions .btn {
+    flex: 0 0 auto;
+  }
+
+  .hero-tier {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * var(--wps-tier-ueberhang));
+    max-width: 62%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-tier img {
+    height: calc(var(--wps-buehne-hoehe) * 0.42 + var(--wps-tier-ueberhang));
+  }
+}
+
+/* Sehr schmale Telefone: Knöpfe brechen in zwei Zeilen, das Tier wird kleiner. */
+@media (width < 360px) {
+  .hero-tier img {
+    height: calc(var(--wps-buehne-hoehe) * 0.3 + var(--wps-tier-ueberhang));
+  }
+}
+
+/* ---------- Zweispalter ----------
+   Zwei gleich breite Spalten, oben bündig; schmal untereinander. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wps-space-5) clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+@media (width >= 900px) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Haupt- und Nebenspalte ----------
+   Hauptspalte breit, Nebenspalte schmal; schmal untereinander. */
+.haupt-neben {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wps-space-6) clamp(32px, 6vw, 112px);
+  align-items: start;
+}
+
+@media (width >= 1000px) {
+  .haupt-neben {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Kopf einer Sektion ----------
+   Überschrift und ein Satz. Titel brechen früh um und stehen als Block. */
+.head h2 {
+  max-width: var(--wps-heading-measure);
+  min-width: min-content;
+}
+
+/* Zweiter Titel neben einem größeren, etwa die Termine neben den Beiträgen. */
+.titel-s {
+  font-size: var(--wps-text-h2-s);
+  line-height: 1;
+}
+
+/* ---------- Raster ----------
+   Alle Raster haben dieselben Stufen: schmal eine Spalte, ab 600 px zwei, ab 1000 px die volle
+   Zahl. Feste Spaltenzahlen, damit nie ein Eintrag allein in der letzten Reihe steht. */
+.features,
+.tierreihe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wps-space-5) var(--wps-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 600px) {
+  .features-2,
+  .features-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features-3,
+  .tierreihe {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1000px) {
+  .features-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tierreihe {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Merkmal: Strich, Titel, kurzer Text, optional ein Link. */
+.feature {
+  padding-top: var(--wps-space-3);
+  border-top: var(--wps-strich) solid var(--wps-line-strong);
+}
+
+/* Tierreihe: Tier und Name, mittig. */
+.tierreihe li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.4;
+  color: var(--wps-ink-muted);
+}
+
+.tierreihe img {
+  height: clamp(150px, 16vw, 220px);
+}
+
+.tierreihe h3 {
+  color: var(--wps-auf-ton);
+}
+
+/* ---------- Register und Karten ----------
+   Ein Verzeichnis von Personen. Jede Person steht auf einer Karte: Anrede klein, Name groß in der
+   Handschrift, darunter Aufgabe und Kontakt, wenn es sie gibt. Karten zeigen nie ein Foto. Das
+   Register ordnet viele Karten unter große Anfangsbuchstaben; ab 760 px steht der Buchstabe links
+   neben seinen Karten. */
+.register {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-5);
+}
+
+.register-gruppe {
+  display: grid;
+  gap: var(--wps-space-3);
+  padding-top: var(--wps-space-3);
+  border-top: 1px solid var(--wps-line);
+}
+
+@media (width >= 760px) {
+  .register-gruppe {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.register-marke {
+  font-size: var(--wps-text-h2-s);
+  line-height: 1;
+}
+
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: var(--wps-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-1);
+  padding: var(--wps-space-3);
+  border-top: 6px solid var(--wps-bereich);
+  background: var(--wps-surface);
+  box-shadow: var(--wps-shadow);
+}
+
+.karte-anrede,
+.karte-rolle {
+  font-size: var(--wps-text-small);
+  color: var(--wps-ink-muted);
+}
+
+.karte-name {
+  font-family: var(--wps-font-heading);
+  font-size: var(--wps-text-h3);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Bild mit Unterschrift ----------
+   Ein Foto (img direkt) oder ein Tier auf einer Tonfläche (.figur-flaeche). */
+.figur > img,
+.figur-flaeche {
+  width: 100%;
+  box-shadow: var(--wps-shadow);
+}
+
+.figur-flaeche {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: end center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: var(--wps-space-4) var(--wps-space-4) 0;
+  background: var(--wps-ton);
+}
+
+.figur-flaeche img {
+  height: 100%;
+  min-height: 0;
+}
+
+.caption {
+  font-size: var(--wps-text-caption);
+  line-height: 1.5;
+  color: var(--wps-ink-muted);
+}
+
+/* ---------- Fotowand ----------
+   Ein bis drei Fotos, locker an die Wand geklebt: weißer Papierrand, leicht schief, je zwei Streifen
+   Klebeband an den oberen Ecken, darunter ein Satz in Handschrift. Die Anordnung folgt aus der Zahl
+   der Fotos; jedes Foto bleibt ganz (nie beschnitten). Unter 600 px stehen sie untereinander, im
+   Wechsel etwas nach links und rechts gerückt. */
+.fotowand {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--wps-space-5) 0;
+  padding: var(--wps-space-3) var(--wps-space-3) 0; /* Platz für die Klebestreifen über den Ecken */
+  list-style: none;
+}
+
+.foto {
+  --foto-drehung: -2deg;
+  /* Länge und Neigung jedes Klebestreifens: kein Streifen gleicht einem anderen derselben Wand. */
+  --band-links: 72px;
+  --band-rechts: 60px;
+  --band-winkel-links: -38deg;
+  --band-winkel-rechts: 33deg;
+  --band-mass: 1; /* am Telefon kleiner */
+  position: relative;
+  grid-column: 1 / 12;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 10px 0;
+  background: var(--wps-white);
+  box-shadow: var(--wps-shadow-foto);
+  rotate: var(--foto-drehung);
+}
+
+/* Ein Foto füllt seine Spalten, wird aber nie höher als --wps-foto-hoehe: Ein Hochformat steht dann
+   schmaler da, ganz und unbeschnitten, und der Papierrand schrumpft mit (fit-content). */
+.foto img {
+  width: auto;
+  max-height: var(--wps-foto-hoehe);
+}
+
+/* Das ganze Foto ist der Link zur großen Ansicht (fotowand.js); ohne JavaScript öffnet er das Bild. */
+.foto-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.foto figcaption {
+  width: 0; /* die Unterschrift bricht in der Breite des Fotos um, statt den Rand zu verbreitern */
+  min-width: 100%;
+  padding: 6px 4px 8px;
+  font-family: var(--wps-font-heading);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--wps-ink-muted);
+}
+
+/* Klebeband: ein Streifen quer über jede obere Ecke, mit gerissenen Enden. */
+.foto::before,
+.foto::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: calc(34px * var(--band-mass));
+  background: var(--wps-klebeband);
+  -webkit-mask: url("klebeband.svg") center / 100% 100% no-repeat;
+  mask: url("klebeband.svg") center / 100% 100% no-repeat;
+}
+
+.foto::before {
+  left: 0;
+  width: calc(var(--band-links) * var(--band-mass));
+  translate: -38% -40%;
+  rotate: var(--band-winkel-links);
+}
+
+.foto::after {
+  right: 0;
+  width: calc(var(--band-rechts) * var(--band-mass));
+  translate: 38% -40%;
+  rotate: var(--band-winkel-rechts);
+}
+
+.foto:nth-child(2) {
+  --foto-drehung: 2.5deg;
+  --band-links: 64px;
+  --band-rechts: 78px;
+  --band-winkel-links: -31deg;
+  --band-winkel-rechts: 41deg;
+  z-index: 1; /* das spätere Foto liegt oben */
+  grid-column: 2 / 13;
+  justify-self: end;
+}
+
+.foto:nth-child(3) {
+  --foto-drehung: -1deg;
+  --band-links: 56px;
+  --band-rechts: 68px;
+  --band-winkel-links: -44deg;
+  --band-winkel-rechts: 29deg;
+  z-index: 2;
+  justify-self: end;
+}
+
+@media (width < 600px) {
+  .foto {
+    --band-mass: 0.8;
+  }
+}
+
+@media (width >= 600px) {
+  /* Ein Foto: allein, etwas aus der Mitte. */
+  .foto:only-child {
+    grid-column: 3 / 11;
+  }
+
+  /* Zwei Fotos: nebeneinander, das zweite tiefer und über die Kante des ersten. */
+  .fotowand:has(> :nth-child(2):last-child) > :nth-child(1) {
+    grid-column: 1 / 8;
+    grid-row: 1;
+  }
+
+  .fotowand:has(> :nth-child(2):last-child) > :nth-child(2) {
+    grid-column: 7 / 13;
+    grid-row: 1;
+    translate: 0 18%;
+  }
+
+  .fotowand:has(> :nth-child(2):last-child) {
+    padding-bottom: 8%; /* das tiefere Foto bleibt in der Sektion */
+  }
+
+  /* Drei Fotos: ein großes links, zwei kleinere rechts, übereinander versetzt. */
+  .fotowand:has(> :nth-child(3)) > :nth-child(1) {
+    grid-column: 1 / 8;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .fotowand:has(> :nth-child(3)) > :nth-child(2) {
+    grid-column: 7 / 12;
+    grid-row: 1;
+  }
+
+  .fotowand:has(> :nth-child(3)) > :nth-child(3) {
+    grid-column: 8 / 13;
+    grid-row: 2;
+  }
+}
+
+/* Lightbox: ein Foto der Wand groß über der Seite (fotowand.js), auf dunklem Grund, mit Schließen
+   oben rechts und Blättern links und rechts. */
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: var(--wps-space-6) var(--wps-gutter);
+  border: 0;
+  background: var(--wps-lightbox-grund); /* die Box füllt das Fenster; ::backdrop erbt keine Tokens */
+  color: var(--wps-white);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+/* Die Seite dahinter scrollt nicht mit. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-bild {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wps-space-2);
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-bild img {
+  min-height: 0;
+  max-height: calc(100dvh - 2 * var(--wps-space-6) - 3rem);
+  width: auto;
+  box-shadow: var(--wps-shadow);
+}
+
+.lightbox-bild figcaption {
+  font-family: var(--wps-font-heading);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.lightbox-zaehler {
+  position: absolute;
+  top: var(--wps-space-3);
+  left: var(--wps-gutter);
+  font-size: var(--wps-text-small);
+}
+
+.lightbox-knopf {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--wps-touch);
+  height: var(--wps-touch);
+  border: 0;
+  background: var(--wps-white);
+  color: var(--wps-ink);
+  cursor: pointer;
+}
+
+.lightbox-knopf:hover {
+  background: var(--wps-surface-muted);
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--wps-white);
+}
+
+.lightbox-zu {
+  top: var(--wps-space-3);
+  right: var(--wps-gutter);
+}
+
+.lightbox-zurueck,
+.lightbox-weiter {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lightbox-zurueck {
+  left: var(--wps-space-2);
+}
+
+.lightbox-weiter {
+  right: var(--wps-space-2);
+}
+
+.lightbox.einzeln :is(.lightbox-zurueck, .lightbox-weiter) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightbox-auf 180ms ease-out;
+  }
+}
+
+@keyframes lightbox-auf {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* ---------- Beiträge ----------
+   Datum als Chip, Titel als Link, zwei Sätze, Weiterlesen. Striche trennen die Beiträge. */
+.beitraege {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.beitraege > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: var(--wps-space-4);
+  border-top: var(--wps-strich) solid var(--wps-line-strong);
+}
+
+.beitraege > li:last-child {
+  border-bottom: var(--wps-strich) solid var(--wps-line-strong);
+}
+
+.beitraege h3 {
+  font-size: var(--wps-text-h3-l);
+}
+
+.beitraege h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.beitraege h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.beitraege .text {
+  max-width: 56ch;
+}
+
+/* ---------- Termine ----------
+   Kurze Liste: links Datum oder Uhrzeit in Handschrift, rechts ein Satz; die Sätze stehen bündig. */
+.termine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.termine li {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: var(--wps-space-3);
+  align-items: baseline;
+}
+
+.termine .datum {
+  font-family: var(--wps-font-heading);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+/* ---------- Angaben ----------
+   Kleine Blöcke mit Titel und zwei, drei Zeilen: Anschrift, Telefon, Zeiten. In der kleinen
+   Textgröße, damit eine Mailadresse in eine Spalte passt; Links brechen nie um. */
+.angaben {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: var(--wps-space-4);
+  font-size: var(--wps-text-small);
+  font-style: normal;
+}
+
+.angaben h3 {
+  font-size: 1.5rem;
+}
+
+.angaben a {
+  white-space: nowrap;
+}
+
+/* ---------- Hinweis ----------
+   Ein weißer Kasten für das, was niemand übersehen soll, mit Kante in der Farbe des Bereichs.
+   Ersetzt jedes Popup. Der dringende Hinweis trägt die Kante im Akzent. */
+.hinweis {
+  padding: clamp(24px, 4vw, 40px);
+  border-left: 6px solid var(--wps-bereich);
+  background: var(--wps-surface);
+  box-shadow: var(--wps-shadow);
+  color: var(--wps-ink);
+}
+
+.hinweis-dringend {
+  border-left-color: var(--wps-accent);
+}
+
+/* ---------- Aufklapper ----------
+   Frage und Antwort. Linien oben und unten; aufeinanderfolgende teilen sich eine Linie. Gleicher
+   name macht eine Gruppe, in der nur eine Antwort offen ist. */
+.aufklapper {
+  border-top: 1px solid var(--wps-line);
+}
+
+.aufklapper:not(:has(+ .aufklapper)) {
+  border-bottom: 1px solid var(--wps-line);
+}
+
+/* Fragen einer Gruppe stehen ohne Abstand untereinander. */
+.aufklapper + .aufklapper {
+  margin-block-start: 0;
+}
+
+.aufklapper summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wps-space-3);
+  padding-block: var(--wps-space-3);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.aufklapper summary::-webkit-details-marker {
+  display: none;
+}
+
+.aufklapper summary::after {
+  content: "+";
+  flex: none;
+  width: 1ch;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.aufklapper[open] summary::after {
+  content: "–";
+}
+
+.aufklapper-inhalt {
+  max-width: var(--wps-width-read);
+  padding-bottom: var(--wps-space-4);
+  color: var(--wps-ink-muted);
+}
+
+/* ---------- Formular ----------
+   Weiße Fläche, Beschriftung über dem Feld. */
+.formular {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-3);
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--wps-line);
+  background: var(--wps-surface);
+  color: var(--wps-ink);
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-2);
+  font-size: var(--wps-text-small);
+  font-weight: 600;
+}
+
+.feld input,
+.feld select,
+.feld textarea {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--wps-ink-muted);
+  background: var(--wps-surface);
+  color: var(--wps-ink);
+  font: inherit;
+  font-size: var(--wps-text-body);
+  font-weight: 400;
+}
+
+.feld textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.feld input:focus-visible,
+.feld select:focus-visible,
+.feld textarea:focus-visible {
+  outline: 2px solid var(--wps-ink);
+  outline-offset: -1px;
+}
+
+.feld-hinweis {
+  font-size: var(--wps-text-caption);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--wps-ink-muted);
+}
+
+.feld-fehler {
+  font-size: var(--wps-text-caption);
+  color: var(--wps-error);
+}
+
+.feld:has(.feld-fehler) :is(input, textarea, select) {
+  border-color: var(--wps-error);
+}
+
+.auswahl {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wps-space-2);
+  min-height: var(--wps-touch);
+  font-size: var(--wps-text-small);
+  cursor: pointer;
+}
+
+.auswahl input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--wps-ink);
+}
+
+/* ---------- Fuß ----------
+   Linkspalten auf Hellgrau, darunter eine ruhige Zeile mit Rechtlichem. */
+.site-footer {
+  background: var(--wps-surface-soft);
+}
+
+.fuss-spalten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wps-space-5) var(--wps-space-4);
+  padding-block: var(--wps-space-5);
+}
+
+/* Die Spalten des Fußes: je ein Bereich und zuletzt die Zugänge IServ und Untis, ab 760 px alle
+   fünf in einer Reihe. */
+@media (width >= 760px) {
+  .fuss-spalten {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.fuss-spalten h2 {
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+.fuss-spalten > * > h2 + * {
+  margin-block-start: var(--wps-space-2);
+}
+
+.fuss-spalten ul {
+  padding: 0;
+  list-style: none;
+}
+
+.fuss-spalten a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--wps-ink-muted);
+}
+
+.fuss-spalten a:hover {
+  color: var(--wps-ink);
+}
+
+/* Zugänge: die farbigen Schriftzüge von IServ und Untis, so wie Eltern und Kinder sie kennen. Die
+   Logos bleiben unverändert (Vorgabe der Hersteller); die Höhen gleichen ihre Schrift einander an. */
+.fuss-zugaenge ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-2);
+}
+
+.fuss-zugaenge a {
+  gap: var(--wps-space-2);
+  min-height: var(--wps-touch);
+  color: var(--wps-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fuss-zugaenge img {
+  width: auto;
+  height: 32px;
+}
+
+.fuss-zugaenge img[src$="untis.svg"] {
+  height: 28px;
+}
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wps-space-2) var(--wps-space-3);
+  padding: var(--wps-space-4) var(--wps-gutter) var(--wps-space-5);
+  border-top: 1px solid var(--wps-line);
+  font-size: var(--wps-text-small);
+  color: var(--wps-ink-muted);
+}
+
+.site-foot a {
+  color: inherit;
+}

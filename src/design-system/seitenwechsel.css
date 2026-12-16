@@ -1,0 +1,78 @@
+/* Seitenwechsel: Ein Klick auf einen Link der Website animiert den Wechsel (View Transitions zwischen
+   Dokumenten, ohne Router). Chrome und Safari animieren, andere Browser wechseln einfach.
+   - Die Seite blendet weich über, auch Farbe und Text der Bühne.
+   - Das Tier der Bühne fliegt nach rechts hinaus, das neue kommt von rechts an seinen Platz.
+     Gerade Bewegung, kein Federn, kein Wackeln. Jedes Tier trägt einen eigenen Namen; dasselbe
+     Tier auf beiden Seiten bleibt einfach stehen.
+   - Alles folgt derselben Kurve: erst langsam, dann schnell, am Ende sanft abgebremst.
+   - Das kleine Tier im Kopf blendet mit der Seite über.
+   - Der Strich unter dem aktiven Bereich rutscht ruhig zum neuen Bereich.
+   Jeder Name kommt auf einer Seite genau einmal vor, sonst bricht der Übergang ab.
+   Bei reduzierter Bewegung gibt es keinen Übergang. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Erst langsam, dann schnell, am Ende sanft abgebremst. */
+  :root {
+    --seitenwechsel-kurve: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .nav-strich {
+    view-transition-name: nav-strich;
+  }
+
+  .hero-tier img {
+    view-transition-class: buehnen-tier;
+  }
+
+  body[data-tier="fuchs"] .hero-tier img { view-transition-name: buehne-fuchs; }
+  body[data-tier="singvogel"] .hero-tier img { view-transition-name: buehne-singvogel; }
+  body[data-tier="eule"] .hero-tier img { view-transition-name: buehne-eule; }
+  body[data-tier="dachs"] .hero-tier img { view-transition-name: buehne-dachs; }
+  body[data-tier="igel"] .hero-tier img { view-transition-name: buehne-igel; }
+
+  /* Weiche Überblendung der ganzen Seite. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--seitenwechsel-kurve);
+  }
+
+  /* Der Strich unter dem aktiven Bereich wandert ruhig. */
+  ::view-transition-group(nav-strich) {
+    animation-duration: 340ms;
+    animation-timing-function: var(--seitenwechsel-kurve);
+  }
+
+  ::view-transition-old(nav-strich) {
+    display: none;
+  }
+
+  ::view-transition-new(nav-strich) {
+    animation: none;
+  }
+
+  /* Tiere: das alte fliegt nach rechts hinaus, das neue kommt von rechts herein. */
+  ::view-transition-old(*.buehnen-tier):only-child {
+    animation: tier-hinaus 380ms var(--seitenwechsel-kurve) both;
+  }
+
+  ::view-transition-new(*.buehnen-tier):only-child {
+    animation: tier-herein 460ms var(--seitenwechsel-kurve) 140ms both;
+  }
+
+  @keyframes tier-hinaus {
+    to {
+      transform: translateX(100vw);
+    }
+  }
+
+  @keyframes tier-herein {
+    from {
+      transform: translateX(100vw);
+    }
+  }
+}

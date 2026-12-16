@@ -1,0 +1,19 @@
+---
+// Ein bis drei Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js),
+// ohne JavaScript das Foto selbst.
+import { foto } from '../lib/bilder';
+
+interface Props {
+  fotos: { datei: string; alt: string; satz: string }[];
+}
+const { fotos } = Astro.props;
+if (fotos.length < 1 || fotos.length > 3) throw new Error('Eine Fotowand zeigt ein bis drei Fotos.');
+---
+<div class="fotowand">
+  {fotos.map(({ datei, alt, satz }) => {
+    const bild = foto(datei);
+    return (
+      <figure class="foto"><a class="foto-link" href={bild.src}><img src={bild.src} width={bild.width} height={bild.height} alt={alt} loading="lazy"></a><figcaption>{satz}</figcaption></figure>
+    );
+  })}
+</div>

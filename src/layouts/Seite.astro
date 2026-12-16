@@ -1,0 +1,65 @@
+---
+// Rahmen jeder Seite: Kopf mit dem Tier des Bereichs und genau einer Navigation, Inhalt, Fuß.
+// Eine Unterseite (unterseite) markiert ihren Bereich in der Navigation mit aria-current="true".
+import '../design-system/waldpark.css';
+import kopfSkript from '../design-system/kopf.js?url';
+import fotowandSkript from '../design-system/fotowand.js?url';
+import Fuss from '../components/Fuss.astro';
+import { tier } from '../lib/bilder';
+import { BEREICHE, bereich, type Bereich } from '../lib/seiten';
+
+interface Props {
+  bereich: Bereich;
+  beschreibung: string;
+  titel?: string;
+  unterseite?: boolean;
+}
+
+const { bereich: id, beschreibung, titel, unterseite = false } = Astro.props;
+const b = bereich(id);
+const seitentitel = id === 'start' && !unterseite
+  ? 'Waldparkschule Heidelberg | Mehr als Schule'
+  : `${titel ?? b.titel} | Waldparkschule Heidelberg`;
+const zeichen = tier(`${b.tier}-zeichen`);
+const markierung = (eintrag: Bereich) => (eintrag !== id ? undefined : unterseite ? 'true' : 'page');
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content={beschreibung}>
+<title>{seitentitel}</title>
+<link rel="icon" href={zeichen.src}>
+<link rel="expect" href="#buehnen-tier" blocking="render">
+</head>
+<body data-tier={b.tier}>
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
+
+<header class={`kopf section-ton ton-${b.ton}`}>
+  <div class="wrap site-head-inner">
+    <a class="wordmark" href="/">
+      <img class="tier" src={zeichen.src} width={zeichen.width} height={zeichen.height} alt="">
+      <span class="wordmark-name">Waldparkschule</span>
+    </a>
+    <button class="menu-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation"><span class="menu-text">Menü</span></button>
+    <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
+      <ul>
+        {BEREICHE.map((e) => (
+          <li><a href={e.pfad} aria-current={markierung(e.id)}><span class="nav-text">{e.titel}{markierung(e.id) && <span class="nav-strich" aria-hidden="true"></span>}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <script is:inline src={kopfSkript}></script>
+  </div>
+</header>
+
+<main id="inhalt">
+<slot />
+</main>
+
+<Fuss />
+<script is:inline src={fotowandSkript} defer></script>
+</body>
+</html>

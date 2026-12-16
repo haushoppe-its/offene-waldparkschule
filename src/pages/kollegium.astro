@@ -1,0 +1,71 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+import Fotowand from '../components/Fotowand.astro';
+import Marker from '../components/Marker.astro';
+import Karten from '../components/Karten.astro';
+import kollegium from '../data/kollegium.json';
+
+type Person = { anrede: string; name: string; rolle?: string; email?: string };
+
+// Alphabetisch nach Nachnamen, Umlaute wie ihr Grundbuchstabe (Röhr vor Rosenberger).
+const schluessel = (p: Person) => p.name.toLowerCase().replace(/[äöüß]/g, (z) => ({ ä: 'a', ö: 'o', ü: 'u', ß: 's' })[z] ?? z);
+const register = new Map<string, Person[]>();
+for (const p of [...(kollegium.lehrkraefte as Person[])].sort((a, b) => (schluessel(a) < schluessel(b) ? -1 : 1))) {
+  const buchstabe = schluessel(p)[0].toUpperCase();
+  register.set(buchstabe, [...(register.get(buchstabe) ?? []), p]);
+}
+---
+<Seite bereich="schule" unterseite titel="Unser Kollegium" beschreibung="Das Kollegium der Waldparkschule: Schulleitung, Verwaltung, Lehrerinnen und Lehrer, Schulsozialarbeit und Beratung.">
+  <Buehne tier="eule" ton="orange" titel="Unser Kollegium."
+    satz="Es ist uns an der Waldparkschule wichtig, alle Kinder und Jugendlichen zu fördern und zu fordern."
+    knopf={['Schulleitung', '#leitung']} knopf2={['Lehrerinnen und Lehrer', '#lehrkraefte']} />
+
+  <section class="section" id="team" aria-labelledby="team-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="team-titel">Wir sind die <Marker>Waldparkschule</Marker>.</h2>
+        <p class="lead">Es ist unser Ziel, die Talente der jungen Menschen zu entwickeln und Schwächen aufzuarbeiten. Hierzu arbeiten wir in multiprofessionellen Teams. An unserer Schule unterrichten Pädagogen aus dem Förder-, Grund-, Haupt-, Real- und Gymnasialbereich.</p>
+      </div>
+      <Fotowand fotos={[
+        { datei: 'kollegium', alt: 'Das Kollegium der Waldparkschule, rund sechzig Frauen und Männer, steht und sitzt gemeinsam auf breiten Stufen in der Schule', satz: 'Unser Kollegium' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section" id="leitung" aria-labelledby="leitung-titel">
+    <div class="wrap">
+      <div class="head"><h2 id="leitung-titel">Schulleitung und Verwaltung.</h2></div>
+      <Karten personen={kollegium.leitung} />
+    </div>
+  </section>
+
+  <section class="section" id="lehrkraefte" aria-labelledby="lehrkraefte-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="lehrkraefte-titel">Unsere Lehrerinnen und Lehrer.</h2>
+        <p class="lead">Alle, die an der Waldparkschule unterrichten, von A bis Z.</p>
+        <p class="hinweis">Entwurf: Die Namen stammen von unserer bisherigen Website. Die Schule bringt die Liste auf den aktuellen Stand und ergänzt die E-Mail-Adressen.</p>
+      </div>
+      <div class="register">
+        {[...register].map(([buchstabe, personen]) => (
+          <div class="register-gruppe">
+            <h3 class="register-marke">{buchstabe}</h3>
+            <Karten personen={personen} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="begleitung" aria-labelledby="begleitung-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="begleitung-titel">Begleitung und Beratung.</h2>
+        <p class="lead">Jede Person an unserer Schule erfährt einen wertschätzenden Umgang und hat das Anrecht auf eine umfassende Begleitung und Verstärkung bei den eigenen Lernprozessen.</p>
+      </div>
+      <Karten personen={kollegium.begleitung} />
+      <p class="linkreihe"><a class="link-arrow" href="/eltern/#hilfe">Hilfe bei Sorgen</a></p>
+    </div>
+  </section>
+</Seite>

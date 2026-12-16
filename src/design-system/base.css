@@ -1,0 +1,242 @@
+/* Grundlage jeder Seite: Reset, Schrift, Links, Fokus und das Abstandssystem. Nur Tokens.
+
+   Das Abstandssystem hat drei Regeln, und kein Baustein setzt sonst einen äußeren Abstand:
+   1. Sektionen: Abstand oben und unten kommt nur aus --wps-space-6. Das Tier der Bühne ragt in
+      die nächste Sektion; sie bekommt den Platz von selbst dazu.
+   2. Blöcke: In einem Abschnitt (.wrap und die Spalten der Layouts) stehen Blöcke wie Kopf,
+      Merkmale, Liste und Links mit --wps-space-5 untereinander (gap).
+   3. Text: In einem Textblock (Kopf, Merkmal, Beitrag, Antwort, Hinweis …) folgt jedes Element
+      dem vorigen mit --wps-space-3; nach einem h3 enger, nach h1/h2 weiter, vor Knöpfen weiter.
+   Layouts (Zweispalter, Haupt- und Nebenspalte, Raster) ordnen nur nebeneinander an, immer mit gap. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--wps-kopf-hoehe) + var(--wps-space-4)); /* Platz für den klebenden Kopf */
+}
+
+body {
+  margin: 0;
+  background: var(--wps-page);
+  color: var(--wps-ink);
+  font-family: var(--wps-font-body);
+  font-size: var(--wps-text-body);
+  line-height: var(--wps-leading-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+/* Silbentrennung nur, wo der Platz knapp ist: unter 600 px trennt der Browser lange deutsche Wörter
+   (lang="de" am html), je Teil mindestens fünf Zeichen. Breiter wird nie getrennt. Links und
+   Adressen werden nie getrennt; eine Mailadresse mit Trennstrich würde falsch abgeschrieben. */
+@media (width < 600px) {
+  body {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+}
+
+a,
+address,
+.wordmark-name {
+  hyphens: manual;
+}
+
+/* Ohne Gewicht (:where), damit das Abstandssystem unten jeden Rand setzen kann. */
+:where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, address, details) {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Titel brechen nie mitten im Wort (Trennung am Telefon ausgenommen); ein schmaler Titel wird nie
+   schmaler als sein längstes Wort. */
+h1,
+h2,
+h3,
+.marker {
+  text-shadow: var(--wps-hof); /* heller Hof vor Farbflächen und Marker */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--wps-font-heading);
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+h1 {
+  font-size: var(--wps-text-h1);
+  line-height: var(--wps-leading-display);
+}
+
+h2 {
+  font-size: var(--wps-text-h2);
+  line-height: var(--wps-leading-heading);
+}
+
+h3 {
+  font-size: var(--wps-text-h3);
+  line-height: 1.15;
+}
+
+/* h4 bleibt in der Fließtext-Schrift: kleine Zwischentitel lesen sich in Inter ruhiger. */
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--wps-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wps-ink);
+  outline-offset: 3px;
+}
+
+/* Sprung zum Inhalt: erster Tab-Halt jeder Seite. */
+.skip-link {
+  position: absolute;
+  top: var(--wps-space-2);
+  left: var(--wps-space-2);
+  z-index: 10;
+  padding: var(--wps-space-2) var(--wps-space-3);
+  background: var(--wps-primary);
+  color: var(--wps-on-primary);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- 1. Sektionen ---------- */
+
+.section {
+  padding-block: var(--wps-space-6);
+  overflow-x: clip;
+}
+
+/* Platz für das Tier der Bühne, das unten in die nächste Sektion steht: Die Nachbarin wächst von
+   selbst, mindestens so weit, dass ihre Überschrift unter dem Fensterrand beginnt. */
+.hero + .section {
+  padding-top: max(calc(var(--wps-space-6) + var(--wps-tier-ueberhang)), calc(20svh + var(--wps-space-5)));
+}
+
+.section-soft {
+  background: var(--wps-surface-soft);
+}
+
+/* Tonfläche: Sektion (oder Kopf) auf einem der Töne. Schrift, Nebentext, Links, Linien und
+   Fokus nehmen die Schriftfarbe des Tons (--wps-auf-ton): auf den kräftigen Tönen trägt nur sie. */
+.section-ton {
+  --wps-ink-muted: var(--wps-auf-ton);
+  --wps-line: var(--wps-auf-ton);
+  --wps-line-strong: var(--wps-auf-ton);
+  --wps-link: var(--wps-auf-ton);
+  background: var(--wps-ton);
+  color: var(--wps-auf-ton);
+}
+
+.section-ton :focus-visible {
+  outline-color: var(--wps-auf-ton);
+}
+
+/* ---------- 2. Blöcke ----------
+   Inhaltsbreite mit Rand. Was darin steht, folgt mit festem Abstand; ein Layout (.split, .haupt-neben
+   …) auf demselben Element ersetzt die Spalte durch seine eigene Anordnung. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-5);
+  width: 100%;
+  max-width: calc(var(--wps-width-page) + 2 * var(--wps-gutter));
+  margin-inline: auto;
+  padding-inline: var(--wps-gutter);
+}
+
+/* Spalten der Layouts tragen Blöcke wie .wrap. */
+.haupt,
+.neben {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-5);
+}
+
+/* ---------- 3. Text ---------- */
+
+:where(.head, .hero-text, .feature, .beitraege > li, .aufklapper-inhalt, .hinweis, .angaben > *,
+  .fuss-spalten > *, .tierreihe > li, .split > div, .figur, .flow) > * + * {
+  margin-block-start: var(--wps-space-3);
+}
+
+:where(.head, .hero-text, .feature, .beitraege > li, .aufklapper-inhalt, .hinweis, .angaben > *,
+  .fuss-spalten > *, .tierreihe > li, .split > div, .figur, .flow) > :is(h3, h4) + * {
+  margin-block-start: var(--wps-space-2);
+}
+
+:where(.head, .hero-text, .feature, .beitraege > li, .aufklapper-inhalt, .hinweis, .angaben > *,
+  .fuss-spalten > *, .tierreihe > li, .split > div, .figur, .flow) > :is(h1, h2) + * {
+  margin-block-start: var(--wps-space-4);
+}
+
+:where(.head, .hero-text, .feature, .beitraege > li, .aufklapper-inhalt, .hinweis, .angaben > *,
+  .fuss-spalten > *, .tierreihe > li, .split > div, .figur, .flow) > * + .actions {
+  margin-block-start: var(--wps-space-5);
+}
+
+/* Listen in einer Antwort. */
+.aufklapper-inhalt ul,
+.aufklapper-inhalt ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-2);
+  padding-left: 1.25em;
+}
+
+.lead {
+  max-width: 44ch;
+  font-size: var(--wps-text-lead);
+  line-height: 1.6;
+  color: var(--wps-ink-muted);
+}
+
+/* Fließtext neben Überschriften: eine Spur gedämpft, damit die Überschrift führt. */
+.text {
+  color: var(--wps-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

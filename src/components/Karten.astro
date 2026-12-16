@@ -1,0 +1,12 @@
+---
+// Karten von Personen: Anrede, Name, Aufgabe und E-Mail, soweit bekannt. Nie ein Foto.
+interface Props {
+  personen: { anrede: string; name: string; rolle?: string; email?: string }[];
+}
+const { personen } = Astro.props;
+---
+<ul class="karten">
+  {personen.map((p) => (
+    <li class="karte"><p class="karte-anrede">{p.anrede}</p><p class="karte-name">{p.name}</p>{p.rolle && <p class="karte-rolle">{p.rolle}</p>}{p.email && <a class="link-arrow" href={`mailto:${p.email}`}>E-Mail schreiben</a>}</li>
+  ))}
+</ul>

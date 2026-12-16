@@ -1,0 +1,83 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+import Fotowand from '../components/Fotowand.astro';
+import Marker from '../components/Marker.astro';
+
+const fragen = [
+  ['Welche Abschlüsse kann mein Kind hier machen?', 'An der Waldparkschule wird auf drei Niveaustufen gearbeitet. Es kann der Hauptschulabschluss oder Realschulabschluss erworben werden. Zudem kann auf erweitertem Niveau gearbeitet werden. Hiermit ist ein Wechsel auf ein Gymnasium möglich. Über den Bildungsgang der Gemeinschaftsschule kann das Abitur erworben werden.'],
+  ['Wie lange dauert ein Schultag?', 'Der Unterricht beginnt um 7.50 Uhr. Ab Klasse 5 haben die Kinder an drei Nachmittagen Unterricht bis spätestens 16 Uhr, an den beiden anderen gibt es freiwillige Angebote.'],
+  ['Gibt es eine Betreuung für Grundschulkinder?', 'Ja. Unser Partner päd-aktiv betreut Kinder der Klassen 1 bis 4 von 7.30 bis 16 Uhr, mit Mittagstisch und Hausaufgabenbetreuung.'],
+  ['Welche Fremdsprachen gibt es?', 'Ab Klassenstufe 6 wird an der Waldparkschule Französisch als zweite Fremdsprache angeboten. Ab Klasse 8 kommt Spanisch als Profilfach dazu.'],
+  ['Wie kommt mein Kind zur Schule?', 'Vom Bismarckplatz fährt die Linie 39 alle 20 Minuten und braucht 22 Minuten bis zur Schule. Vom Rathaus Kirchheim ist man mit der Linie 33 in 16 Minuten da.'],
+];
+---
+<Seite bereich="neu" beschreibung="Die Waldparkschule kennenlernen und Ihr Kind für Klasse 1 oder Klasse 5 anmelden.">
+  <Buehne tier="singvogel" ton="tuerkis" titel="Neu bei uns?"
+    satz="Ob Klasse 1 oder Klasse 5: Wir zeigen Ihnen unsere Schule gern persönlich."
+    knopf={['Termin anfragen', 'mailto:schulleitung@waldparkschule.de']} knopf2={['Anmeldung', '#anmeldung']} />
+
+  <section class="section" id="kennenlernen" aria-labelledby="kennenlernen-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="kennenlernen-titel">Kennenlernen.</h2>
+        <p class="lead">Kommen Sie vorbei, bevor Sie sich entscheiden. Sie haben zwei Möglichkeiten, uns kennenzulernen.</p>
+      </div>
+      <ul class="features features-2">
+        <li class="feature"><h3>Tag der offenen Tür</h3><p class="text">Samstag, 27.02.2027, von 10 bis 12 Uhr. Kommen Sie mit Ihrem Kind vorbei und schauen Sie sich in Ruhe um.</p></li>
+        <li class="feature"><h3>Ein Vormittag im Unterricht</h3><p class="text">Wer sehen möchte, wie bei uns wirklich gearbeitet wird, kommt mit seinem Kind zu einem Einzeltermin an einem Unterrichtsvormittag.</p><a class="link-arrow" href="mailto:schulleitung@waldparkschule.de">Einzeltermin anfragen</a></li>
+      </ul>
+      <Fotowand fotos={[
+        { datei: 'schulgebaeude', alt: 'Das Schulgebäude der Waldparkschule zwischen Bäumen und Wiese', satz: 'Unser Schulgebäude' },
+        { datei: 'spielplatz', alt: 'Der Spielplatz mit Holzbalken, Rutsche und Klettergerüst am Hang', satz: 'Der Spielplatz' },
+        { datei: 'offene-tuer', alt: 'Im Werkraum sägen Kinder mit zwei Erwachsenen an langen Holztischen', satz: 'Tag der offenen Tür im Werkraum' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section" id="anmeldung" aria-labelledby="anmeldung-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="anmeldung-titel"><Marker>Anmeldung</Marker>.</h2>
+        <p class="lead">Schicken Sie uns das Anmeldeformular zusammen mit den Unterlagen. Bei Fragen hilft Ihnen das Sekretariat unter 06221 893770.</p>
+      </div>
+      <ul class="features features-2">
+        <li class="feature"><h3>Klasse 1</h3><p class="text">Hier finden Sie das Anmeldeformular der Primarstufe. Die Betreuung durch päd-aktiv melden Sie mit einem eigenen Formular an.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-1.pdf">Anmeldeformular Klasse 1</a></li>
+        <li class="feature"><h3>Klasse 5</h3><p class="text">Im Anmeldeformular geben Sie den Religionsunterricht an und ob Ihr Kind ab Klasse 6 Schnupperfranzösisch besuchen möchte.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-5.pdf">Anmeldeformular Klasse 5</a></li>
+      </ul>
+      <Fotowand fotos={[
+        { datei: 'einschulung', alt: 'Die Aula voller Familien, vorne sitzen Kinder an Tischen', satz: 'Unsere Einschulungsfeier' },
+        { datei: 'seilgarten', alt: 'Ein Niedrigseilgarten mit bunten Netzen zwischen Holzpfosten, dahinter dichter Wald', satz: 'Der Niedrigseilgarten am Waldrand' },
+      ]} />
+      <details class="aufklapper">
+        <summary>Welche Unterlagen brauche ich?</summary>
+        <div class="aufklapper-inhalt">
+          <ul>
+            <li>das Anmeldeformular, unterschrieben von beiden Erziehungsberechtigten</li>
+            <li>die Datenschutzerklärung und das Formular zum Religionsunterricht</li>
+            <li>eine Kopie der Geburtsurkunde, gegebenenfalls der Taufurkunde und eines Nachweises über das Sorgerecht</li>
+            <li>eine Kopie des Nachweises über zwei Masernimpfungen</li>
+            <li>für Klasse 1 das gelbe Blatt der Einschulungsuntersuchung oder das U9-Heft, für Klasse 5 die Anmeldung zum Mittagessen und die Bestellung des Maxx-Tickets</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="fragen" aria-labelledby="fragen-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="fragen-titel">Häufige Fragen.</h2>
+        <p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns an.</p>
+      </div>
+      <div>
+        {fragen.map(([frage, antwort]) => (
+          <details class="aufklapper" name="fragen">
+            <summary>{frage}</summary>
+            <div class="aufklapper-inhalt"><p>{antwort}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Seite>

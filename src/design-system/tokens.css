@@ -1,0 +1,131 @@
+/* Design-Tokens der Waldparkschule. Jede Farbe, Schrift, jeder Schatten und Abstand der Website
+   kommt aus diesen Variablen; Komponenten schreiben keine Rohwerte.
+
+   Weißer Grund, schwarze Schrift und Linien, Patrick Hand + Inter wie learnly.school. Farbe kommt
+   allein aus den Mützen der Waldpark-Tiere: fünf kräftige Töne, aus den Zeichnungen abgenommen. */
+
+:root {
+  /* ---------- Grund und Text ---------- */
+  --wps-page: #ffffff; /* Seitengrund; das Papierweiß der Zeichnungen verschwindet darin */
+  --wps-surface: #ffffff; /* Formular, Kästen */
+  --wps-surface-soft: #f3f3f1; /* helles neutrales Grau: Fuß, ruhige Flächen */
+  --wps-surface-muted: #e9e9e6; /* Chip ohne Ton, Haarflächen */
+  --wps-ink: #1b1b1b; /* Schrift, Linien, Knöpfe */
+  --wps-white: #ffffff; /* Schrift auf Rot, Knopf auf Rot */
+  /* Hof um Überschriften und Marker: kaum sichtbarer weißer Rand, weich auslaufend. Hebt schwarze
+     Schrift von Farbflächen und vom Strich des Markers ab; auf Weiß unsichtbar. In em, damit er mit
+     der Schriftgröße mitwächst. */
+  --wps-hof:
+    0 0 0.012em var(--wps-white),
+    0 0 0.04em color-mix(in srgb, var(--wps-white) 35%, transparent);
+  --wps-ink-hover: #3d3d3d; /* schwarzer Knopf unter dem Zeiger */
+  --wps-ink-muted: #4a4a4a; /* Nebentext, 8,9:1 auf Weiß */
+  --wps-line: #8a8a86; /* Haarlinien und Ränder, 3,5:1 auf Weiß (Mindestwert für Bedienelemente 3:1) */
+  --wps-line-strong: #1b1b1b; /* Striche über Spalten und Beiträgen */
+
+  /* ---------- Knöpfe und Links ----------
+     Schwarz auf Weiß: der Hauptknopf ist schwarz, Links sind schwarz und unterstrichen. Eine
+     Tonfläche darf das umstellen (Rot: weißer Knopf). */
+  --wps-primary: var(--wps-ink);
+  --wps-primary-strong: var(--wps-ink-hover);
+  --wps-on-primary: var(--wps-white);
+  --wps-link: var(--wps-ink);
+
+  /* ---------- Töne ----------
+     Die Mützenfarben der Tiere, kräftig. Jeder Ton bringt seine Schriftfarbe mit (Kontrast in
+     Klammern); .section-ton stellt sie selbst ein. Auf einer Tonfläche steht das Tier, dessen
+     Mütze diese Farbe trägt. */
+  --wps-ton-gruen: #a8c43c; /* Fuchs, Schrift schwarz (8,7:1) */
+  --wps-ton-tuerkis: #4fd0d0; /* Singvogel, Schrift schwarz (9,2:1) */
+  --wps-ton-grau: #b9b7b2; /* Bühne des Igels, Schrift schwarz (8,6:1); gleich hell wie Grün und Türkis */
+  --wps-ton-rot: #e3241b; /* Igel: nie als Fläche (zu schwer, 12° neben Orange), nur als Strich und Marker */
+  --wps-ton-orange: #fa6e32; /* Eule, Schrift schwarz (6:1) */
+  --wps-ton-gelb: #fad20a; /* Dachs, Schrift schwarz (11,7:1) */
+
+  /* ---------- Akzent ----------
+     Nie als Fläche, nur klein: Datum, Kante eines dringenden Hinweises, Markierung. Himbeerrot
+     steht im Farbkreis genau gegenüber von Türkis und 26° neben Orange (OKLCH); auf Weiß 5,2:1,
+     weiße Schrift darauf ebenso. */
+  --wps-accent: #cf284d;
+  --wps-on-accent: var(--wps-white);
+
+  /* Farbe des Bereichs: Jede Seite gehört zu einem Tier, dessen Mützenfarbe Bühne, Striche und
+     Marker trägt (components.css setzt sie nach <body data-tier>). Ohne Tier: Gelb. */
+  --wps-bereich: var(--wps-ton-gelb);
+  --wps-strich: 3px; /* Stärke der Striche über Spalten und Beiträgen */
+
+  /* Fläche und Schrift eines Bausteins; .ton-* (components.css) setzt beide. */
+  --wps-ton: var(--wps-surface-muted);
+  --wps-auf-ton: var(--wps-ink);
+
+  /* ---------- Rückmeldungen ---------- */
+  --wps-error: #ba1a1a;
+
+  /* ---------- Schrift ---------- */
+  --wps-font-heading: "Patrick Hand", "Inter", system-ui, sans-serif;
+  --wps-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Typo-Skala der learnly-Landingpage: große Überschriften, Fließtext ab 17 px, viel Zeilenabstand.
+     Fließend zwischen Telefon und Laptop. */
+  --wps-text-display: clamp(3.2rem, min(9.5vw, 11svh), 9rem); /* Bühne: plakatgroß, auch nach der Fensterhöhe, damit der Text in die Bühne passt */
+  --wps-text-h1: clamp(3rem, 7vw, 6.25rem);
+  --wps-text-h2: clamp(3rem, 7vw, 6.25rem); /* Titel einer Sektion */
+  --wps-text-h2-s: clamp(2.4rem, 4vw, 3.6rem); /* Titel neben einem größeren, etwa Termine neben Beiträgen */
+  --wps-text-h3-l: clamp(1.7rem, 2.6vw, 2.3rem); /* Titel eines Beitrags in einer Liste */
+  --wps-text-h3: 1.65rem;
+  --wps-text-lead: clamp(1.05rem, 1.6vw, 1.25rem);
+  --wps-text-body: 1.05rem;
+  --wps-text-small: 0.9rem;
+  --wps-text-caption: 0.85rem;
+  --wps-text-label: 0.8125rem;
+
+  --wps-leading-display: 0.92;
+  --wps-leading-heading: 0.98;
+  --wps-leading-body: 1.65;
+
+  /* ---------- Form ----------
+     Jede Ecke ist eckig: Knöpfe, Felder, Kästen, Bilder. Eckig bleibt zeitlos und passt zu den
+     kantigen Strichen des Markers. Es gibt deshalb kein Rundungs-Token und kein border-radius. */
+  --wps-shadow: 0 2px 6px rgb(27 27 27 / 6%), 0 18px 40px rgb(27 27 27 / 8%);
+  --wps-shadow-kopf: 0 1px 0 rgb(27 27 27 / 8%), 0 8px 24px rgb(27 27 27 / 10%); /* unter dem klebenden Kopf */
+  --wps-shadow-foto: 0 1px 2px rgb(27 27 27 / 12%), 0 12px 28px rgb(27 27 27 / 14%); /* Foto, das an der Wand klebt */
+  --wps-lightbox-grund: rgb(27 27 27 / 95%); /* hinter dem großen Foto; weiße Schrift darauf 16:1 */
+  --wps-foto-hoehe: min(34rem, 70svh); /* höchstes Foto der Fotowand; Hochformate werden schmaler statt riesig */
+  --wps-klebeband: rgb(236 236 230 / 62%); /* durchscheinender Klebestreifen: hellt das Foto auf, auf Weiß ein Hauch Grau */
+
+  /* ---------- Abstand ----------
+     Kleine Abstände auf dem 8-px-Raster, große fließend: Weite entsteht über die Sektionen. */
+  --wps-space-1: 4px; /* innerhalb eines Bausteins */
+  --wps-space-2: 8px; /* Titel zum Text, Geschwister */
+  --wps-space-3: 16px; /* Feld zu Feld, Absatz zu Absatz */
+  --wps-space-4: clamp(20px, 3vw, 40px); /* zwischen Spalten und Karten */
+  --wps-space-5: clamp(28px, 4vw, 48px); /* Kopf einer Sektion zu ihrem Inhalt */
+  --wps-space-6: clamp(64px, 9vw, 128px); /* oben und unten in jeder Sektion, der einzige Sektionsabstand */
+
+  /* ---------- Breiten ---------- */
+  --wps-width-page: 1160px; /* Inhaltsbreite */
+  --wps-width-read: 68ch; /* Lesebreite für Fließtext */
+  --wps-gutter: clamp(20px, 5vw, 48px); /* Rand links und rechts */
+  --wps-heading-measure: 11ch; /* Titel brechen früh um und stehen als Block */
+
+  /* Wie weit ein Tier über den Rand des Inhalts hinausragen darf: bis zu 140 px, aber nie über den
+     Fensterrand, damit kein Tier beschnitten wird. */
+  --wps-bleed: min(
+    clamp(24px, 7vw, 140px),
+    calc(var(--wps-gutter) + max(0px, (100vw - var(--wps-width-page) - 2 * var(--wps-gutter)) / 2))
+  );
+
+  --wps-tier-ueberhang: clamp(48px, 7vw, 110px); /* so weit steht das Tier der Bühne in die nächste Sektion */
+
+  /* Bühne: Kopf und Bühne zusammen füllen vier Fünftel der Fensterhöhe, fest, unabhängig vom
+     Inhalt. Darunter ist ein Streifen Weiß zu sehen, in den das Tier ragt; die nächste Überschrift
+     beginnt erst unterhalb des Fensters (base.css). Nie niedriger als 440 px. */
+  --wps-kopf-polster: 10px; /* oben und unten im Kopf */
+  --wps-kopf-tier: clamp(40px, 9vw, 48px); /* Höhe des Tiers neben dem Namen */
+  --wps-kopf-hoehe: calc(2 * var(--wps-kopf-polster) + var(--wps-kopf-tier));
+  --wps-buehne-hoehe: max(calc(80svh - var(--wps-kopf-hoehe)), 440px);
+
+  --wps-touch: 44px; /* kleinstes Bedienziel */
+
+  color-scheme: light;
+}

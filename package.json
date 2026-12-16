@@ -1,0 +1,22 @@
+{
+  "name": "offene-waldparkschule",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4203",
+    "build": "astro build",
+    "preview": "astro preview --port 4203",
+    "astro": "astro",
+    "deploy:pages": "wrangler pages deploy dist --project-name=offene-waldparkschule --branch=main --commit-dirty=true"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

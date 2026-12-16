@@ -1,0 +1,80 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+import Fotowand from '../components/Fotowand.astro';
+import Marker from '../components/Marker.astro';
+import Beitraege from '../components/Beitraege.astro';
+import Termine from '../components/Termine.astro';
+---
+<Seite bereich="schulleben" beschreibung="Neuigkeiten, Termine und Angebote der Waldparkschule, dazu der Freundeskreis.">
+  <Buehne tier="dachs" ton="gelb" titel="Schulleben."
+    satz="Bei uns passiert mehr als Unterricht: Projekte mit Künstlerinnen und Forschern, Kurse, Ausflüge und Feste."
+    knopf={['Aktuelles', '#aktuelles']} knopf2={['Termine', '#termine']} />
+
+  <section class="section" id="aktuelles" aria-labelledby="aktuelles-titel">
+    <div class="wrap haupt-neben">
+      <div class="haupt">
+        <div class="head"><h2 id="aktuelles-titel">Aktuelles.</h2></div>
+        <Beitraege />
+        <Fotowand fotos={[
+          { datei: 'talentwettbewerb', alt: 'Viele Kinder sitzen auf Matten und Stufen in der Aula und schauen nach vorn', satz: 'Gespannt beim Talentwettbewerb' },
+          { datei: 'fasching', alt: 'Verkleidete Kinder als Ritter, Hexe und mit Masken reißen die Arme hoch', satz: 'Helau beim Schulfasching' },
+          { datei: 'adventswerkstatt', alt: 'Zwei Mädchen und ein Junge basteln mit einer Erwachsenen Deko aus Zweigen', satz: 'Basteln in der Adventswerkstatt' },
+        ]} />
+      </div>
+      <aside class="neben" id="termine" aria-labelledby="termine-titel">
+        <h2 class="titel-s" id="termine-titel">Termine.</h2>
+        <Termine />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="angebote" aria-labelledby="angebote-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="angebote-titel">Angebote.</h2>
+        <p class="lead">Neben dem Unterricht gibt es an der Waldparkschule viel zu entdecken.</p>
+      </div>
+      <ul class="features features-4">
+        <li class="feature"><h3>Robotik</h3><p class="text">Im Kurs des Monats bauen, programmieren und steuern die Kinder Lego-Mindstorms-Roboter. Die Roboter hat die Hopp Foundation gestiftet.</p></li>
+        <li class="feature"><h3>WaldparkMakers</h3><p class="text">In unserer Schülerfirma drucken Schülerinnen und Schüler in 3D, schneiden mit dem Laser und bedrucken Textilien. Gern auch in Ihrem Auftrag.</p><a class="link-arrow" href="mailto:Waldparkmakers@waldparkschule.de">Auftrag anfragen</a></li>
+        <li class="feature"><h3>Bücherparadies</h3><p class="text">In unserer Bibliothek stehen rund 3000 Bücher. Auf Sitzsäcken und Decken kann man in Ruhe schmökern, und alle Bücher lassen sich ausleihen.</p></li>
+        <li class="feature"><h3>Holzwurm</h3><p class="text">Im Jugendzentrum im Schulhaus verbringen die Kinder ihre Mittagspause: zum Ausruhen, zum Fußballspielen oder bei einem Stück Obst.</p></li>
+      </ul>
+      <Fotowand fotos={[
+        { datei: 'bibliothek', alt: 'Bunte Sitzsäcke vor Regalen voller Bücher in der Schülerbibliothek', satz: 'Das Bücherparadies' },
+        { datei: 'robotik', alt: 'Ein Mädchen sitzt lachend auf dem Boden neben einem selbstgebauten Lego-Mindstorms-Roboter', satz: 'Mein Roboter fährt!' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section" id="meilensteine" aria-labelledby="meilensteine-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="meilensteine-titel">Von Klasse 1 bis 10.</h2>
+        <p class="lead">So sieht der Weg Ihres Kindes durch die Waldparkschule aus.</p>
+        <p class="hinweis">Entwurf: Die Übersicht zeigt, was schon auf unserer Website steht. Ausflüge, Fahrten und Feste jeder Klassenstufe ergänzt die Schule.</p>
+      </div>
+      <ul class="termine">
+        <li><span class="datum">Kl. 1–2</span><span class="text">Die Einschulung feiern wir gemeinsam in der Aula. Jedes Kind beginnt sein eigenes Portfolio.</span></li>
+        <li><span class="datum">Kl. 3–4</span><span class="text">Platzhalter: Was erleben die Kinder in Klasse 3 und 4?</span></li>
+        <li><span class="datum">Kl. 5–6</span><span class="text">Ganztag und wöchentliches Coaching beginnen, dazu das Projekt „Neue Ufer“. In Klasse 6 kommen Französisch als zweite Fremdsprache und die Kinderuni dazu.</span></li>
+        <li><span class="datum">Kl. 7–8</span><span class="text">Das Fach Wirtschaft beginnt. In Klasse 8 kommen das Profilfach und zwei Wochen Praktikum dazu.</span></li>
+        <li><span class="datum">Kl. 9–10</span><span class="text">Ein weiteres Praktikum und die Berufsbörse bereiten auf den Weg nach der Schule vor. Am Ende stehen die Abschlussprüfungen.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="freundeskreis" aria-labelledby="freunde-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="freunde-titel">Mitmachen, dabei sein, <Marker>helfen</Marker>.</h2>
+        <p class="lead">Im Freundeskreis der Waldparkschule krempeln Eltern, ehemalige Schülerinnen und Schüler und Lehrkräfte die Ärmel hoch: für Trikots, Schulfeste, Kunstprojekte und Arbeitsgemeinschaften. Wir machen an der Schule möglich, was sonst nicht möglich wäre.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Freundeskreis kennenlernen</a>
+        <a class="btn btn-secondary" href="mailto:elternbeiratwps@gmx.de">Elternbeirat schreiben</a>
+      </div>
+    </div>
+  </section>
+</Seite>

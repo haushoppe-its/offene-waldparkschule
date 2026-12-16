@@ -1,0 +1,7 @@
+---
+// Markiert ein Wort einer Überschrift mit einer der fünf Strichformen, fest nach dem Wort:
+// dasselbe Wort bekommt immer denselben Strich (Summe der Zeichencodes modulo 5).
+const wort = (await Astro.slots.render('default')).trim();
+const form = ([...wort].reduce((summe, z) => summe + (z.codePointAt(0) ?? 0), 0) % 5) + 1;
+---
+<mark class={`marker marker-${form}`} set:html={wort} />

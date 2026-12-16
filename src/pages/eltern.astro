@@ -1,0 +1,62 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+import Fotowand from '../components/Fotowand.astro';
+import Marker from '../components/Marker.astro';
+import Kontakt from '../components/Kontakt.astro';
+---
+<Seite bereich="eltern" beschreibung="Krankmeldung, Mittagessen, Unterrichtszeiten, Formulare, Hilfe bei Sorgen und Kontakt zur Waldparkschule.">
+  <Buehne tier="igel" ton="grau" titel="Für Eltern."
+    satz="Was Sie im Schulalltag brauchen, an einer Stelle: von der Krankmeldung bis zur Hilfe bei Sorgen."
+    knopf={['Kind krank melden', 'mailto:Krankmeldung@waldparkschule.de']} knopf2={['Kontakt', '#kontakt']} />
+
+  <section class="section" id="formulare" aria-labelledby="alltag-titel">
+    <div class="wrap">
+      <div class="head"><h2 id="alltag-titel">Im Alltag.</h2></div>
+      <ul class="features features-4">
+        <li class="feature"><h3>Krankmeldung</h3><p class="text">Ist Ihr Kind krank, schreiben Sie uns bitte eine kurze Mail.</p><a class="link-arrow" href="mailto:Krankmeldung@waldparkschule.de">Krankmeldung schreiben</a></li>
+        <li class="feature"><h3>Mittagessen</h3><p class="text">Jeden Tag stehen zwei Menüs zur Auswahl. Die Unterlagen zur Anmeldung bekommen Sie im Sekretariat.</p><a class="link-arrow" href="https://opc-asp.de/heidelberg2/">Essen bestellen</a></li>
+        <li class="feature"><h3>Unterrichtszeiten</h3><p class="text">Der Unterricht beginnt um 7.50 Uhr. Am Vormittag gibt es zwei große Pausen, ab 13 Uhr Mittagspause, und spätestens um 16 Uhr ist Schluss.</p><a class="link-arrow" href="#">Alle Zeiten als PDF</a></li>
+        <li class="feature"><h3>Formulare</h3><p class="text">Hier finden Sie alle Formulare, etwa für eine Beurlaubung, die Abmeldung, den Religionsunterricht, das Maxx-Ticket und das Bildungs- und Teilhabepaket.</p><a class="link-arrow" href="#">Alle Formulare</a></li>
+      </ul>
+      <Fotowand fotos={[
+        { datei: 'mensa', alt: 'Die große helle Mensa mit Holzbalkendecke und Fensterfront, die Stühle stehen auf den Tischen', satz: 'Unsere Mensa' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section" id="hilfe" aria-labelledby="hilfe-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="hilfe-titel">Hilfe bei <Marker>Sorgen</Marker>.</h2>
+        <p class="lead">Kinder, Eltern und Lehrkräfte finden an der Schule Ansprechpartner. Die Gespräche der Schulsozialarbeit und der psychologischen Beratung sind vertraulich.</p>
+      </div>
+      <ul class="features features-3">
+        <li class="feature"><h3>Schulsozialarbeit</h3><p class="text">Die Schulsozialarbeit hilft bei Streit, bei Problemen in der Familie und bei Schwierigkeiten in der Schule. Sie finden sie in Zimmer F3.3 im Fachtrakt.</p><a class="link-arrow" href="tel:+4962218937719">06221 8937719</a></li>
+        <li class="feature"><h3>Beratungslehrerin</h3><p class="text">Unsere Beratungslehrerin hilft bei Lernschwierigkeiten und Fragen zur Schullaufbahn, aber auch bei Angst oder Mobbing.</p></li>
+        <li class="feature"><h3>Psychologische Beratung</h3><p class="text">Fachleute des Instituts für analytische Kinder- und Jugendlichenpsychotherapie sind dienstags von 8.30 bis 13.30 Uhr an der Schule.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="betreuung" aria-labelledby="betreuung-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="betreuung-titel">Betreuung Klasse 1 bis 4.</h2>
+        <p class="lead">Unser Partner päd-aktiv betreut Grundschulkinder vor und nach dem Unterricht. Wie lange Ihr Kind betreut wird, stellen Sie aus Modulen zusammen.</p>
+        <Fotowand fotos={[
+          { datei: 'jugendhof', alt: 'Vier Mädchen in Winterjacken stehen von hinten am Zaun und schauen auf Ziegen vor einem Holzstall', satz: 'Zu Besuch auf dem Jugendhof' },
+          { datei: 'schaf', alt: 'Ein Schaf schaut im Sonnenlicht direkt in die Kamera', satz: 'Hallo, Schaf!' },
+        ]} />
+      </div>
+      <ul class="termine">
+        <li><span class="datum">7.30</span><span class="text">Die Frühbetreuung läuft bis 8.30 Uhr.</span></li>
+        <li><span class="datum">12.00</span><span class="text">Nach dem Unterricht beginnt die Betreuung, mit Zeit zum Spielen im Freien.</span></li>
+        <li><span class="datum">13.00</span><span class="text">Im Schülercafé essen die Kinder gemeinsam zu Mittag.</span></li>
+        <li><span class="datum">14.00</span><span class="text">Bis 15 Uhr werden die Hausaufgaben betreut, danach gibt es bis 16 Uhr Hausaufgabenhilfe.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <Kontakt />
+</Seite>
