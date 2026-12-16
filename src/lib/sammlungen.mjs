@@ -5,7 +5,7 @@
 import { z } from 'astro/zod';
 
 /** Ziel eines Links: eine Seite der Website, eine Adresse im Netz, eine Mail oder ein Anruf. */
-const LINKZIEL = /^(\/[^\s]*|https:\/\/[^\s]+|mailto:[^\s@]+@[^\s@]+|tel:\+?[0-9]+)$/;
+const LINKZIEL = /^(\/(?!\/)[^\s]*|https:\/\/[^\s]+|mailto:[^\s@]+@[^\s@]+|tel:\+?[0-9]+)$/;
 
 export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
 
@@ -124,4 +124,58 @@ function zodFeld(feld, image) {
 /** Zod-Schema einer Sammlung; `image` ist der Helfer, den Astro dem Schema übergibt. */
 export function zodSchema(sammlung, image) {
   return z.object(Object.fromEntries(sammlung.felder.map((f) => [f.name, zodFeld(f, image)]))).strict();
+}
+
+const TEXTKNOEPFE = ['bold', 'italic', 'link', 'bulleted-list', 'numbered-list'];
+
+function editorFeld(feld) {
+  const basis = { name: feld.name, label: feld.label, required: feld.pflicht };
+  const laenge = { ...(feld.min && { minlength: feld.min }), ...(feld.max && { maxlength: feld.max }) };
+  switch (feld.typ) {
+    case 'text': return { ...basis, widget: 'string', ...laenge };
+    case 'mehrzeilig': return { ...basis, widget: 'text', ...laenge };
+    case 'datum': return { ...basis, widget: 'datetime', format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false };
+    case 'auswahl': return { ...basis, widget: 'select', options: feld.optionen };
+    case 'email': return { ...basis, widget: 'string', pattern: ['^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$', 'Bitte eine gültige E-Mail-Adresse eingeben'] };
+    case 'zahl': return { ...basis, widget: 'number', value_type: 'int' };
+    case 'link': return { ...basis, widget: 'object', fields: [
+      { name: 'text', label: 'Beschriftung', widget: 'string', minlength: 3, maxlength: 40 },
+      { name: 'ziel', label: 'Ziel (https://…, mailto:…, tel:… oder /seite/)', widget: 'string', pattern: [LINKZIEL.source, 'Das Ziel beginnt mit /, https://, mailto: oder tel:'] },
+    ] };
+    case 'fotos': return { ...basis, widget: 'list', max: 3, fields: [
+      { name: 'bild', label: 'Foto', widget: 'image' },
+      { name: 'alt', label: 'Was ist zu sehen? (für Menschen, die das Foto nicht sehen)', widget: 'string', minlength: 10 },
+      { name: 'satz', label: 'Bildunterschrift', widget: 'string', minlength: 3, maxlength: 60 },
+      { name: 'rechte', label: RECHTE_FOTO, widget: 'boolean', default: false },
+    ] };
+    default: throw new Error(`Unbekannter Feldtyp: ${feld.typ}`);
+  }
+}
+
+/** Konfiguration des Editors (Sveltia CMS, liest das Format von Decap CMS). */
+export function editorKonfig({ repo, branch = 'main', authUrl }) {
+  return {
+    backend: { name: 'github', repo, branch, ...(authUrl && { base_url: authUrl }) },
+    publish_mode: 'editorial_workflow',
+    media_folder: 'src/content',
+    public_folder: '',
+    collections: Object.entries(SAMMLUNGEN).map(([name, s]) => ({
+      name,
+      label: s.titel,
+      label_singular: s.einzeln,
+      description: s.hinweis,
+      folder: s.ordner,
+      extension: 'md',
+      format: 'frontmatter',
+      create: true,
+      identifier_field: s.felder[0].name,
+      slug: '{{slug}}',
+      media_folder: '',
+      public_folder: './',
+      fields: [
+        ...s.felder.map(editorFeld),
+        ...(s.text ? [{ name: 'body', label: 'Text', widget: 'markdown', required: false, buttons: TEXTKNOEPFE, editor_components: [] }] : []),
+      ],
+    })),
+  };
 }
