@@ -55,7 +55,7 @@ Why: Ein Fremd-Request überträgt IP und User-Agent an Dritte; auf einer Schuls
 
 ## RULE: Schreib Texte für die Schule
 
-- Echte Umlaute, keine Geviertstriche (—), kein Mittelpunkt (·) als Trenner; `npm run check` prüft das.
+- Echte Umlaute, keine Geviertstriche (U+2014), kein Mittelpunkt (U+00B7) als Trenner; `npm run check` prüft das.
 - Sieze Erwachsene; was Kinder lesen, im du.
 - Übernimm Texte, die auf waldparkschule.de stehen, im Wortlaut; erfinde keine Fakten, Daten oder Namen.
 - Kennzeichne Fehlendes: ein Hinweis mit „Entwurf:“, ein Eintrag mit „Platzhalter:“.
