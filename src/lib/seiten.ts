@@ -13,6 +13,15 @@ export const BEREICHE: { id: Bereich; pfad: string; titel: string; tier: Tier; t
   { id: 'eltern', pfad: '/eltern/', titel: 'Für Eltern', tier: 'igel', ton: 'grau' },
 ];
 
+/** Farbe der Töne für die Leiste des Browsers am Telefon (theme-color), wie in tokens.css. */
+export const TON_FARBE: Record<Ton, string> = {
+  gruen: '#a8c43c',
+  orange: '#fa6e32',
+  tuerkis: '#4fd0d0',
+  gelb: '#fad20a',
+  grau: '#b9b7b2',
+};
+
 export function bereich(id: Bereich) {
   const b = BEREICHE.find((x) => x.id === id);
   if (!b) throw new Error(`Unbekannter Bereich: ${id}`);

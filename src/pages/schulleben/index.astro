@@ -6,11 +6,26 @@ import Marker from '../../components/Marker.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
 import Instagram from '../../components/Instagram.astro';
-import { meilensteine } from '../../lib/inhalte';
+import { datumIso, meilensteine, termine } from '../../lib/inhalte';
+import { SCHULE } from '../../lib/schule';
+import { schuleRef } from '../../lib/seo';
 
 const stufen = await meilensteine();
+const site = Astro.site ?? new URL('http://localhost');
+// Termine als Veranstaltungen, damit Suchmaschinen sie anzeigen können.
+const veranstaltungen = (await termine(5)).map((t) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: t.data.titel,
+  startDate: datumIso(t.data.datum),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: SCHULE.name, address: { '@type': 'PostalAddress', streetAddress: SCHULE.strasse, postalCode: SCHULE.plz, addressLocality: SCHULE.ort, addressCountry: SCHULE.land } },
+  organizer: schuleRef(site),
+  url: new URL('/schulleben/#termine', site).href,
+}));
 ---
-<Seite bereich="schulleben" beschreibung="Neuigkeiten, Termine und Angebote der Waldparkschule, dazu der Freundeskreis.">
+<Seite bereich="schulleben" jsonLd={veranstaltungen} beschreibung="Neuigkeiten, Termine und Angebote der Waldparkschule, dazu der Freundeskreis.">
   <Buehne tier="dachs" ton="gelb" titel="Schulleben."
     satz="Bei uns passiert mehr als Unterricht: Projekte mit Künstlerinnen und Forschern, Kurse, Ausflüge und Feste."
     knopf={['Aktuelles', '#aktuelles']} knopf2={['Termine', '#termine']} />

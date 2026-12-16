@@ -24,3 +24,11 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 - Ruleset auf `main`: Pull-Request nötig, Prüfung „CI“ grün, Freigabe durch die Code-Owner, kein Force-Push außer für Eigentümer (Löschprozess, `docs/loeschen.md`).
 - Team „redaktion“ anlegen und in `.github/CODEOWNERS` für `/src/content/` eintragen.
 - Actions: Workflows aus Forks brauchen die Freigabe eines Maintainers beim ersten Beitrag.
+
+## Umzug auf waldparkschule.de
+
+1. In `site.mjs` die Adresse auf `https://waldparkschule.de` setzen. Damit entfallen `noindex` und der `X-Robots-Tag` der Vorschau von selbst, und canonical, Sitemap, `robots.txt` und der Instagram-Fallback zeigen auf die neue Adresse.
+2. Die Domain im Pages-Projekt hinzufügen, DNS auf Cloudflare Pages zeigen lassen.
+3. `www.waldparkschule.de` per Redirect Rule der Zone auf die Adresse ohne `www` leiten; `_redirects` kann nicht nach Host unterscheiden.
+4. In der Zone ausschalten: „Email Address Obfuscation“ und „Rocket Loader“. Beide fügen eigene Skripte in die Seiten ein; das verletzt die Content-Security-Policy, und Rocket Loader bricht Skripte.
+5. Nach dem ersten Deploy in Google Search Console die Sitemap einreichen.

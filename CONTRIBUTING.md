@@ -17,7 +17,19 @@ Jeder Vorschlag wird ein Pull-Request. Er wird automatisch geprüft und bekommt 
 - Fotos ohne Kameradaten (der Editor entfernt sie beim Hochladen) und höchstens 8 MB groß.
 - Wer Fotos einreicht, bestätigt im Pull-Request, dass er sie verwenden darf und alle erkennbaren Personen einverstanden sind.
 
-Passt etwas nicht, sagt die Prüfung in einfachen Worten, was zu ändern ist.
+Passt etwas nicht, sagt die Prüfung in einfachen Worten, was zu ändern ist:
+
+| Meldung | Was zu tun ist |
+| --- | --- |
+| „Bitte nur Dateien unter src/content/ ändern“ | Seiten und Bausteine ändern die Maintainer. Beschreiben Sie den Wunsch in einem Issue. |
+| „Bitte kein HTML verwenden“ | Spitze Klammern wie `<br>` entfernen; fett, kursiv, Listen und Links gehen mit Markdown. |
+| „Dieser Link ist nicht erlaubt“ | Links beginnen mit `https://`, `mailto:`, `tel:` oder `/` für eine Seite der Website. |
+| „Das Foto enthält Kameradaten“ | Das Foto über den Editor hochladen oder vorher mit `node scripts/foto-bereinigen.mjs foto.jpg` bereinigen. |
+| „Das Bild ist größer als 8 MB“ | Das Foto in einem Bildprogramm verkleinern, nicht unter 1600 px Breite. |
+| „Bitte in der Beschreibung des Pull-Requests ankreuzen“ | Die beiden Häkchen zu den Rechten an Fotos setzen. |
+| Der Build meldet ein Feld, etwa „Unrecognized key“ | Ein Feld ist falsch geschrieben oder gibt es nicht. Die erlaubten Felder stehen in `src/lib/sammlungen.mjs`. |
+
+Alle Prüfungen im Überblick: [Prüfungen](docs/pruefungen.md).
 
 ## Kinder unter 13
 

@@ -7,7 +7,9 @@ Die Website der Gemeinschaftsschule Waldparkschule Heidelberg, gebaut mit [Astro
 ```bash
 npm ci
 npm run dev      # http://localhost:4203
-npm run build    # statische Seite nach dist/
+npm run check    # Typografie und Tests
+npm run build    # statische Seite nach dist/, mit Prüfungen
+npm run e2e      # Tests im Browser gegen dist/
 ```
 
 ## Mehr dazu
@@ -15,6 +17,7 @@ npm run build    # statische Seite nach dist/
 - [Mitmachen](CONTRIBUTING.md): wie man Änderungen vorschlägt
 - [Pflegekonzept](docs/pflegekonzept.md): wer was ändert und wie die Website geschützt ist
 - [Einrichtung](docs/einrichtung.md): Hosting, Editor, Instagram, Regeln auf GitHub
+- [Prüfungen](docs/pruefungen.md): was automatisch geprüft wird
 - [Fotos](docs/fotos.md): Archiv in bester Qualität, wie die Web-Fassungen entstehen
 - [Foto löschen](docs/loeschen.md): wenn eine Einwilligung zurückgezogen wird
 

@@ -1,6 +1,6 @@
-# Weiterleitungen der Adressen der bisherigen Website (waldparkschule.de), damit bekannte Links weiter
-# funktionieren. Jede Zeile auch ohne Schrägstrich am Ende. scripts/weiterleitungen-pruefen.mjs prüft nach dem
-# Bauen, dass jedes Ziel samt Sprungmarke existiert.
+# Redirects from the addresses of the previous website (waldparkschule.de), so known links keep working.
+# Every line also without trailing slash. scripts/weiterleitungen-pruefen.mjs checks after the build that
+# every target and anchor exists. Keep this file ASCII only (see _headers).
 /kontakt-anfahrt/ /eltern/#kontakt 301
 /kontakt-anfahrt /eltern/#kontakt 301
 /unsere-schule/leitbild-und-vision/ /schule/ 301
@@ -75,5 +75,5 @@
 /interessierte/presse /schulleben/#aktuelles 301
 /datenschutzerklaerung/ /datenschutz/ 301
 /datenschutzerklaerung /datenschutz/ 301
-# Dateien der bisherigen Website (Formulare, Pläne): zur Übersicht der Formulare.
+# Files of the previous website (forms, plans): to the overview of forms.
 /fileadmin/* /eltern/#formulare 302

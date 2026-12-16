@@ -1,0 +1,57 @@
+// Bedienung: Menü am Telefon, Lightbox der Fotowand, Navigation in einer Zeile, Tastatur.
+import { expect, test } from '@playwright/test';
+
+test('Menü am Telefon öffnet und schließt, auch mit Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  const knopf = page.locator('.menu-knopf');
+  const nav = page.locator('#hauptnavigation');
+  await expect(knopf).toBeVisible();
+  await knopf.click();
+  await expect(knopf).toHaveAttribute('aria-expanded', 'true');
+  await expect(nav.getByRole('link', { name: 'Schulleben' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(knopf).toHaveAttribute('aria-expanded', 'false');
+  await expect(knopf).toBeFocused();
+});
+
+test('Navigation steht am Desktop in einer Zeile und markiert den Bereich', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/kollegium/');
+  const oben = await page.locator('#hauptnavigation li').evaluateAll((li) => [...new Set(li.map((e) => Math.round(e.getBoundingClientRect().top)))]);
+  expect(oben).toHaveLength(1);
+  await expect(page.locator('#hauptnavigation a[aria-current]')).toHaveText('Unsere Schule');
+});
+
+test('Lightbox: öffnen, blättern, mit Escape schließen, Fokus zurück', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/schule/');
+  const erstes = page.locator('#rundgang .foto-link').first();
+  await erstes.click();
+  const box = page.locator('dialog.lightbox');
+  await expect(box).toBeVisible();
+  await expect(box.locator('.lightbox-zaehler')).toHaveText('1 / 3');
+  await page.keyboard.press('ArrowRight');
+  await expect(box.locator('.lightbox-zaehler')).toHaveText('2 / 3');
+  await expect(box.locator('img')).toHaveJSProperty('complete', true);
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+  await expect(erstes).toBeFocused();
+});
+
+test('Tastatur: der erste Tab zeigt den Link „Zum Inhalt“', async ({ page }) => {
+  await page.goto('/neu/');
+  await page.keyboard.press('Tab');
+  const link = page.locator('.skip-link');
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+});
+
+test('Kopf für Suchmaschinen und Teilen', async ({ page, request }) => {
+  await page.goto('/schulleben/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/schulleben\/$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/standard\.png$/);
+  for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png']) {
+    expect((await request.get(pfad)).status(), pfad).toBe(200);
+  }
+});

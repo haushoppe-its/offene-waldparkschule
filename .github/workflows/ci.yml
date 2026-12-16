@@ -1,7 +1,7 @@
 name: CI
 
 # Prüft jeden Pull-Request und jeden Push auf main: Regeln für Beiträge (nur bei Pull-Requests), Typografie,
-# Tests und Build mit den strikten Schemas. Läuft ohne Secrets und nur mit Leserechten, auch für Forks.
+# Tests, Build mit den strikten Schemas, Prüfungen des gebauten Stands und Tests im Browser (docs/pruefungen.md). Läuft ohne Secrets und nur mit Leserechten, auch für Forks.
 # Bei Pull-Requests legt er die gebaute Seite als Artefakt ab; vorschau.yml lädt sie hoch, ohne Code aus dem
 # Pull-Request auszuführen.
 on:
@@ -49,6 +49,10 @@ jobs:
       - name: Instagram (veröffentlichter Stand, ohne Token)
         run: node scripts/instagram-holen.mjs
       - run: npm run build
+      - name: Browser für die Tests
+        run: npm run playwright -- install --with-deps chromium
+      - name: Tests im Browser (fünf Breiten, Kontrast, CSP, Bedienung)
+        run: npm run e2e
       - name: Nummer des Pull-Requests für die Vorschau
         if: github.event_name == 'pull_request'
         env:

@@ -2,12 +2,15 @@
 // Ein Beitrag auf eigener Seite: Bühne mit Titel und Kurzfassung, darunter Text und Fotos, falls vorhanden,
 // und die weiteren Beiträge.
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Seite from '../../layouts/Seite.astro';
 import Buehne from '../../components/Buehne.astro';
 import Fotowand from '../../components/Fotowand.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
-import { beitraege, datumLang, type Beitrag } from '../../lib/inhalte';
+import { beitraege, datumIso, datumLang, type Beitrag } from '../../lib/inhalte';
+import { SCHULE } from '../../lib/schule';
+import { schuleRef } from '../../lib/seo';
 
 export async function getStaticPaths() {
   return (await beitraege()).map((b) => ({ params: { id: b.id }, props: { b } }));
@@ -17,8 +20,28 @@ const { b } = Astro.props as { b: Beitrag };
 const { titel, anriss, termin, link, fotos = [] } = b.data;
 const { Content } = await render(b);
 const hatText = Boolean(b.body?.trim());
+const site = Astro.site ?? new URL('http://localhost');
+
+// Vorschaubild beim Teilen aus dem ersten Foto, auf 1200 x 630 zugeschnitten. Nur diese Vorschau wird
+// beschnitten, die Fotowand zeigt das Foto ganz.
+const erstes = fotos[0];
+const vorschau = erstes
+  ? { src: (await getImage({ src: erstes.bild, format: 'jpeg', width: 1200, height: 630, fit: 'cover', position: 'center' })).src, alt: erstes.alt }
+  : undefined;
+const artikel = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: titel,
+  description: anriss,
+  datePublished: datumIso(b.data.datum),
+  inLanguage: 'de',
+  url: new URL(Astro.url.pathname, site).href,
+  image: new URL(vorschau?.src ?? '/og/standard.png', site).href,
+  author: schuleRef(site),
+  publisher: { ...schuleRef(site), '@type': 'School', name: SCHULE.langname },
+};
 ---
-<Seite bereich="schulleben" unterseite titel={titel} beschreibung={anriss}>
+<Seite bereich="schulleben" unterseite titel={titel} beschreibung={anriss} art="article" bild={vorschau} jsonLd={[artikel]}>
   <Buehne tier="dachs" ton="gelb" titel={titel}
     satz={termin ? `${datumLang(termin)}. ${anriss}` : anriss}
     knopf={link ? [link.text, link.ziel] : undefined} knopf2={['Alle Beiträge', '/schulleben/#aktuelles']} />

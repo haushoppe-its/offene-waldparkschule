@@ -13,9 +13,9 @@ export const datumIso = (d: Date) => d.toISOString().slice(0, 10);
 
 export type Beitrag = CollectionEntry<'beitraege'>;
 
-/** Beiträge, die neuesten zuerst. */
+/** Beiträge, die neuesten zuerst; bei gleichem Datum nach Dateiname, damit die Reihenfolge in jedem Build gleich ist. */
 export async function beitraege(anzahl?: number) {
-  const alle = (await getCollection('beitraege')).sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime());
+  const alle = (await getCollection('beitraege')).sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime() || a.id.localeCompare(b.id));
   return anzahl ? alle.slice(0, anzahl) : alle;
 }
 
@@ -27,7 +27,7 @@ export async function termine(anzahl?: number) {
   heute.setUTCHours(0, 0, 0, 0);
   const kommende = (await getCollection('termine'))
     .filter((t) => t.data.datum >= heute)
-    .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime());
+    .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime() || a.id.localeCompare(b.id));
   return anzahl ? kommende.slice(0, anzahl) : kommende;
 }
 
@@ -45,10 +45,10 @@ export async function kollegium(gruppe: Gruppe) {
 export { sortiername };
 
 export async function meilensteine() {
-  return (await getCollection('meilensteine')).map((m) => m.data).sort((a, b) => a.reihenfolge - b.reihenfolge);
+  return (await getCollection('meilensteine')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge || a.id.localeCompare(b.id)).map((m) => m.data);
 }
 
 /** Instagram-Highlights, höchstens vier (mit dem Link zum Profil sind es fünf). */
 export async function highlights() {
-  return (await getCollection('highlights')).map((h) => h.data).sort((a, b) => a.reihenfolge - b.reihenfolge).slice(0, 4);
+  return (await getCollection('highlights')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge || a.id.localeCompare(b.id)).map((h) => h.data).slice(0, 4);
 }

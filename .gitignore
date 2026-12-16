@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 public/instagram/
+test-results/
+playwright-report/

@@ -1,12 +1,18 @@
 ---
 // Rahmen jeder Seite: Kopf mit dem Tier des Bereichs und genau einer Navigation, Inhalt, Fuß.
 // Eine Unterseite (unterseite) markiert ihren Bereich in der Navigation mit aria-current="true".
+// Der Kopf trägt, was Suchmaschinen und Vorschauen beim Teilen brauchen: canonical, Open Graph, strukturierte
+// Daten (JSON-LD) und Favicons. In der Vorschau (nicht unter waldparkschule.de) steht noindex.
 import '../design-system/waldpark.css';
 import kopfSkript from '../design-system/kopf.js?url';
 import fotowandSkript from '../design-system/fotowand.js?url';
+// Dieselbe Datei wie in fonts.css: Vite gibt ihr dieselbe URL, der Browser lädt sie nur einmal, aber früher.
+import ueberschrift from '../design-system/fonts/patrick-hand-latin-400-normal.woff2?url';
 import Fuss from '../components/Fuss.astro';
 import { tier } from '../lib/bilder';
-import { BEREICHE, bereich, type Bereich } from '../lib/seiten';
+import { BEREICHE, TON_FARBE, bereich, type Bereich } from '../lib/seiten';
+import { SCHULE, istVorschau } from '../lib/schule';
+import { kuerze, ldJson, schuleLd, seitentitel as titelMit } from '../lib/seo';
 
 interface Props {
   bereich: Bereich;
@@ -15,13 +21,25 @@ interface Props {
   unterseite?: boolean;
   /** false: die Seite gehört zu keinem Bereich (etwa das Impressum) und markiert nichts in der Navigation. */
   navMarkieren?: boolean;
+  /** Vorschaubild beim Teilen; ohne Angabe das Standardbild mit Tier und Namen. */
+  bild?: { src: string; alt: string };
+  /** article für Beiträge, sonst website. */
+  art?: 'website' | 'article';
+  /** Strukturierte Daten dieser Seite, zusätzlich zur Schule auf der Startseite. */
+  jsonLd?: object[];
 }
 
-const { bereich: id, beschreibung, titel, unterseite = false, navMarkieren = true } = Astro.props;
+const { bereich: id, beschreibung, titel, unterseite = false, navMarkieren = true, bild, art = 'website', jsonLd = [] } = Astro.props;
 const b = bereich(id);
-const seitentitel = id === 'start' && !unterseite
-  ? 'Waldparkschule Heidelberg | Mehr als Schule'
-  : `${titel ?? b.titel} | Waldparkschule Heidelberg`;
+const istStart = id === 'start' && !unterseite;
+const seitentitel = istStart ? `${SCHULE.name} | Mehr als Schule` : titelMit(titel ?? b.titel);
+const text = kuerze(beschreibung);
+const site = Astro.site;
+const canonical = new URL(Astro.url.pathname, site).href;
+const vorschaubild = bild
+  ? { src: new URL(bild.src, site).href, alt: bild.alt, masse: false }
+  : { src: new URL('/og/standard.png', site).href, alt: `${SCHULE.name}: der Waldpark-Fuchs mit Geweih und grüner Mütze`, masse: true };
+const daten = [...(istStart && site ? [schuleLd(site)] : []), ...jsonLd];
 const zeichen = tier(`${b.tier}-zeichen`);
 const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? undefined : unterseite ? 'true' : 'page');
 ---
@@ -30,10 +48,28 @@ const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? unde
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="description" content={beschreibung}>
+{istVorschau(site?.href) && <meta name="robots" content="noindex">}
 <title>{seitentitel}</title>
-<link rel="icon" href={zeichen.src}>
+<meta name="description" content={text}>
+<link rel="canonical" href={canonical}>
+<link rel="preload" href={ueberschrift} as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href={zeichen.src} type="image/webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title={`Beiträge der ${SCHULE.name}`} href="/beitraege.xml">
+<meta name="theme-color" content={TON_FARBE[b.ton]}>
+<meta property="og:site_name" content={SCHULE.name}>
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content={art}>
+<meta property="og:title" content={seitentitel}>
+<meta property="og:description" content={text}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={vorschaubild.src}>
+<meta property="og:image:alt" content={vorschaubild.alt}>
+{vorschaubild.masse && <meta property="og:image:width" content="1200">}
+{vorschaubild.masse && <meta property="og:image:height" content="630">}
+<meta name="twitter:card" content="summary_large_image">
+{daten.map((d) => <script type="application/ld+json" is:inline set:html={ldJson(d)} />)}
 <link rel="expect" href="#buehnen-tier" blocking="render">
 </head>
 <body data-tier={b.tier}>

@@ -9,11 +9,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bildformat, metadaten } from './pruefung/regeln.mjs';
+import { SITE } from '../site.mjs';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ZIEL = path.join(WURZEL, 'public/instagram');
 const API = 'https://graph.instagram.com/v24.0';
-const SEITE = process.env.SEITE ?? 'https://waldparkschule-live.haushoppe-its.de';
+const SEITE = process.env.SEITE ?? SITE;
 const ANZAHL = 3; // eine Fotowand zeigt höchstens drei Fotos
 
 /** Breite und Höhe aus dem Kopf eines JPEG oder PNG, damit sich beim Laden nichts verschiebt. */
@@ -57,13 +58,16 @@ function speichere(shortcode, bytes) {
 }
 
 async function vonInstagram(token) {
-  const felder = 'id,media_type,shortcode,permalink,timestamp,caption,media_url,thumbnail_url,alt_text';
+  const felder = 'id,media_type,is_shared_to_feed,shortcode,permalink,timestamp,caption,media_url,thumbnail_url,alt_text';
   const res = await fetch(`${API}/me/media?fields=${felder}&limit=12&access_token=${encodeURIComponent(token)}`);
   // Meldung ohne URL: die enthält das Token.
   if (!res.ok) throw new Error(`Instagram-API ${res.status}`);
   const beitraege = [];
   for (const m of (await res.json()).data ?? []) {
     if (beitraege.length === ANZAHL) break;
+    // Testreels zeigt Instagram nur Nicht-Followern, nicht im Profil (is_shared_to_feed: false); sie gehören nicht
+    // auf die Website. Fehlt das Feld (Bilder, Karussells), ist der Beitrag ganz normal im Profil.
+    if (m.is_shared_to_feed === false) continue;
     const bild = m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url;
     if (!bild || !/^[A-Za-z0-9_-]+$/.test(m.shortcode ?? '')) continue;
     try {

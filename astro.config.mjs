@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE } from './site.mjs';
 
-// Statische Website der Waldparkschule. Die Adresse ist die Vorschau, bis die Domain der Schule umzieht.
+// Statische Website der Waldparkschule. Die Adresse steht in site.mjs.
 export default defineConfig({
-  site: 'https://waldparkschule-live.haushoppe-its.de',
+  site: SITE,
   integrations: [sitemap()],
   // Skripte, Schriften und Bilder immer als eigene Datei, nie als data:-Adresse in jede Seite kopiert.
   vite: { build: { assetsInlineLimit: 0 } },

@@ -1,2 +1,25 @@
+# Response headers for Cloudflare Pages. Keep this file ASCII only: a single non-ASCII byte, even in a
+# comment, can make Cloudflare ignore the whole file.
+#
+# Security: nothing is loaded from other servers, so the Content-Security-Policy allows only this site.
+# JSON-LD blocks are data, not scripts, and are not affected by script-src.
+
 /*
-  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=(), interest-cohort=()
+
+# Files with a content hash in their name never change: cache for a year, no revalidation.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Files without a hash: cache for a day, then revalidate.
+/og/*
+  Cache-Control: public, max-age=86400
+/instagram/*
+  Cache-Control: public, max-age=86400
+/dokumente/*
+  Cache-Control: public, max-age=86400

@@ -7,17 +7,20 @@
   },
   "scripts": {
     "dev": "astro dev --port 4203",
-    "build": "astro build && node scripts/bilder-aufraeumen.mjs && node scripts/weiterleitungen-pruefen.mjs",
+    "build": "astro build && node scripts/bilder-aufraeumen.mjs && node scripts/vorschau-kennzeichnen.mjs && node scripts/weiterleitungen-pruefen.mjs && node scripts/seiten-pruefen.mjs",
     "preview": "astro preview --port 4203",
     "check": "node scripts/typografie-pruefen.mjs && node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\"",
     "astro": "astro",
-    "deploy:pages": "wrangler pages deploy dist --project-name=offene-waldparkschule --branch=main --commit-dirty=true"
+    "deploy:pages": "wrangler pages deploy dist --project-name=offene-waldparkschule --branch=main --commit-dirty=true",
+    "playwright": "playwright",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.14"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "wrangler": "4.169.1"
   }
 }
