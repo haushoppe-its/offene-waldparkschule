@@ -1,0 +1,5 @@
+# Wer welche Pull-Requests freigibt. Die letzte passende Zeile gilt.
+# Alles gehört den Maintainern: Seiten, Bausteine, Layout, Konfiguration, .github/ und diese Datei.
+*                @JohannesHoppe
+# Inhalte gehören der Redaktion. Solange die Schule kein Team „redaktion“ hat, gibt der Maintainer frei.
+/src/content/    @JohannesHoppe

@@ -1,7 +1,7 @@
-// Sammlungen der Redaktion. Felder und Regeln stehen in src/content/sammlungen.mjs.
+// Sammlungen der Redaktion. Felder und Regeln stehen in src/lib/sammlungen.mjs.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { SAMMLUNGEN, zodSchema } from './content/sammlungen.mjs';
+import { SAMMLUNGEN, zodSchema } from './lib/sammlungen.mjs';
 
 const sammlung = (name: keyof typeof SAMMLUNGEN) =>
   defineCollection({

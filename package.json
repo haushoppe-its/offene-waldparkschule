@@ -9,6 +9,7 @@
     "dev": "astro dev --port 4203",
     "build": "astro build",
     "preview": "astro preview --port 4203",
+    "check": "node scripts/typografie-pruefen.mjs && node --test \"scripts/**/*.test.mjs\"",
     "astro": "astro",
     "deploy:pages": "wrangler pages deploy dist --project-name=offene-waldparkschule --branch=main --commit-dirty=true"
   },

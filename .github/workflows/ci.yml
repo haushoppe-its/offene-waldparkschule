@@ -1,0 +1,53 @@
+name: CI
+
+# Prüft jeden Pull-Request und jeden Push auf main: Regeln für Beiträge (nur bei Pull-Requests), Typografie,
+# Tests und Build mit den strikten Schemas. Läuft ohne Secrets und nur mit Leserechten, auch für Forks.
+# Bei Pull-Requests legt er die gebaute Seite als Artefakt ab; vorschau.yml lädt sie hoch, ohne Code aus dem
+# Pull-Request auszuführen.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Regeln für Beiträge
+        if: github.event_name == 'pull_request'
+        env:
+          BASIS: ${{ github.event.pull_request.base.sha }}
+          ROLLE: ${{ github.event.pull_request.author_association }}
+          BESCHREIBUNG: ${{ github.event.pull_request.body }}
+        run: node scripts/pruefung/pr-pruefen.mjs
+      - run: npm run check
+      - run: npm run build
+      - name: Nummer des Pull-Requests für die Vorschau
+        if: github.event_name == 'pull_request'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: echo "$PR" > dist/.pr-nummer
+      - name: Gebaute Seite für die Vorschau
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: vorschau
+          path: dist
+          include-hidden-files: true
+          retention-days: 3

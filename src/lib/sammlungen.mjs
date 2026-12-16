@@ -1,5 +1,5 @@
 // Die eine Quelle für alles, was die Redaktion pflegt: welche Sammlungen es gibt und welche Felder sie haben.
-// Daraus entstehen das Zod-Schema für Astro (content.config.ts, mit .strict(): ein unbekanntes Feld lässt den
+// Daraus entstehen das Zod-Schema für Astro (src/content.config.ts, mit .strict(): ein unbekanntes Feld lässt den
 // Build scheitern) und die Konfiguration des Editors (scripts/editor-konfig.mjs). Beide sind so immer
 // deckungsgleich. Ein Feld ändert man nur hier.
 import { z } from 'astro/zod';
@@ -16,8 +16,11 @@ export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
  * - auswahl: genau eine der `optionen`
  * - email, zahl
  * - link: Beschriftung und Ziel
- * - fotos: höchstens drei Fotos mit Beschreibung für Blinde (alt) und Bildunterschrift
+ * - fotos: höchstens drei Fotos mit Beschreibung für Blinde (alt), Bildunterschrift und der Bestätigung der Rechte
  */
+
+/** Wer ein Foto einstellt, bestätigt das an jedem Foto; der Pull-Request mit Person und Datum ist der Nachweis. */
+export const RECHTE_FOTO = 'Ich darf das Foto unter CC BY 4.0 veröffentlichen, und alle erkennbaren Personen sind einverstanden (bei Schülerinnen und Schülern über die Einwilligung der Schule).';
 export const SAMMLUNGEN = {
   beitraege: {
     titel: 'Beiträge',
@@ -109,6 +112,7 @@ function zodFeld(feld, image) {
         bild: image(),
         alt: z.string().trim().min(10, 'Beschreibung des Fotos: mindestens 10 Zeichen'),
         satz: z.string().trim().min(3).max(60),
+        rechte: z.literal(true, { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
       }).strict()).max(3, 'Höchstens drei Fotos');
       break;
     default:
