@@ -10,6 +10,13 @@ npm run dev      # http://localhost:4203
 npm run build    # statische Seite nach dist/
 ```
 
+## Mehr dazu
+
+- [Mitmachen](CONTRIBUTING.md): wie man Änderungen vorschlägt
+- [Pflegekonzept](docs/pflegekonzept.md): wer was ändert und wie die Website geschützt ist
+- [Einrichtung](docs/einrichtung.md): Hosting, Editor, Instagram, Regeln auf GitHub
+- [Foto löschen](docs/loeschen.md): wenn eine Einwilligung zurückgezogen wird
+
 ## Lizenzen
 
 - **Quelltext:** MIT (siehe [`LICENSE`](LICENSE)).

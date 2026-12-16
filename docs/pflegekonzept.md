@@ -119,7 +119,7 @@ Wird eine Einwilligung zurückgezogen, verschwindet das Foto nicht nur von der W
 2. Beim GitHub-Support die Bereinigung zwischengespeicherter Ansichten und der Referenzen alter Pull-Requests anfragen.
 3. Den Löschwunsch dokumentieren.
 
-Ein Skript im Repository führt Schritt 1 aus, eine kurze Anleitung beschreibt das Ganze.
+`scripts/foto-loeschen.sh` führt Schritt 1 aus, [`docs/loeschen.md`](loeschen.md) beschreibt das Ganze.
 
 - Was andere vorher geklont oder geforkt haben, erreicht der Löschprozess nicht. Das ist bei jeder öffentlichen Website ähnlich, denn auch dort kann jeder ein Foto speichern, und Archive heben alte Fassungen auf. Gelöscht wird, was in der Hand der Schule liegt.
 - Optional liegen Fotos in einem eigenen Repository, das als Submodul eingebunden ist. Dann trifft ein Force-Push nur das Foto-Repository; die Historie des Codes und offene Pull-Requests bleiben unberührt.
