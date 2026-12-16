@@ -1,3 +1,14 @@
-<ul class="termine">
-  <li><time class="datum" datetime="2027-02-27">27.02.</time><span class="text">Tag der offenen Tür, 10 bis 12 Uhr</span></li>
-</ul>
+---
+// Die nächsten Termine. Ohne kommende Termine steht ein Satz statt der Liste.
+import { datumIso, datumKurz, termine } from '../lib/inhalte';
+
+interface Props { anzahl: number }
+const liste = await termine(Math.min(Astro.props.anzahl, 5));
+---
+{liste.length ? (
+  <ul class="termine">
+    {liste.map((t) => (
+      <li><time class="datum" datetime={datumIso(t.data.datum)}>{datumKurz(t.data.datum)}</time><span class="text">{t.data.titel}{t.data.zeit && `, ${t.data.zeit}`}</span></li>
+    ))}
+  </ul>
+) : <p class="text">Die nächsten Termine stehen bald hier.</p>}

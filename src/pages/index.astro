@@ -16,7 +16,7 @@ import Kontakt from '../components/Kontakt.astro';
     <div class="wrap haupt-neben">
       <div class="haupt">
         <div class="head"><h2 id="aktuelles-titel">Aus dem <Marker>Schulleben</Marker>.</h2></div>
-        <Beitraege />
+        <Beitraege anzahl={3} />
         <Fotowand fotos={[
           { datei: 'schneetag', alt: 'Eine große Gruppe Kinder in Winterjacken wirft auf einem verschneiten Hang zwischen Tannen jubelnd Schnee in die Luft', satz: 'Schneetag am Feldberg' },
           { datei: 'klettern', alt: 'Ein Kind mit Helm hängt im Klettergurt an einem Seil über einer Wiese, dahinter Bäume', satz: 'Mutprobe am Seil' },
@@ -26,7 +26,7 @@ import Kontakt from '../components/Kontakt.astro';
       </div>
       <aside class="neben" aria-labelledby="termine-titel">
         <h2 class="titel-s" id="termine-titel">Nächster Termin.</h2>
-        <Termine />
+        <Termine anzahl={1} />
       </aside>
     </div>
   </section>

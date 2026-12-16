@@ -1,10 +1,13 @@
 ---
-import Seite from '../layouts/Seite.astro';
-import Buehne from '../components/Buehne.astro';
-import Fotowand from '../components/Fotowand.astro';
-import Marker from '../components/Marker.astro';
-import Beitraege from '../components/Beitraege.astro';
-import Termine from '../components/Termine.astro';
+import Seite from '../../layouts/Seite.astro';
+import Buehne from '../../components/Buehne.astro';
+import Fotowand from '../../components/Fotowand.astro';
+import Marker from '../../components/Marker.astro';
+import Beitraege from '../../components/Beitraege.astro';
+import Termine from '../../components/Termine.astro';
+import { meilensteine } from '../../lib/inhalte';
+
+const stufen = await meilensteine();
 ---
 <Seite bereich="schulleben" beschreibung="Neuigkeiten, Termine und Angebote der Waldparkschule, dazu der Freundeskreis.">
   <Buehne tier="dachs" ton="gelb" titel="Schulleben."
@@ -15,7 +18,7 @@ import Termine from '../components/Termine.astro';
     <div class="wrap haupt-neben">
       <div class="haupt">
         <div class="head"><h2 id="aktuelles-titel">Aktuelles.</h2></div>
-        <Beitraege />
+        <Beitraege anzahl={5} />
         <Fotowand fotos={[
           { datei: 'talentwettbewerb', alt: 'Viele Kinder sitzen auf Matten und Stufen in der Aula und schauen nach vorn', satz: 'Gespannt beim Talentwettbewerb' },
           { datei: 'fasching', alt: 'Verkleidete Kinder als Ritter, Hexe und mit Masken reißen die Arme hoch', satz: 'Helau beim Schulfasching' },
@@ -24,7 +27,7 @@ import Termine from '../components/Termine.astro';
       </div>
       <aside class="neben" id="termine" aria-labelledby="termine-titel">
         <h2 class="titel-s" id="termine-titel">Termine.</h2>
-        <Termine />
+        <Termine anzahl={5} />
       </aside>
     </div>
   </section>
@@ -56,11 +59,7 @@ import Termine from '../components/Termine.astro';
         <p class="hinweis">Entwurf: Die Übersicht zeigt, was schon auf unserer Website steht. Ausflüge, Fahrten und Feste jeder Klassenstufe ergänzt die Schule.</p>
       </div>
       <ul class="termine">
-        <li><span class="datum">Kl. 1–2</span><span class="text">Die Einschulung feiern wir gemeinsam in der Aula. Jedes Kind beginnt sein eigenes Portfolio.</span></li>
-        <li><span class="datum">Kl. 3–4</span><span class="text">Platzhalter: Was erleben die Kinder in Klasse 3 und 4?</span></li>
-        <li><span class="datum">Kl. 5–6</span><span class="text">Ganztag und wöchentliches Coaching beginnen, dazu das Projekt „Neue Ufer“. In Klasse 6 kommen Französisch als zweite Fremdsprache und die Kinderuni dazu.</span></li>
-        <li><span class="datum">Kl. 7–8</span><span class="text">Das Fach Wirtschaft beginnt. In Klasse 8 kommen das Profilfach und zwei Wochen Praktikum dazu.</span></li>
-        <li><span class="datum">Kl. 9–10</span><span class="text">Ein weiteres Praktikum und die Berufsbörse bereiten auf den Weg nach der Schule vor. Am Ende stehen die Abschlussprüfungen.</span></li>
+        {stufen.map((m) => <li><span class="datum">{m.stufe}</span><span class="text">{m.text}</span></li>)}
       </ul>
     </div>
   </section>

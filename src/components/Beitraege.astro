@@ -1,20 +1,21 @@
+---
+// Die neuesten Beiträge als Liste: Schildchen (Termin oder Stichwort), Titel, Kurzfassung und ein Link.
+import { beitraege, beitragPfad, datumIso, datumLang } from '../lib/inhalte';
+
+interface Props { anzahl: number }
+const liste = await beitraege(Math.min(Astro.props.anzahl, 5));
+---
 <ol class="beitraege">
-  <li>
-    <time class="chip chip-akzent" datetime="2027-02-27">Sa, 27.02.2027</time>
-    <h3><a href="/neu/#kennenlernen">Tag der offenen Tür</a></h3>
-    <p class="text">Besuchen Sie uns zwischen 10 und 12 Uhr. Wer sehen möchte, wie bei uns wirklich gearbeitet wird, kommt mit seinem Kind zu einem Einzeltermin an einem Unterrichtsvormittag.</p>
-    <a class="link-arrow" href="mailto:schulleitung@waldparkschule.de">Einzeltermin anfragen</a>
-  </li>
-  <li>
-    <span class="chip ton-tuerkis">Seit 2025/26</span>
-    <h3><a href="#">Lerngänge ins EMBL: Einblick in die Forschung</a></h3>
-    <p class="text">Seit dem Schuljahr 2025/26 arbeiten wir mit dem Europäischen Laboratorium für Molekularbiologie (EMBL) zusammen. Mit wechselnden Gruppen von Schülerinnen und Schülern besuchen wir die Forscherinnen und Forscher regelmäßig in ihren Laboren.</p>
-    <a class="link-arrow" href="#">Weiterlesen</a>
-  </li>
-  <li>
-    <span class="chip ton-gelb">Im Fernsehen</span>
-    <h3><a href="#">Unser digitales Zentrum bei KiKA</a></h3>
-    <p class="text">Eine sechste Klasse zeigt bei KiKA, wie sie im Unterricht eigene magische Tiere mit künstlicher Intelligenz erstellt.</p>
-    <a class="link-arrow" href="#">Zum Beitrag</a>
-  </li>
+  {liste.map((b) => {
+    const { titel, anriss, termin, schild, ton, link } = b.data;
+    return (
+      <li>
+        {termin ? <time class="chip chip-akzent" datetime={datumIso(termin)}>{datumLang(termin)}</time>
+          : schild && <span class={`chip ton-${ton ?? 'gruen'}`}>{schild}</span>}
+        <h3><a href={beitragPfad(b)}>{titel}</a></h3>
+        <p class="text">{anriss}</p>
+        {link ? <a class="link-arrow" href={link.ziel}>{link.text}</a> : <a class="link-arrow" href={beitragPfad(b)}>Weiterlesen</a>}
+      </li>
+    );
+  })}
 </ol>

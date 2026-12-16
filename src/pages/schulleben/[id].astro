@@ -1,0 +1,31 @@
+---
+// Ein Beitrag auf eigener Seite: Bühne mit Titel und Kurzfassung, darunter Text und Fotos, falls vorhanden.
+import { render } from 'astro:content';
+import Seite from '../../layouts/Seite.astro';
+import Buehne from '../../components/Buehne.astro';
+import Fotowand from '../../components/Fotowand.astro';
+import { beitraege, datumLang, type Beitrag } from '../../lib/inhalte';
+
+export async function getStaticPaths() {
+  return (await beitraege()).map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: Beitrag };
+const { titel, anriss, termin, link, fotos = [] } = b.data;
+const { Content } = await render(b);
+const hatText = Boolean(b.body?.trim());
+---
+<Seite bereich="schulleben" unterseite titel={titel} beschreibung={anriss}>
+  <Buehne tier="dachs" ton="gelb" titel={titel}
+    satz={termin ? `${datumLang(termin)}. ${anriss}` : anriss}
+    knopf={link ? [link.text, link.ziel] : undefined} knopf2={['Alle Beiträge', '/schulleben/#aktuelles']} />
+
+  {(hatText || fotos.length > 0) && (
+    <section class="section" aria-label={titel}>
+      <div class="wrap">
+        {hatText && <div class="flow"><Content /></div>}
+        {fotos.length > 0 && <Fotowand fotos={fotos} />}
+      </div>
+    </section>
+  )}
+</Seite>
