@@ -1,19 +1,20 @@
-// Tiere und Fotos des Designsystems als importierte Bilder: Astro liefert sie unverändert aus
-// (Originale, nie umgerechnet) und kennt Breite und Höhe, damit sich beim Laden nichts verschiebt.
+// Tiere und Fotos des Designsystems als importierte Bilder; Astro kennt Breite und Höhe, damit sich beim
+// Laden nichts verschiebt. Die Tiere werden unverändert ausgeliefert (Originale, nie umgerechnet). Die Fotos
+// sind das Archiv in bester verfügbarer Fassung; die Fotowand rechnet daraus Web-Fassungen (docs/fotos.md).
 import type { ImageMetadata } from 'astro';
 
 type Modul = { default: ImageMetadata };
 const tiere = import.meta.glob<Modul>('../design-system/tiere/*.webp', { eager: true });
-const fotos = import.meta.glob<Modul>('../design-system/fotos/*.webp', { eager: true });
+const fotos = import.meta.glob<Modul>('../design-system/fotos/*.jpg', { eager: true });
 
-function hole(sammlung: Record<string, Modul>, ordner: string, name: string): ImageMetadata {
-  const bild = sammlung[`../design-system/${ordner}/${name}.webp`];
-  if (!bild) throw new Error(`Bild fehlt: ${ordner}/${name}.webp`);
+function hole(sammlung: Record<string, Modul>, pfad: string): ImageMetadata {
+  const bild = sammlung[`../design-system/${pfad}`];
+  if (!bild) throw new Error(`Bild fehlt: ${pfad}`);
   return bild.default;
 }
 
-export const tier = (name: string) => hole(tiere, 'tiere', name);
-export const foto = (name: string) => hole(fotos, 'fotos', name);
+export const tier = (name: string) => hole(tiere, `tiere/${name}.webp`);
+export const foto = (name: string) => hole(fotos, `fotos/${name}.jpg`);
 
 export type Tier = 'fuchs' | 'eule' | 'singvogel' | 'dachs' | 'igel';
 

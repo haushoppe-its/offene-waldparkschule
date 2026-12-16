@@ -29,6 +29,15 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Astros Bild-Cache: Die Web-Fassungen der Fotos werden nur neu gerechnet, wenn sich ein Foto ändert.
+      # Der Schlüssel hängt am Inhalt der Fotos, nicht am Commit, und ist in CI und Deploy derselbe.
+      - name: Bild-Cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: node_modules/.astro
+          key: bilder-${{ hashFiles('src/design-system/fotos/**', 'src/content/**/*.jpg', 'src/content/**/*.jpeg', 'src/content/**/*.png', 'src/content/**/*.webp') }}
+          restore-keys: |
+            bilder-
       - name: Regeln für Beiträge
         if: github.event_name == 'pull_request'
         env:

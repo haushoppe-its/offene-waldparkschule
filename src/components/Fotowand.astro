@@ -1,23 +1,40 @@
 ---
-// Ein bis drei Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js),
-// ohne JavaScript das Foto selbst.
-// Ein Foto ist der Name einer Datei im Designsystem oder ein Bild mit Adresse und Maßen (aus einer Sammlung
-// der Redaktion oder von Instagram).
+// Ein bis drei Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js), ohne JavaScript
+// das große Foto selbst. Fotos aus dem Archiv (Designsystem, Sammlungen der Redaktion) rechnet Astro beim Bauen
+// in AVIF und WebP in mehreren Breiten um, nie größer als das Original; die Lightbox zeigt eine WebP-Fassung bis
+// 1600 px. Bilder von Instagram kommen fertig und werden so ausgeliefert, wie sie sind.
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
 import { foto } from '../lib/bilder';
 
-type Bild = { src: string; width: number; height: number };
+type Fertig = { src: string; width: number; height: number };
 interface Props {
-  fotos: ({ datei: string } | { bild: Bild })[] & { alt: string; satz: string }[];
+  fotos: ({ datei: string } | { bild: ImageMetadata | Fertig })[] & { alt: string; satz: string }[];
 }
 const { fotos } = Astro.props;
 if (fotos.length < 1 || fotos.length > 3) throw new Error('Eine Fotowand zeigt ein bis drei Fotos.');
+
+const BREITEN = [480, 800, 1200, 1600];
+const GROSS = 1600;
+const istArchiv = (b: ImageMetadata | Fertig): b is ImageMetadata => 'format' in b;
+
+const eintraege = await Promise.all(fotos.map(async (f) => {
+  const bild = 'datei' in f ? foto(f.datei) : f.bild;
+  if (!istArchiv(bild)) return { ...f, bild, gross: bild.src, archiv: false as const };
+  const gross = await getImage({ src: bild, format: 'webp', width: Math.min(bild.width, GROSS) });
+  const breiten = BREITEN.filter((b) => b < bild.width);
+  return { ...f, bild, gross: gross.src, archiv: true as const, breiten: [...breiten, Math.min(bild.width, GROSS)] };
+}));
 ---
 <div class="fotowand">
-  {fotos.map((f) => {
-    const { alt, satz } = f;
-    const bild = 'datei' in f ? foto(f.datei) : f.bild;
-    return (
-      <figure class="foto"><a class="foto-link" href={bild.src}><img src={bild.src} width={bild.width} height={bild.height} alt={alt} loading="lazy"></a><figcaption>{satz}</figcaption></figure>
-    );
-  })}
+  {eintraege.map((e) => (
+    <figure class="foto">
+      <a class="foto-link" href={e.gross}>
+        {e.archiv
+          ? <Picture src={e.bild} formats={['avif', 'webp']} fallbackFormat="webp" widths={e.breiten} sizes="(width < 600px) 90vw, 560px" alt={e.alt} loading="lazy" decoding="async" />
+          : <img src={e.bild.src} width={e.bild.width} height={e.bild.height} alt={e.alt} loading="lazy" decoding="async">}
+      </a>
+      <figcaption>{e.satz}</figcaption>
+    </figure>
+  ))}
 </div>
