@@ -11,7 +11,8 @@ import ueberschrift from '../design-system/fonts/patrick-hand-latin-400-normal.w
 import Fuss from '../components/Fuss.astro';
 import { tier } from '../lib/bilder';
 import { BEREICHE, TON_FARBE, bereich, type Bereich } from '../lib/seiten';
-import { SCHULE, istVorschau } from '../lib/schule';
+import { SCHULE, adresse } from '../lib/schule';
+import { istVorschau } from '../../site.mjs';
 import { kuerze, ldJson, schuleLd, seitentitel as titelMit } from '../lib/seo';
 
 interface Props {
@@ -27,19 +28,21 @@ interface Props {
   art?: 'website' | 'article';
   /** Strukturierte Daten dieser Seite, zusätzlich zur Schule auf der Startseite. */
   jsonLd?: object[];
+  /** false: Seite ohne eigene Adresse (die Fehlerseite), also ohne canonical und mit noindex. */
+  kanonisch?: boolean;
 }
 
-const { bereich: id, beschreibung, titel, unterseite = false, navMarkieren = true, bild, art = 'website', jsonLd = [] } = Astro.props;
+const { bereich: id, beschreibung, titel, unterseite = false, navMarkieren = true, bild, art = 'website', jsonLd = [], kanonisch = true } = Astro.props;
 const b = bereich(id);
 const istStart = id === 'start' && !unterseite;
 const seitentitel = istStart ? `${SCHULE.name} | Mehr als Schule` : titelMit(titel ?? b.titel);
 const text = kuerze(beschreibung);
-const site = Astro.site;
+const site = adresse(Astro.site);
 const canonical = new URL(Astro.url.pathname, site).href;
 const vorschaubild = bild
   ? { src: new URL(bild.src, site).href, alt: bild.alt, masse: false }
   : { src: new URL('/og/standard.png', site).href, alt: `${SCHULE.name}: der Waldpark-Fuchs mit Geweih und grüner Mütze`, masse: true };
-const daten = [...(istStart && site ? [schuleLd(site)] : []), ...jsonLd];
+const daten = [...(istStart ? [schuleLd(site)] : []), ...jsonLd];
 const zeichen = tier(`${b.tier}-zeichen`);
 const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? undefined : unterseite ? 'true' : 'page');
 ---
@@ -48,10 +51,10 @@ const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? unde
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{istVorschau(site?.href) && <meta name="robots" content="noindex">}
+{(istVorschau(site.href) || !kanonisch) && <meta name="robots" content="noindex">}
 <title>{seitentitel}</title>
 <meta name="description" content={text}>
-<link rel="canonical" href={canonical}>
+{kanonisch && <link rel="canonical" href={canonical}>}
 <link rel="preload" href={ueberschrift} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href={zeichen.src} type="image/webp">
@@ -63,7 +66,7 @@ const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? unde
 <meta property="og:type" content={art}>
 <meta property="og:title" content={seitentitel}>
 <meta property="og:description" content={text}>
-<meta property="og:url" content={canonical}>
+{kanonisch && <meta property="og:url" content={canonical}>}
 <meta property="og:image" content={vorschaubild.src}>
 <meta property="og:image:alt" content={vorschaubild.alt}>
 {vorschaubild.masse && <meta property="og:image:width" content="1200">}

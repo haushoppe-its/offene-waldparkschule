@@ -3,6 +3,7 @@ import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
 import Fotowand from '../components/Fotowand.astro';
 import Marker from '../components/Marker.astro';
+import { SCHULE } from '../lib/schule';
 
 const fragen = [
   ['Welche Abschlüsse kann mein Kind hier machen?', 'An der Waldparkschule wird auf drei Niveaustufen gearbeitet. Es kann der Hauptschulabschluss oder Realschulabschluss erworben werden. Zudem kann auf erweitertem Niveau gearbeitet werden. Hiermit ist ein Wechsel auf ein Gymnasium möglich. Über den Bildungsgang der Gemeinschaftsschule kann das Abitur erworben werden.'],
@@ -15,7 +16,7 @@ const fragen = [
 <Seite bereich="neu" beschreibung="Die Waldparkschule kennenlernen und Ihr Kind für Klasse 1 oder Klasse 5 anmelden.">
   <Buehne tier="singvogel" ton="tuerkis" titel="Neu bei uns?"
     satz="Ob Klasse 1 oder Klasse 5: Wir zeigen Ihnen unsere Schule gern persönlich."
-    knopf={['Termin anfragen', 'mailto:schulleitung@waldparkschule.de']} knopf2={['Anmeldung', '#anmeldung']} />
+    knopf={['Termin anfragen', `mailto:${SCHULE.email}`]} knopf2={['Anmeldung', '#anmeldung']} />
 
   <section class="section" id="kennenlernen" aria-labelledby="kennenlernen-titel">
     <div class="wrap">
@@ -25,7 +26,7 @@ const fragen = [
       </div>
       <ul class="features features-2">
         <li class="feature"><h3>Tag der offenen Tür</h3><p class="text">Samstag, 27.02.2027, von 10 bis 12 Uhr. Kommen Sie mit Ihrem Kind vorbei und schauen Sie sich in Ruhe um.</p></li>
-        <li class="feature"><h3>Ein Vormittag im Unterricht</h3><p class="text">Wer sehen möchte, wie bei uns wirklich gearbeitet wird, kommt mit seinem Kind zu einem Einzeltermin an einem Unterrichtsvormittag.</p><a class="link-arrow" href="mailto:schulleitung@waldparkschule.de">Einzeltermin anfragen</a></li>
+        <li class="feature"><h3>Ein Vormittag im Unterricht</h3><p class="text">Wer sehen möchte, wie bei uns wirklich gearbeitet wird, kommt mit seinem Kind zu einem Einzeltermin an einem Unterrichtsvormittag.</p><a class="link-arrow" href={`mailto:${SCHULE.email}`}>Einzeltermin anfragen</a></li>
       </ul>
       <Fotowand fotos={[
         { datei: 'schulgebaeude', alt: 'Das Schulgebäude der Waldparkschule zwischen Bäumen und Wiese', satz: 'Unser Schulgebäude' },
@@ -39,7 +40,7 @@ const fragen = [
     <div class="wrap">
       <div class="head">
         <h2 id="anmeldung-titel"><Marker>Anmeldung</Marker>.</h2>
-        <p class="lead">Schicken Sie uns das Anmeldeformular zusammen mit den Unterlagen. Bei Fragen hilft Ihnen das Sekretariat unter 06221 893770.</p>
+        <p class="lead">Schicken Sie uns das Anmeldeformular zusammen mit den Unterlagen. Bei Fragen hilft Ihnen das Sekretariat unter {SCHULE.telefonText}.</p>
       </div>
       <ul class="features features-2">
         <li class="feature"><h3>Klasse 1</h3><p class="text">Hier finden Sie das Anmeldeformular der Primarstufe. Die Betreuung durch päd-aktiv melden Sie mit einem eigenen Formular an.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-1.pdf">Anmeldeformular Klasse 1</a></li>

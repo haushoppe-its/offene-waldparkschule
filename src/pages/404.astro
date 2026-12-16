@@ -2,7 +2,7 @@
 import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
 ---
-<Seite bereich="start" unterseite navMarkieren={false} titel="Seite nicht gefunden" beschreibung="Diese Seite gibt es auf der Website der Waldparkschule nicht.">
+<Seite bereich="start" unterseite navMarkieren={false} kanonisch={false} titel="Seite nicht gefunden" beschreibung="Diese Seite gibt es auf der Website der Waldparkschule nicht.">
   <Buehne tier="fuchs" ton="gruen" titel="Hier ist niemand."
     satz="Diese Seite gibt es nicht, oder sie ist umgezogen. Auf der Startseite finden Sie alles Wichtige."
     knopf={['Zur Startseite', '/']} knopf2={['Kontakt', '/eltern/#kontakt']} />

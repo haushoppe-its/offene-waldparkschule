@@ -15,7 +15,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-const SEITEN = ['/', '/schule/', '/neu/', '/schulleben/', '/eltern/', '/kollegium/', '/impressum/', '/datenschutz/', '/schulleben/tag-der-offenen-tuer/', '/404.html'];
+// Die festen Seiten. Beitragsseiten kommen aus der Sitemap des Builds, damit die Tests nicht an Inhalten hängen,
+// die die Redaktion ändert.
+const FEST = ['/', '/schule/', '/neu/', '/schulleben/', '/eltern/', '/kollegium/', '/impressum/', '/datenschutz/', '/404.html'];
+const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
+const beitrag = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/schulleben\/[^<]+\/)<\/loc>/g)].map((m) => m[1])[0];
+const SEITEN = beitrag ? [...FEST, beitrag] : FEST;
 const BREITEN = [320, 390, 834, 1440, 2560];
 const kontrast = readFileSync(new URL('./kontrast-pruefen.js', import.meta.url), 'utf8');
 
@@ -33,7 +38,8 @@ for (const breite of BREITEN) {
         for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
         window.scrollTo(0, 0);
       });
-      await page.waitForLoadState('networkidle');
+      // Warten, bis jedes Bild fertig ist (geladen oder gescheitert), sonst rutscht ein kaputtes durch.
+      await expect.poll(() => page.evaluate(() => [...document.images].every((i) => !i.getAttribute('src') || i.complete)), { timeout: 15_000 }).toBe(true);
 
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), 'waagerechtes Scrollen').toBe(false);
       const kaputt = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.src));

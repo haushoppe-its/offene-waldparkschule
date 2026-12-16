@@ -9,7 +9,7 @@ import Fotowand from '../../components/Fotowand.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
 import { beitraege, datumIso, datumLang, type Beitrag } from '../../lib/inhalte';
-import { SCHULE } from '../../lib/schule';
+import { SCHULE, adresse } from '../../lib/schule';
 import { schuleRef } from '../../lib/seo';
 
 export async function getStaticPaths() {
@@ -20,13 +20,12 @@ const { b } = Astro.props as { b: Beitrag };
 const { titel, anriss, termin, link, fotos = [] } = b.data;
 const { Content } = await render(b);
 const hatText = Boolean(b.body?.trim());
-const site = Astro.site ?? new URL('http://localhost');
+const site = adresse(Astro.site);
 
-// Vorschaubild beim Teilen aus dem ersten Foto, auf 1200 x 630 zugeschnitten. Nur diese Vorschau wird
-// beschnitten, die Fotowand zeigt das Foto ganz.
+// Vorschaubild beim Teilen aus dem ersten Foto, ganz und unbeschnitten, höchstens 1200 px breit.
 const erstes = fotos[0];
 const vorschau = erstes
-  ? { src: (await getImage({ src: erstes.bild, format: 'jpeg', width: 1200, height: 630, fit: 'cover', position: 'center' })).src, alt: erstes.alt }
+  ? { src: (await getImage({ src: erstes.bild, format: 'jpeg', width: Math.min(erstes.bild.width, 1200) })).src, alt: erstes.alt }
   : undefined;
 const artikel = {
   '@context': 'https://schema.org',

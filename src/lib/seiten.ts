@@ -1,6 +1,6 @@
 // Die fünf Bereiche der Website, jeder mit seinem Waldparktier und Ton. Sie bilden die eine Navigation.
 // Unterseiten (etwa das Kollegium) stehen nicht darin; sie tragen Tier und Ton ihres Bereichs.
-import type { Tier } from './bilder';
+import type { Tier } from './bilder.ts';
 
 export type Ton = 'gruen' | 'orange' | 'tuerkis' | 'gelb' | 'grau';
 export type Bereich = 'start' | 'schule' | 'neu' | 'schulleben' | 'eltern';
@@ -13,7 +13,7 @@ export const BEREICHE: { id: Bereich; pfad: string; titel: string; tier: Tier; t
   { id: 'eltern', pfad: '/eltern/', titel: 'Für Eltern', tier: 'igel', ton: 'grau' },
 ];
 
-/** Farbe der Töne für die Leiste des Browsers am Telefon (theme-color), wie in tokens.css. */
+/** Farbe der Töne für die Leiste des Browsers am Telefon (theme-color); src/lib/seiten.test.mjs hält sie gleich mit tokens.css. */
 export const TON_FARBE: Record<Ton, string> = {
   gruen: '#a8c43c',
   orange: '#fa6e32',

@@ -26,13 +26,16 @@ test('Navigation steht am Desktop in einer Zeile und markiert den Bereich', asyn
 test('Lightbox: öffnen, blättern, mit Escape schließen, Fokus zurück', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/schule/');
-  const erstes = page.locator('#rundgang .foto-link').first();
+  // Die erste Fotowand mit mindestens zwei Fotos, wie viele es auch sind.
+  const wand = page.locator('.fotowand').filter({ has: page.locator('.foto:nth-child(2)') }).first();
+  const anzahl = await wand.locator('.foto-link').count();
+  const erstes = wand.locator('.foto-link').first();
   await erstes.click();
   const box = page.locator('dialog.lightbox');
   await expect(box).toBeVisible();
-  await expect(box.locator('.lightbox-zaehler')).toHaveText('1 / 3');
+  await expect(box.locator('.lightbox-zaehler')).toHaveText(`1 / ${anzahl}`);
   await page.keyboard.press('ArrowRight');
-  await expect(box.locator('.lightbox-zaehler')).toHaveText('2 / 3');
+  await expect(box.locator('.lightbox-zaehler')).toHaveText(`2 / ${anzahl}`);
   await expect(box.locator('img')).toHaveJSProperty('complete', true);
   await page.keyboard.press('Escape');
   await expect(box).toBeHidden();

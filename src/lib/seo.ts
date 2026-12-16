@@ -37,9 +37,12 @@ export function schuleLd(site: URL) {
     logo: new URL('/apple-touch-icon.png', site).href,
     image: new URL('/og/standard.png', site).href,
     telephone: SCHULE.telefon,
-    address: { '@type': 'PostalAddress', streetAddress: SCHULE.strasse, postalCode: SCHULE.plz, addressLocality: SCHULE.ort, addressCountry: SCHULE.land },
+    address: adresseLd(),
     sameAs: [SCHULE.instagram],
   };
 }
+
+/** Postanschrift der Schule. */
+export const adresseLd = () => ({ '@type': 'PostalAddress', streetAddress: SCHULE.strasse, postalCode: SCHULE.plz, addressLocality: SCHULE.ort, addressCountry: SCHULE.land });
 
 export const schuleRef = (site: URL) => ({ '@id': new URL('/#schule', site).href });

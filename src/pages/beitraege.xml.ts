@@ -1,12 +1,12 @@
 // Feed der Beiträge (RSS 2.0), für Eltern mit Feedreader und für die Presse. Ohne Paket geschrieben.
 import type { APIRoute } from 'astro';
 import { beitraege, beitragPfad } from '../lib/inhalte';
-import { SCHULE } from '../lib/schule';
+import { SCHULE, adresse } from '../lib/schule';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async ({ site }) => {
-  const basis = site ?? new URL('http://localhost');
+  const basis = adresse(site);
   const eintraege = (await beitraege(20)).map((b) => {
     const url = new URL(beitragPfad(b), basis).href;
     return `    <item>

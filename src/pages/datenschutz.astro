@@ -1,6 +1,7 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
+import { SCHULE } from '../lib/schule';
 ---
 <Seite bereich="start" unterseite navMarkieren={false} titel="Datenschutz" beschreibung="Datenschutzerklärung der Gemeinschaftsschule Waldparkschule Heidelberg: keine Cookies, kein Tracking, keine Formulare.">
   <Buehne tier="fuchs" ton="gruen" titel="Datenschutz."
@@ -13,8 +14,8 @@ import Buehne from '../components/Buehne.astro';
         <p class="lead">Für diese Website ist die Schule verantwortlich. Bei Fragen zum Datenschutz schreiben Sie uns einfach.</p>
       </div>
       <address class="angaben">
-        <div><h3>Verantwortlich</h3><p class="text">Gemeinschaftsschule Waldparkschule Heidelberg<br>vertreten durch Thilo Engelhardt, Rektor<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
-        <div><h3>Kontakt</h3><p class="text"><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a><br>Telefon <a href="tel:+496221893770">06221 893770</a></p></div>
+        <div><h3>Verantwortlich</h3><p class="text">{SCHULE.langname}<br>vertreten durch {SCHULE.leitung}, {SCHULE.leitungRolle}<br>{SCHULE.strasse}<br>{SCHULE.plz} {SCHULE.ort}</p></div>
+        <div><h3>Kontakt</h3><p class="text"><a href={`mailto:${SCHULE.email}`}>{SCHULE.email}</a><br>Telefon <a href={`tel:${SCHULE.telefon}`}>{SCHULE.telefonText}</a></p></div>
         <div><h3>Datenschutzbeauftragte</h3><p class="text">Platzhalter: Name und Kontakt ergänzt die Schule.</p></div>
       </address>
     </div>

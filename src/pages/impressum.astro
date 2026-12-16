@@ -1,6 +1,7 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
+import { SCHULE } from '../lib/schule';
 ---
 <Seite bereich="start" unterseite navMarkieren={false} titel="Impressum" beschreibung="Impressum der Gemeinschaftsschule Waldparkschule Heidelberg.">
   <Buehne tier="fuchs" ton="gruen" titel="Impressum." satz="Wer hinter dieser Website steht und wie Sie uns erreichen." />
@@ -12,10 +13,10 @@ import Buehne from '../components/Buehne.astro';
         <p class="lead">Angaben nach § 5 Digitale-Dienste-Gesetz und § 18 Abs. 2 Medienstaatsvertrag.</p>
       </div>
       <address class="angaben">
-        <div><h3>Anbieter</h3><p class="text">Gemeinschaftsschule Waldparkschule Heidelberg<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
-        <div><h3>Kontakt</h3><p class="text">Telefon <a href="tel:+496221893770">06221 893770</a><br>Fax 06221 351111<br><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a></p></div>
-        <div><h3>Vertreten durch</h3><p class="text">Thilo Engelhardt, Rektor</p></div>
-        <div><h3>Verantwortlich für die Inhalte</h3><p class="text">Thilo Engelhardt<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
+        <div><h3>Anbieter</h3><p class="text">{SCHULE.langname}<br>{SCHULE.strasse}<br>{SCHULE.plz} {SCHULE.ort}</p></div>
+        <div><h3>Kontakt</h3><p class="text">Telefon <a href={`tel:${SCHULE.telefon}`}>{SCHULE.telefonText}</a><br>Fax {SCHULE.fax}<br><a href={`mailto:${SCHULE.email}`}>{SCHULE.email}</a></p></div>
+        <div><h3>Vertreten durch</h3><p class="text">{SCHULE.leitung}, {SCHULE.leitungRolle}</p></div>
+        <div><h3>Verantwortlich für die Inhalte</h3><p class="text">{SCHULE.leitung}<br>{SCHULE.strasse}<br>{SCHULE.plz} {SCHULE.ort}</p></div>
         <div><h3>Schulaufsicht</h3><p class="text">Staatliches Schulamt Mannheim</p></div>
       </address>
     </div>

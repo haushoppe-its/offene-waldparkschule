@@ -12,6 +12,14 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=(), interest-cohort=()
 
+# The editor (Sveltia CMS) under /admin talks to GitHub and shows uploaded photos as blob: previews. Its policy
+# follows the Sveltia documentation (section "Setting up Content Security Policy") with the GitHub origins;
+# unpkg.com and Google Fonts are left out because the editor is served from this site.
+/admin/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://*.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex
+
 # Files with a content hash in their name never change: cache for a year, no revalidation.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -4,18 +4,16 @@
 // Dateinamen mit Umlauten im HTML kodiert stehen und sonst fälschlich gelöscht würden.
 import { readdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
+import { alleDateien, dekodiere } from './lib/dateien.mjs';
 
 const DIST = 'dist';
 const BILD = /\.(avif|webp|jpe?g|png|gif)$/i;
 
-const alle = (ordner) => readdirSync(ordner, { withFileTypes: true })
-  .flatMap((e) => (e.isDirectory() ? alle(join(ordner, e.name)) : [join(ordner, e.name)]));
-
-const text = alle(DIST).filter((f) => /\.(html|css|js|json|xml|txt|webmanifest)$/i.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
+const text = alleDateien(DIST).filter((f) => /\.(html|css|js|json|xml|txt|webmanifest)$/i.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
 const verwiesen = new Set();
 for (const [, name] of text.matchAll(/_astro\/([^"'\s,)>?#]+?\.(?:avif|webp|jpe?g|png|gif))/gi)) {
   verwiesen.add(name);
-  try { verwiesen.add(decodeURIComponent(name)); } catch { /* ungültige Kodierung: der rohe Name genügt */ }
+  verwiesen.add(dekodiere(name));
 }
 
 let geloescht = 0;

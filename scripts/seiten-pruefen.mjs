@@ -1,44 +1,60 @@
-// Prüft nach dem Bauen jede Seite in dist/: Sprache Deutsch, genau ein h1, Titel, Beschreibung und canonical
-// gesetzt, jedes Bild mit alt, jeder interne Link und jede eingebundene Datei vorhanden, keine Geviertstriche
-// (U+2014) oder Mittelpunkte (U+00B7) in Titeln und Texten. Endet mit Code 1 bei einem Fund.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// Prüft nach dem Bauen jede Seite in dist/: Sprache Deutsch, genau ein h1, Titel und Beschreibung gesetzt,
+// canonical (außer auf Seiten mit noindex), jedes Bild mit alt, jeder interne Link samt Sprungmarke und jede
+// eingebundene Datei vorhanden, keine Geviertstriche (U+2014) oder Mittelpunkte (U+00B7) im fertigen Text, auch
+// nicht als HTML-Entität. Endet mit Code 1 bei einem Fund.
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { alleDateien, dekodiere } from './lib/dateien.mjs';
 
 const DIST = 'dist';
-const alle = (ordner) => readdirSync(ordner, { withFileTypes: true })
-  .flatMap((e) => (e.isDirectory() ? alle(join(ordner, e.name)) : [join(ordner, e.name)]));
-const seiten = alle(DIST).filter((f) => f.endsWith('.html'));
+const seiten = alleDateien(DIST).filter((f) => f.endsWith('.html'));
+const html = new Map(seiten.map((f) => [f, readFileSync(f, 'utf8')]));
 
-/** Gibt es zu einem internen Pfad eine Datei in dist/? */
-function vorhanden(pfad) {
-  const ohne = decodeURIComponent(pfad.split(/[?#]/)[0]);
-  if (!ohne || ohne === '/') return true;
+/** Die Datei in dist/ zu einem internen Pfad, oder null. */
+function datei(pfad) {
+  const ohne = dekodiere(pfad.split(/[?#]/)[0]);
   const ziel = join(DIST, ohne);
-  if (existsSync(ziel) && statSync(ziel).isFile()) return true;
-  return existsSync(join(ziel, 'index.html'));
+  if (existsSync(ziel) && statSync(ziel).isFile()) return ziel;
+  const index = join(ziel, 'index.html');
+  return existsSync(index) ? index : null;
 }
 
-const fehler = [];
-for (const datei of seiten) {
-  const html = readFileSync(datei, 'utf8');
-  const name = datei.slice(DIST.length);
-  const melde = (text) => fehler.push(`${name}: ${text}`);
+/** HTML-Entitäten für Geviertstrich und Mittelpunkt in die Zeichen zurückverwandeln. */
+const entitaeten = (text) => text
+  .replace(/&mdash;|&#8212;|&#x2014;/gi, '\u2014')
+  .replace(/&middot;|&#183;|&#xb7;/gi, '\u00b7');
 
-  if (!/<html lang="de">/.test(html)) melde('lang="de" fehlt');
-  const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+const fehler = [];
+for (const [pfad, inhalt] of html) {
+  const melde = (text) => fehler.push(`${pfad.slice(DIST.length)}: ${text}`);
+  const noindex = /<meta name="robots" content="noindex">/.test(inhalt);
+
+  if (!/<html lang="de">/.test(inhalt)) melde('lang="de" fehlt');
+  const h1 = (inhalt.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) melde(`${h1} Überschriften h1 statt einer`);
-  if (!/<title>[^<]{3,}<\/title>/.test(html)) melde('Titel fehlt');
-  if (!/<meta name="description" content="[^"]{20,}">/.test(html)) melde('Beschreibung fehlt oder ist zu kurz');
-  if (!/<link rel="canonical" href="https:\/\/[^"]+">/.test(html)) melde('canonical fehlt');
-  for (const img of html.match(/<img\b[^>]*>/g) ?? []) if (!/\salt="/.test(img)) melde(`Bild ohne alt: ${img.slice(0, 80)}`);
-  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
-  if (/[\u2014\u00b7]/.test(text) || /[\u2014\u00b7]/.test(html.match(/<title>.*?<\/title>/)?.[0] ?? '')) melde('Geviertstrich oder Mittelpunkt im Text');
-  for (const [, pfad] of html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) if (!vorhanden(pfad)) melde(`toter Verweis ${pfad}`);
-  for (const [, satz] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
-    for (const teil of satz.split(',')) {
-      const pfad = teil.trim().split(/\s+/)[0];
-      if (pfad.startsWith('/') && !vorhanden(pfad)) melde(`toter Verweis ${pfad}`);
-    }
+  if (!/<title>[^<]{3,}<\/title>/.test(inhalt)) melde('Titel fehlt');
+  if (!/<meta name="description" content="[^"]{20,}">/.test(inhalt)) melde('Beschreibung fehlt oder ist zu kurz');
+  const canonical = inhalt.match(/<link rel="canonical" href="(https:\/\/[^"]+)">/)?.[1];
+  if (!canonical && !/\/404\.html$/.test(pfad)) melde('canonical fehlt');
+  if (canonical && !datei(new URL(canonical).pathname)) melde(`canonical zeigt auf eine Seite, die es nicht gibt: ${canonical}`);
+  if (/\/404\.html$/.test(pfad) && (canonical || !noindex)) melde('die Fehlerseite braucht noindex und kein canonical');
+  for (const img of inhalt.match(/<img\b[^>]*>/g) ?? []) if (!/\salt="/.test(img)) melde(`Bild ohne alt: ${img.slice(0, 80)}`);
+
+  const text = entitaeten(inhalt.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '));
+  if (/[\u2014\u00b7]/.test(text)) melde('Geviertstrich oder Mittelpunkt im Text');
+
+  const verweise = [...inhalt.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)].map((m) => m[1]);
+  for (const [, satz] of inhalt.matchAll(/\ssrcset="([^"]+)"/g)) {
+    verweise.push(...satz.split(',').map((t) => t.trim().split(/\s+/)[0]).filter((p) => p.startsWith('/')));
+  }
+  for (const v of verweise) {
+    const ziel = datei(v);
+    if (!ziel) { melde(`toter Verweis ${v}`); continue; }
+    const marke = v.split('#')[1];
+    if (marke && ziel.endsWith('.html') && !(html.get(ziel) ?? '').includes(`id="${dekodiere(marke)}"`)) melde(`Sprungmarke fehlt: ${v}`);
+  }
+  for (const [, marke] of inhalt.matchAll(/\shref="#([^"]+)"/g)) {
+    if (!inhalt.includes(`id="${dekodiere(marke)}"`)) melde(`Sprungmarke fehlt auf der Seite: #${marke}`);
   }
 }
 
