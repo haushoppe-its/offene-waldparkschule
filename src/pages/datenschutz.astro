@@ -2,18 +2,57 @@
 import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
 ---
-<Seite bereich="start" unterseite navMarkieren={false} titel="Datenschutz" beschreibung="Datenschutzerklärung der Gemeinschaftsschule Waldparkschule Heidelberg.">
-  <Buehne tier="fuchs" ton="gruen" titel="Datenschutz." satz="Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst." />
+<Seite bereich="start" unterseite navMarkieren={false} titel="Datenschutz" beschreibung="Datenschutzerklärung der Gemeinschaftsschule Waldparkschule Heidelberg: keine Cookies, kein Tracking, keine Formulare.">
+  <Buehne tier="fuchs" ton="gruen" titel="Datenschutz."
+    satz="Kurz gesagt: Wir wollen Ihre Daten nicht haben, und wir speichern sie auch nicht. Keine Cookies, kein Tracking, keine Formulare." />
 
-  <section class="section" id="erklaerung" aria-labelledby="erklaerung-titel">
+  <section class="section" id="verantwortlich" aria-labelledby="verantwortlich-titel">
     <div class="wrap split">
       <div class="head">
-        <h2 id="erklaerung-titel">Datenschutzerklärung.</h2>
-        <p class="hinweis">Entwurf: Die Datenschutzerklärung für die neue Website stellt die Schule bereit.</p>
+        <h2 id="verantwortlich-titel">Wer verantwortlich ist.</h2>
+        <p class="lead">Für diese Website ist die Schule verantwortlich. Bei Fragen zum Datenschutz schreiben Sie uns einfach.</p>
       </div>
       <address class="angaben">
-        <div><h3>Verantwortlich</h3><p class="text">Waldparkschule Heidelberg<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
-        <div><h3>Kontakt</h3><p class="text"><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a></p></div>
+        <div><h3>Verantwortlich</h3><p class="text">Gemeinschaftsschule Waldparkschule Heidelberg<br>vertreten durch Thilo Engelhardt, Rektor<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
+        <div><h3>Kontakt</h3><p class="text"><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a><br>Telefon <a href="tel:+496221893770">06221 893770</a></p></div>
+        <div><h3>Datenschutzbeauftragte</h3><p class="text">Platzhalter: Name und Kontakt ergänzt die Schule.</p></div>
+      </address>
+    </div>
+  </section>
+
+  <section class="section" id="verarbeitung" aria-labelledby="verarbeitung-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="verarbeitung-titel">Was beim Besuch passiert.</h2>
+        <p class="lead">Die Website ist eine Sammlung fertiger Seiten. Sie fragt nichts ab, merkt sich nichts und lädt nichts von fremden Servern nach.</p>
+      </div>
+      <ul class="features features-2">
+        <li class="feature"><h3>Ausliefern der Seiten</h3><p class="text">Die Seiten liefert Cloudflare aus (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Dabei verarbeitet Cloudflare kurz die technisch nötigen Verbindungsdaten, etwa IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser, um die Seite auszuliefern und vor Angriffen zu schützen. Wir selbst werten diese Daten nicht aus. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit § 4 Landesdatenschutzgesetz: Eine Schule informiert über sich.</p></li>
+        <li class="feature"><h3>Keine Cookies, kein Tracking</h3><p class="text">Wir setzen keine Cookies, zählen keine Besuche und binden keine Dienste Dritter ein: keine Schriften, Videos, Karten oder Werbung von fremden Servern. Auch die Instagram-Beiträge auf der Seite sind Kopien, die wir selbst ausliefern; Ihr Browser spricht dabei nicht mit Instagram.</p></li>
+        <li class="feature"><h3>Links nach draußen</h3><p class="text">Manche Links führen zu anderen Angeboten, etwa zu Instagram, IServ, WebUntis oder zur Essensbestellung. Erst wenn Sie einen solchen Link anklicken, verlassen Sie unsere Website; dort gilt der Datenschutz des jeweiligen Anbieters.</p></li>
+        <li class="feature"><h3>E-Mail und Telefon</h3><p class="text">Schreiben Sie uns oder rufen Sie an, nutzen wir Ihre Angaben nur, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit § 4 Landesdatenschutzgesetz.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="mitmachen" aria-labelledby="mitmachen-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="mitmachen-titel">Mitmachen über GitHub.</h2>
+        <p class="lead">Der Quelltext dieser Website liegt öffentlich auf GitHub. Wer dort einen Vorschlag einreicht, macht das mit dem eigenen GitHub-Konto; dafür gilt der Datenschutz von GitHub. Ihr Vorschlag ist mit Ihrem Kontonamen öffentlich sichtbar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rechte" aria-labelledby="rechte-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="rechte-titel">Ihre Rechte.</h2>
+        <p class="lead">Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art. 15 bis 21 DSGVO). Eine formlose Mail genügt.</p>
+      </div>
+      <address class="angaben">
+        <div><h3>Beschwerde</h3><p class="text">Sie können sich bei der Aufsichtsbehörde beschweren: dem Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p><a class="link-arrow" href="https://www.baden-wuerttemberg.datenschutz.de/">Zur Aufsichtsbehörde</a></div>
+        <div><h3>Stand</h3><p class="text">Dezember 2026</p></div>
       </address>
     </div>
   </section>
