@@ -47,3 +47,8 @@ export { sortiername };
 export async function meilensteine() {
   return (await getCollection('meilensteine')).map((m) => m.data).sort((a, b) => a.reihenfolge - b.reihenfolge);
 }
+
+/** Instagram-Highlights, höchstens vier (mit dem Link zum Profil sind es fünf). */
+export async function highlights() {
+  return (await getCollection('highlights')).map((h) => h.data).sort((a, b) => a.reihenfolge - b.reihenfolge).slice(0, 4);
+}

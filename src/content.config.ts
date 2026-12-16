@@ -14,4 +14,5 @@ export const collections = {
   termine: sammlung('termine'),
   kollegium: sammlung('kollegium'),
   meilensteine: sammlung('meilensteine'),
+  highlights: sammlung('highlights'),
 };

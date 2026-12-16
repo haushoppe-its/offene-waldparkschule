@@ -1,12 +1,13 @@
 ---
 // Ein bis drei Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js),
 // ohne JavaScript das Foto selbst.
-// Ein Foto ist der Name einer Datei im Designsystem oder ein Bild aus einer Sammlung der Redaktion.
-import type { ImageMetadata } from 'astro';
+// Ein Foto ist der Name einer Datei im Designsystem oder ein Bild mit Adresse und Maßen (aus einer Sammlung
+// der Redaktion oder von Instagram).
 import { foto } from '../lib/bilder';
 
+type Bild = { src: string; width: number; height: number };
 interface Props {
-  fotos: ({ datei: string } | { bild: ImageMetadata })[] & { alt: string; satz: string }[];
+  fotos: ({ datei: string } | { bild: Bild })[] & { alt: string; satz: string }[];
 }
 const { fotos } = Astro.props;
 if (fotos.length < 1 || fotos.length > 3) throw new Error('Eine Fotowand zeigt ein bis drei Fotos.');

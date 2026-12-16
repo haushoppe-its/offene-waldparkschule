@@ -11,7 +11,7 @@ export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
 
 /**
  * Feldtypen:
- * - text: eine Zeile; mehrzeilig: ein kurzer Absatz ohne Formatierung
+ * - text: eine Zeile, auf Wunsch mit `muster` ([regulärer Ausdruck, Meldung]); mehrzeilig: ein kurzer Absatz ohne Formatierung
  * - datum: ein Tag (JJJJ-MM-TT)
  * - auswahl: genau eine der `optionen`
  * - email, zahl
@@ -66,6 +66,18 @@ export const SAMMLUNGEN = {
       { name: 'reihenfolge', label: 'Reihenfolge (nur Schulleitung, Verwaltung, Begleitung; kleinere Zahl zuerst)', typ: 'zahl', pflicht: false },
     ],
   },
+  highlights: {
+    titel: 'Instagram-Highlights',
+    einzeln: 'Highlight',
+    hinweis: 'Dauerhafte Highlights auf Instagram, als Links unter dem Feed. Höchstens vier.',
+    ordner: 'src/content/highlights',
+    text: false,
+    felder: [
+      { name: 'titel', label: 'Titel', typ: 'text', pflicht: true, min: 3, max: 30 },
+      { name: 'link', label: 'Adresse des Highlights', typ: 'text', pflicht: true, muster: [String.raw`^https://www\.instagram\.com/stories/highlights/[0-9]+/?$`, 'Die Adresse sieht so aus: https://www.instagram.com/stories/highlights/1234567890/'] },
+      { name: 'reihenfolge', label: 'Reihenfolge', typ: 'zahl', pflicht: true },
+    ],
+  },
   meilensteine: {
     titel: 'Meilensteine',
     einzeln: 'Meilenstein',
@@ -88,6 +100,7 @@ function zodFeld(feld, image) {
       s = z.string().trim();
       if (feld.min) s = s.min(feld.min, `${feld.label}: mindestens ${feld.min} Zeichen`);
       if (feld.max) s = s.max(feld.max, `${feld.label}: höchstens ${feld.max} Zeichen`);
+      if (feld.muster) s = s.regex(new RegExp(feld.muster[0]), feld.muster[1]);
       break;
     case 'datum':
       s = z.coerce.date();
@@ -132,7 +145,7 @@ function editorFeld(feld) {
   const basis = { name: feld.name, label: feld.label, required: feld.pflicht };
   const laenge = { ...(feld.min && { minlength: feld.min }), ...(feld.max && { maxlength: feld.max }) };
   switch (feld.typ) {
-    case 'text': return { ...basis, widget: 'string', ...laenge };
+    case 'text': return { ...basis, widget: 'string', ...laenge, ...(feld.muster && { pattern: feld.muster }) };
     case 'mehrzeilig': return { ...basis, widget: 'text', ...laenge };
     case 'datum': return { ...basis, widget: 'datetime', format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false };
     case 'auswahl': return { ...basis, widget: 'select', options: feld.optionen };

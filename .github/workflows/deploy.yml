@@ -1,7 +1,12 @@
 name: Deploy
 
 # Baut die Website und lädt sie auf Cloudflare Pages: bei jedem Push auf main und jede Nacht, damit vergangene
-# Termine verschwinden. Ohne Token (CLOUDFLARE_API_TOKEN, nur Cloudflare Pages Edit) wird nur gebaut.
+# Termine verschwinden und neue Instagram-Beiträge erscheinen. Ohne Token (CLOUDFLARE_API_TOKEN, nur Cloudflare
+# Pages Edit) wird nur gebaut.
+#
+# Instagram: INSTAGRAM_TOKEN gilt 60 Tage ab der letzten Verlängerung. Der Lauf verlängert ihn jede Nacht und
+# schreibt ihn zurück; dafür braucht es GH_SECRETS_TOKEN (fine-grained, nur dieses Repository, Secrets: Read and
+# write). Ohne Instagram-Token übernimmt der Build den zuletzt veröffentlichten Feed.
 on:
   push:
     branches: [main]
@@ -31,6 +36,33 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Instagram-Token verlängern
+        id: instagram
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          set -uo pipefail
+          token="$INSTAGRAM_TOKEN"
+          if [ -n "$token" ]; then
+            neu=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}" | jq -r '.access_token // empty') || neu=""
+            if [ -n "$neu" ]; then
+              echo "::add-mask::$neu"
+              token="$neu"
+              if [ -n "${GH_TOKEN:-}" ]; then
+                gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY" --body "$neu" && echo "Instagram-Token verlängert und gespeichert."
+              else
+                echo "::warning::GH_SECRETS_TOKEN fehlt: Der verlängerte Instagram-Token wird nicht gespeichert."
+              fi
+            else
+              echo "::warning::Instagram-Token ließ sich nicht verlängern, der Build nutzt den bisherigen."
+            fi
+          fi
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+      - name: Instagram holen
+        env:
+          INSTAGRAM_TOKEN: ${{ steps.instagram.outputs.token }}
+        run: node scripts/instagram-holen.mjs
       - run: npm run build
       - name: Hochladen
         if: env.CLOUDFLARE_API_TOKEN != ''

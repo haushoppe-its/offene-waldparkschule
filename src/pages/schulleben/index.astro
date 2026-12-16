@@ -5,6 +5,7 @@ import Fotowand from '../../components/Fotowand.astro';
 import Marker from '../../components/Marker.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
+import Instagram from '../../components/Instagram.astro';
 import { meilensteine } from '../../lib/inhalte';
 
 const stufen = await meilensteine();
@@ -63,6 +64,8 @@ const stufen = await meilensteine();
       </ul>
     </div>
   </section>
+
+  <Instagram />
 
   <section class="section" id="freundeskreis" aria-labelledby="freunde-titel">
     <div class="wrap">

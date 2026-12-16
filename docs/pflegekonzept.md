@@ -137,7 +137,7 @@ Die Schule verschickt regelmäßig eine Rundmail mit allen Terminen der nächste
 
 Die Schule zeigt auf der Website ihre Instagram-Reels als Feed, gebaut wie auf haushoppe-its.de:
 
-- Ein nächtlicher Lauf in der GitHub Action holt die Reels über die Instagram-API und speichert Vorschaubild und Daten im Repository.
+- Ein nächtlicher Lauf in der GitHub Action holt die neuesten Beiträge und Reels über die Instagram-API, mit Vorschaubild, und baut die Website damit (`scripts/instagram-holen.mjs`). Antwortet Instagram nicht, übernimmt der Build den zuletzt veröffentlichten Stand der Website; nichts wird ins Repository zurückgeschrieben, `main` bleibt nur über Pull-Requests erreichbar.
 - Die Website selbst nimmt beim Aufruf keinen Kontakt zu Instagram auf; es wird nichts eingebettet.
 - Der Zugangsschlüssel der API gilt 60 Tage und wird vom Lauf selbst verlängert.
 

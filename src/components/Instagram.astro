@@ -1,0 +1,31 @@
+---
+// Die neuesten Beiträge der Schule auf Instagram als Fotowand, darunter Profil und Highlights als Links.
+// Die Daten legt scripts/instagram-holen.mjs vor dem Bauen ab; ohne Daten und Highlights entfällt die Sektion.
+import { existsSync, readFileSync } from 'node:fs';
+import Fotowand from './Fotowand.astro';
+import Marker from './Marker.astro';
+import { highlights } from '../lib/inhalte';
+
+type Beitrag = { shortcode: string; url: string; satz: string; alt: string; breite: number; hoehe: number };
+const datei = 'public/instagram/daten.json';
+const beitraege: Beitrag[] = existsSync(datei) ? JSON.parse(readFileSync(datei, 'utf8')) : [];
+const extras = await highlights();
+const PROFIL = 'https://www.instagram.com/waldparkschule_heidelberg/';
+---
+{(beitraege.length > 0 || extras.length > 0) && (
+  <section class="section" id="instagram" aria-labelledby="instagram-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="instagram-titel">Auf <Marker>Instagram</Marker>.</h2>
+        <p class="lead">Was gerade an der Schule los ist, zeigen wir auch auf Instagram.</p>
+      </div>
+      {beitraege.length > 0 && (
+        <Fotowand fotos={beitraege.map((b) => ({ bild: { src: `/instagram/${b.shortcode}.jpg`, width: b.breite, height: b.hoehe }, alt: b.alt, satz: b.satz }))} />
+      )}
+      <p class="linkreihe">
+        <a class="link-arrow" href={PROFIL}>Zu Instagram</a>
+        {extras.map((h) => <a class="link-arrow" href={h.link}>{h.titel}</a>)}
+      </p>
+    </div>
+  </section>
+)}

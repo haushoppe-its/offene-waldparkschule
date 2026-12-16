@@ -37,6 +37,8 @@ jobs:
           BESCHREIBUNG: ${{ github.event.pull_request.body }}
         run: node scripts/pruefung/pr-pruefen.mjs
       - run: npm run check
+      - name: Instagram (veröffentlichter Stand, ohne Token)
+        run: node scripts/instagram-holen.mjs
       - run: npm run build
       - name: Nummer des Pull-Requests für die Vorschau
         if: github.event_name == 'pull_request'
