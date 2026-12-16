@@ -1,0 +1,48 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+---
+<Seite bereich="start" unterseite navMarkieren={false} titel="Impressum" beschreibung="Impressum der Gemeinschaftsschule Waldparkschule Heidelberg.">
+  <Buehne tier="fuchs" ton="gruen" titel="Impressum." satz="Angaben gemäß den gesetzlichen Regelungen zu den Informationspflichten und der Anbieterkennzeichnung im Internet." />
+
+  <section class="section" id="anbieter" aria-labelledby="anbieter-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="anbieter-titel">Betreiber und Kontakt.</h2>
+        <p class="hinweis">Entwurf: Die Angaben stammen aus dem Impressum unserer bisherigen Website. Die Schule prüft die Rechtsgrundlagen und ergänzt, wer die Website gestaltet und technisch umsetzt.</p>
+      </div>
+      <address class="angaben">
+        <div><h3>Betreiber</h3><p class="text">Waldparkschule Heidelberg<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
+        <div><h3>Kontakt</h3><p class="text">Telefon <a href="tel:+496221893770">06221 893770</a><br>Fax 06221 351111<br><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a></p></div>
+        <div><h3>Vertretung</h3><p class="text">Die Waldparkschule Heidelberg wird vertreten durch Thilo Engelhardt (Rektor).</p></div>
+        <div><h3>Verantwortlich für die Inhalte</h3><p class="text">Thilo Engelhardt<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
+      </address>
+    </div>
+  </section>
+
+  <section class="section" id="haftung" aria-labelledby="haftung-titel">
+    <div class="wrap">
+      <div class="head"><h2 id="haftung-titel">Haftungsausschluss.</h2></div>
+      <div class="flow">
+        <h3>Haftungsbeschränkung</h3>
+        <p class="text">Die Inhalte dieser Website werden mit größtmöglicher Sorgfalt erstellt. Der Anbieter übernimmt jedoch keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Inhalte. Die Nutzung der Inhalte der Website erfolgt auf eigene Gefahr des Nutzers. Namentlich gekennzeichnete Beiträge geben die Meinung des jeweiligen Autors und nicht immer die Meinung des Anbieters wieder. Mit der reinen Nutzung der Website des Anbieters kommt keinerlei Vertragsverhältnis zwischen dem Nutzer und dem Anbieter zustande.</p>
+        <h3>Externe Links</h3>
+        <p class="text">Diese Website enthält Verknüpfungen zu Websites Dritter („externe Links“). Diese Websites unterliegen der Haftung der jeweiligen Betreiber. Der Anbieter hat bei der erstmaligen Verknüpfung der externen Links die fremden Inhalte daraufhin überprüft, ob etwaige Rechtsverstöße bestehen. Zu dem Zeitpunkt waren keine Rechtsverstöße ersichtlich. Der Anbieter hat keinerlei Einfluss auf die aktuelle und zukünftige Gestaltung und auf die Inhalte der verknüpften Seiten. Das Setzen von externen Links bedeutet nicht, dass sich der Anbieter die hinter dem Verweis oder Link liegenden Inhalte zu Eigen macht. Eine ständige Kontrolle dieser externen Links ist für den Anbieter ohne konkrete Hinweise auf Rechtsverstöße nicht zumutbar. Bei Kenntnis von Rechtsverstößen werden jedoch derartige externe Links unverzüglich gelöscht.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lizenzen" aria-labelledby="lizenzen-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="lizenzen-titel">Offen für alle.</h2>
+        <p class="lead">Der Quelltext dieser Website ist öffentlich. Alle, die mitmachen möchten, können Änderungen vorschlagen.</p>
+      </div>
+      <ul class="features features-3">
+        <li class="feature"><h3>Quelltext</h3><p class="text">Der Quelltext steht unter der MIT-Lizenz.</p><a class="link-arrow" href="https://github.com/haushoppe-its/offene-waldparkschule">Zum Quelltext</a></li>
+        <li class="feature"><h3>Neue Inhalte</h3><p class="text">Texte, Grafiken und Gestaltung, die für diese Website neu entstanden sind, stehen unter CC0 1.0 Universell.</p></li>
+        <li class="feature"><h3>Ausnahmen</h3><p class="text">Fotos der Schule, die Zeichnungen der Waldparktiere von Mehrdad Zaeri und andere Werke Dritter stehen unter den Bedingungen ihrer Urheber.</p></li>
+      </ul>
+    </div>
+  </section>
+</Seite>

@@ -1,0 +1,20 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Buehne from '../components/Buehne.astro';
+---
+<Seite bereich="start" unterseite navMarkieren={false} titel="Datenschutz" beschreibung="Datenschutzerklärung der Gemeinschaftsschule Waldparkschule Heidelberg.">
+  <Buehne tier="fuchs" ton="gruen" titel="Datenschutz." satz="Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst." />
+
+  <section class="section" id="erklaerung" aria-labelledby="erklaerung-titel">
+    <div class="wrap split">
+      <div class="head">
+        <h2 id="erklaerung-titel">Datenschutzerklärung.</h2>
+        <p class="hinweis">Entwurf: Die Datenschutzerklärung für die neue Website stellt die Schule bereit.</p>
+      </div>
+      <address class="angaben">
+        <div><h3>Verantwortlich</h3><p class="text">Waldparkschule Heidelberg<br>Am Waldrand 21<br>69126 Heidelberg</p></div>
+        <div><h3>Kontakt</h3><p class="text"><a href="mailto:schulleitung@waldparkschule.de">schulleitung@waldparkschule.de</a></p></div>
+      </address>
+    </div>
+  </section>
+</Seite>

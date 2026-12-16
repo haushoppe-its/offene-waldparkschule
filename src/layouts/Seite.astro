@@ -13,15 +13,17 @@ interface Props {
   beschreibung: string;
   titel?: string;
   unterseite?: boolean;
+  /** false: die Seite gehört zu keinem Bereich (etwa das Impressum) und markiert nichts in der Navigation. */
+  navMarkieren?: boolean;
 }
 
-const { bereich: id, beschreibung, titel, unterseite = false } = Astro.props;
+const { bereich: id, beschreibung, titel, unterseite = false, navMarkieren = true } = Astro.props;
 const b = bereich(id);
 const seitentitel = id === 'start' && !unterseite
   ? 'Waldparkschule Heidelberg | Mehr als Schule'
   : `${titel ?? b.titel} | Waldparkschule Heidelberg`;
 const zeichen = tier(`${b.tier}-zeichen`);
-const markierung = (eintrag: Bereich) => (eintrag !== id ? undefined : unterseite ? 'true' : 'page');
+const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? undefined : unterseite ? 'true' : 'page');
 ---
 <!doctype html>
 <html lang="de">

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 4203",
-    "build": "astro build",
+    "build": "astro build && node scripts/weiterleitungen-pruefen.mjs",
     "preview": "astro preview --port 4203",
     "check": "node scripts/typografie-pruefen.mjs && node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\"",
     "astro": "astro",

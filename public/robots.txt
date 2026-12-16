@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://waldparkschule-live.haushoppe-its.de/sitemap-index.xml
