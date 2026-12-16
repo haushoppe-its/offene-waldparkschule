@@ -43,6 +43,9 @@ test('Markdown: kein HTML, keine Skript-Links, kein import', () => {
   assert.equal(pruefeMarkdown('a.md', '<!-- versteckt -->').length, 1);
   assert.equal(pruefeMarkdown('a.md', '[klick](javascript:alert(1))').length, 1);
   assert.equal(pruefeMarkdown('a.md', '[klick][x]\n\n[x]: data:text/html,hallo').length, 1);
+  assert.equal(pruefeMarkdown('a.md', '[klick](javascript&#58;alert(1))').length, 1);
+  assert.equal(pruefeMarkdown('a.md', '[klick](javascript&colon;alert(1))').length, 1);
+  assert.equal(pruefeMarkdown('a.md', '[klick](&#x6A;avascript:alert(1))').length, 1);
   assert.equal(pruefeMarkdown('a.md', 'import X from "y"\n').length, 1);
   assert.deepEqual(pruefeMarkdown('a.md', 'Kleiner als: 3 < 4'), []);
 });

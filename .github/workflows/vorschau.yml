@@ -29,17 +29,24 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Gebaute Seite holen
         env:
           LAUF: ${{ github.event.workflow_run.id }}
         run: gh run download "$LAUF" --repo "$GITHUB_REPOSITORY" --name vorschau --dir vorschau
-      - name: Nummer prüfen
+      # Das Artefakt stammt aus einem Lauf über fremden Code und ist nicht vertrauenswürdig. Die Nummer gilt nur,
+      # wenn dieser Pull-Request genau den Commit trägt, den CI gebaut hat. Dateien, die Cloudflare Pages als
+      # Code ausführen würde (_worker.js, _routes.json, functions/), werden entfernt.
+      - name: Nummer und Inhalt prüfen
         id: pr
+        env:
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: |
           nummer=$(cat vorschau/.pr-nummer)
           [[ "$nummer" =~ ^[0-9]+$ ]] || { echo "Ungültige Nummer"; exit 1; }
-          rm vorschau/.pr-nummer
+          kopf=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$nummer" --jq '.head.sha')
+          [ "$kopf" = "$COMMIT" ] || { echo "Pull-Request $nummer trägt nicht den gebauten Commit"; exit 1; }
+          rm -rf vorschau/.pr-nummer vorschau/_worker.js vorschau/_routes.json vorschau/functions
           echo "nummer=$nummer" >> "$GITHUB_OUTPUT"
       - name: Hochladen
         id: hoch

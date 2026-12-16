@@ -2,6 +2,8 @@
 
 Was automatisch geprüft wird, damit die Website heil bleibt, auch wenn viele mitmachen. Jede Prüfung läuft in der CI (`.github/workflows/ci.yml`) bei jedem Pull-Request und jedem Push auf `main`; schlägt eine fehl, lässt sich der Pull-Request nicht mergen.
 
+Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus dem Pull-Request; erst danach werden Pakete installiert, und zwar ohne Install-Skripte. Die Vorschau (`vorschau.yml`) prüft, dass die Nummer des Pull-Requests zum gebauten Commit gehört, und entfernt Dateien, die Cloudflare Pages als Code ausführen würde.
+
 ## Vor dem Bauen
 
 | Prüfung | Datei | Was sie verlangt |
@@ -15,6 +17,7 @@ Was automatisch geprüft wird, damit die Website heil bleibt, auch wenn viele mi
 | Prüfung | Wo | Was sie verlangt |
 | --- | --- | --- |
 | Schema | `src/lib/sammlungen.mjs` | Jede Datei einer Sammlung hat genau die festgelegten Felder (Zod mit `.strict()`) |
+| Text der Beiträge | `src/lib/html-sicher.mjs` | Vom fertigen HTML bleiben nur die Tags des Editors (Absätze, fett, kursiv, Links, Listen), Links nur zu Seiten der Website, https, Mail und Telefon; alles andere wird Text. Letzte Sicherung, falls etwas an der Prüfung der Pull-Requests vorbeikommt |
 
 ## Nach dem Bauen (`npm run build`)
 

@@ -37,7 +37,10 @@ export function pruefeMarkdown(pfad, text) {
   if (/<\s*[a-zA-Z!/?]/.test(ohneCode)) {
     fehler.push(`${pfad}: Bitte kein HTML verwenden (etwa <div> oder <br>). Formatieren geht mit **fett**, *kursiv*, Listen und Links.`);
   }
-  if (/\]\(\s*(javascript|data|vbscript|file):/i.test(text) || /^\s*\[[^\]]+\]:\s*(javascript|data|vbscript|file):/im.test(text)) {
+  // Entitäten wie &#58; übersetzt der Markdown-Parser, also vorher auch hier.
+  const entschluesselt = text.replace(/&#x([0-9a-f]+);?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);?/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&colon;/gi, ':').replace(/&tab;|&newline;/gi, '');
+  if (/\]\(\s*<?\s*(javascript|data|vbscript|file)\s*:/i.test(entschluesselt.replace(/[\t\r\n]/g, '')) || /^\s*\[[^\]]+\]:\s*<?\s*(javascript|data|vbscript|file)\s*:/im.test(entschluesselt)) {
     fehler.push(`${pfad}: Dieser Link ist nicht erlaubt. Links beginnen mit https://, mailto:, tel: oder / für eine Seite der Website.`);
   }
   if (/^\s*(import|export)\s/m.test(ohneCode.replace(/^---[\s\S]*?\n---/, ''))) {
