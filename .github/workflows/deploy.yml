@@ -76,3 +76,12 @@ jobs:
       - name: Hochladen
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npm run deploy:pages
+      # Cloudflare verwirft fehlerhafte Regeln in _headers ohne Meldung; darum nach dem Hochladen die ausgelieferten
+      # Sicherheits-Header an der Produktionsadresse von Pages prüfen.
+      - name: Header prüfen
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          kopf=$(curl -sS --retry 5 --retry-delay 5 -D - -o /dev/null https://offene-waldparkschule.pages.dev/)
+          for h in content-security-policy strict-transport-security x-frame-options permissions-policy; do
+            echo "$kopf" | grep -qi "^$h:" || { echo "::error::Header $h fehlt"; exit 1; }
+          done

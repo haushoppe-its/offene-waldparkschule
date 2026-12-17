@@ -24,7 +24,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 | Schritt | Datei | Was er tut |
 | --- | --- | --- |
 | Bilder aufräumen | `scripts/bilder-aufraeumen.mjs` | Löscht Bilder ohne Verweis, damit kein Original in voller Auflösung öffentlich liegt (`docs/fotos.md`) |
-| Vorschau kennzeichnen | `scripts/vorschau-kennzeichnen.mjs` | Hält die Vorschau aus Suchmaschinen heraus, solange die Adresse nicht waldparkschule.de ist (`site.mjs`) |
+| Vorschau kennzeichnen | `scripts/vorschau-kennzeichnen.mjs` | Hält die Vorschau aus Suchmaschinen heraus, solange die Adresse nicht waldparkschule.de ist (`site.mjs`), und bricht ab, wenn ein Pfad in `_headers` doppelt vorkommt (Cloudflare wertet je Pfad nur einen Block aus) |
 | Weiterleitungen | `scripts/weiterleitungen-pruefen.mjs` | Jedes Ziel in `_redirects` gibt es, samt Sprungmarke |
 | Seiten | `scripts/seiten-pruefen.mjs` | Jede Seite: Deutsch, genau ein h1, Titel, Beschreibung, canonical, Bilder mit alt, keine toten internen Verweise, Typografie im fertigen Text |
 
