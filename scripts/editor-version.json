@@ -1,0 +1,10 @@
+{
+  "version": "5.11.0",
+  "integrity": "sha512-iXjpKbOSTD5fI1w8Cq+Hacl6ilO9Tc335g4294onSDXPNY+yV1sKX3jmvhZaIsk2ZvQvGeR0qQblj4gz3HiIfw==",
+  "schriften": {
+    "material-symbols-outlined:vf@5.3.13/latin-wght-normal.woff2": "71f54990f38761df33fa97caaf3eb9c2021e41940b2494bcdc22258033d2706f",
+    "noto-mono@5.3.1/latin-400-normal.woff2": "2787a2983d94072a2c6262b1992a2642519800a889bd90ca1042d04a89852d58",
+    "source-sans-3:vf@5.3.2/latin-wght-italic.woff2": "5fbc14d56cea35e60596c72ca969b349443c6a536f74e11748eed8b3a396e61d",
+    "source-sans-3:vf@5.3.2/latin-wght-normal.woff2": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5"
+  }
+}

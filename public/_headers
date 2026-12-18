@@ -14,7 +14,7 @@
 
 # The editor (Sveltia CMS) under /admin talks to GitHub and shows uploaded photos as blob: previews. Its policy
 # follows the Sveltia documentation (section "Setting up Content Security Policy") with the GitHub origins.
-# Script, locales and fonts are served from this site (scripts/editor-holen.sh), so unpkg.com and jsDelivr are
+# Script, locales and fonts are served from this site (scripts/editor-holen.mjs), so unpkg.com and jsDelivr are
 # left out; this also blocks the update check against unpkg.com.
 /admin/*
   ! Content-Security-Policy

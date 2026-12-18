@@ -13,8 +13,9 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 - Anmeldung über GitHub: eine GitHub-OAuth-App der Schule und der Worker `sveltia-cms-auth` im Cloudflare-Konto der Schule.
 - Die Adresse des Workers steht in der Variable `EDITOR_AUTH_URL` des Builds (keine geheime Angabe). Ohne sie meldet man sich im Editor mit einem persönlichen GitHub-Token an.
 - Wer im Editor arbeitet, braucht Schreibrechte im Repository (Team „redaktion“).
-- Der Editor liegt fertig im Repository unter `public/admin/sveltia/`: Skript, nachgeladene Teile, Sprachdateien und Schriften, mit fester Version und Prüfsumme geholt von `scripts/editor-holen.sh`. Das Skript schreibt die beiden Adressen um, unter denen Sveltia Sprachdateien und Schriften sonst bei unpkg.com und jsDelivr holt; so verlässt beim Arbeiten im Editor nur der Verkehr mit GitHub die Seite.
-- Update: im Skript `VERSION` und `INTEGRITY` anpassen (`npm view @sveltia/cms@<version> dist.integrity`), Skript laufen lassen, `npm run build` und `npm run e2e -- e2e/editor.spec.ts`. Bricht das Skript ab, weil Sveltia andere Schriften verlangt, die Liste `SCHRIFTEN` ergänzen. Danach einmal mit einem Zugriffstoken anmelden und einen Eintrag öffnen.
+- Der Editor liegt fertig im Repository unter `public/admin/sveltia/`: Skript, nachgeladene Teile, Sprachdateien und Schriften, geholt von `scripts/editor-holen.mjs`. Version und Prüfsummen stehen in `scripts/editor-version.json`; das Skript übernimmt nur, was dazu passt, und schreibt die beiden Adressen um, unter denen Sveltia Sprachdateien und Schriften sonst bei unpkg.com und jsDelivr holt. So verlässt beim Arbeiten im Editor nur der Verkehr mit GitHub die Seite.
+- Update: unter Actions den Workflow „Editor aktualisieren“ starten. Er holt die neueste Version, baut, prüft den Editor im Browser und schiebt einen Branch; den Pull-Request legt man über den Link in der Zusammenfassung des Laufs an. Nach CI und Vorschau einmal unter `/admin` der Vorschau mit einem Zugriffstoken anmelden und einen Eintrag öffnen, dann mergen. Lokal geht dasselbe mit `node scripts/editor-holen.mjs --neueste`.
+- Verlangt eine neue Version eine neue Schriftfamilie, bricht das Skript ab, bis ihre Lizenz in `LIZENZEN` im Skript steht.
 
 ## Instagram
 

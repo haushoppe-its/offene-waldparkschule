@@ -1,0 +1,73 @@
+name: Editor aktualisieren
+
+# Holt die neueste Version von Sveltia CMS (scripts/editor-holen.mjs --neueste), baut die Website, prüft den Editor
+# im Browser und schiebt das Ergebnis auf einen eigenen Branch. Den Pull-Request legt ein Mensch über den Link in
+# der Zusammenfassung des Laufs an; dann läuft die CI wie bei jedem Vorschlag, mit Vorschau. Actions dürfen in
+# diesem Repository bewusst keine Pull-Requests anlegen. Ist die festgelegte Version schon die neueste, endet der
+# Lauf ohne Branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editor-update
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Neueste Version holen
+        id: holen
+        run: |
+          alt=$(node -p "require('./scripts/editor-version.json').version")
+          node scripts/editor-holen.mjs --neueste
+          neu=$(node -p "require('./scripts/editor-version.json').version")
+          echo "alt=$alt" >> "$GITHUB_OUTPUT"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Sveltia CMS $alt ist die neueste Version, nichts zu tun." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "neu=$neu" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.holen.outputs.neu != ''
+        run: npm ci --ignore-scripts
+      - if: steps.holen.outputs.neu != ''
+        run: npm run check
+      - if: steps.holen.outputs.neu != ''
+        name: Instagram (veröffentlichter Stand, ohne Token)
+        run: node scripts/instagram-holen.mjs
+      - if: steps.holen.outputs.neu != ''
+        run: npm run build
+      - if: steps.holen.outputs.neu != ''
+        name: Browser für die Tests
+        run: npm run playwright -- install --with-deps chromium
+      - if: steps.holen.outputs.neu != ''
+        name: Editor im Browser prüfen
+        run: npm run e2e -- e2e/editor.spec.ts
+      - if: steps.holen.outputs.neu != ''
+        name: Branch schieben
+        env:
+          ALT: ${{ steps.holen.outputs.alt }}
+          NEU: ${{ steps.holen.outputs.neu }}
+        run: |
+          branch="editor/sveltia-$NEU"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add scripts/editor-version.json public/admin/sveltia
+          git commit -m "Editor: Sveltia CMS $NEU (vorher $ALT)"
+          git push --force origin "$branch"
+          {
+            echo "Sveltia CMS $ALT → $NEU liegt auf \`$branch\`; Build und Editor-Test sind grün."
+            echo ""
+            echo "**[Pull-Request anlegen](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1)**, danach CI und Vorschau abwarten, unter /admin mit einem Zugriffstoken anmelden und einen Eintrag öffnen."
+            echo ""
+            echo "Änderungen: https://github.com/sveltia/sveltia-cms/releases"
+          } >> "$GITHUB_STEP_SUMMARY"
