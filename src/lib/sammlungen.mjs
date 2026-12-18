@@ -1,6 +1,6 @@
 // Die eine Quelle für alles, was die Redaktion pflegt: welche Sammlungen es gibt und welche Felder sie haben.
 // Daraus entstehen das Zod-Schema für Astro (src/content.config.ts, mit .strict(): ein unbekanntes Feld lässt den
-// Build scheitern) und die Konfiguration des Editors (scripts/editor-konfig.mjs). Beide sind so immer
+// Build scheitern) und die Konfiguration des Editors (src/pages/admin/config.yml.ts). Beide sind so immer
 // deckungsgleich. Ein Feld ändert man nur hier.
 import { z } from 'astro/zod';
 
@@ -13,7 +13,7 @@ export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
  * Feldtypen:
  * - text: eine Zeile, auf Wunsch mit `muster` ([regulärer Ausdruck, Meldung]); mehrzeilig: ein kurzer Absatz ohne Formatierung
  * - datum: ein Tag (JJJJ-MM-TT)
- * - auswahl: genau eine der `optionen`
+ * - auswahl: genau eine der `optionen`; `beschriftungen` zeigt der Editor statt der gespeicherten Werte
  * - email, zahl
  * - link: Beschriftung und Ziel
  * - fotos: höchstens drei Fotos mit Beschreibung für Blinde (alt), Bildunterschrift und der Bestätigung der Rechte
@@ -34,7 +34,7 @@ export const SAMMLUNGEN = {
       { name: 'anriss', label: 'Kurzfassung (ein bis zwei Sätze für die Übersicht)', typ: 'mehrzeilig', pflicht: true, min: 20, max: 300 },
       { name: 'termin', label: 'Termin (falls der Beitrag einen ankündigt)', typ: 'datum', pflicht: false },
       { name: 'schild', label: 'Schildchen (zum Beispiel „Im Fernsehen“)', typ: 'text', pflicht: false, max: 24 },
-      { name: 'ton', label: 'Farbe des Schildchens', typ: 'auswahl', optionen: TOENE, pflicht: false },
+      { name: 'ton', label: 'Farbe des Schildchens', typ: 'auswahl', optionen: TOENE, beschriftungen: { gruen: 'Grün', tuerkis: 'Türkis', gelb: 'Gelb', orange: 'Orange' }, pflicht: false },
       { name: 'link', label: 'Weiterführender Link', typ: 'link', pflicht: false },
       { name: 'fotos', label: 'Fotos', typ: 'fotos', pflicht: false },
     ],
@@ -148,7 +148,7 @@ function editorFeld(feld) {
     case 'text': return { ...basis, widget: 'string', ...laenge, ...(feld.muster && { pattern: feld.muster }) };
     case 'mehrzeilig': return { ...basis, widget: 'text', ...laenge };
     case 'datum': return { ...basis, widget: 'datetime', format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false };
-    case 'auswahl': return { ...basis, widget: 'select', options: feld.optionen };
+    case 'auswahl': return { ...basis, widget: 'select', options: feld.optionen.map((value) => (feld.beschriftungen?.[value] ? { label: feld.beschriftungen[value], value } : value)) };
     case 'email': return { ...basis, widget: 'string', pattern: ['^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$', 'Bitte eine gültige E-Mail-Adresse eingeben'] };
     case 'zahl': return { ...basis, widget: 'number', value_type: 'int' };
     case 'link': return { ...basis, widget: 'object', fields: [
@@ -171,7 +171,6 @@ export function editorKonfig({ repo, branch = 'main', authUrl }) {
     backend: { name: 'github', repo, branch, ...(authUrl && { base_url: authUrl }) },
     publish_mode: 'editorial_workflow',
     media_folder: 'src/content',
-    public_folder: '',
     collections: Object.entries(SAMMLUNGEN).map(([name, s]) => ({
       name,
       label: s.titel,

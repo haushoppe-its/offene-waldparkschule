@@ -17,7 +17,7 @@ for (const [name, sammlung] of Object.entries(SAMMLUNGEN)) {
     for (const f of felder) {
       const zf = schema.shape[f.name];
       assert.equal(f.required, !zf.safeParse(undefined).success, `${f.name}: Pflicht stimmt nicht überein`);
-      if (f.widget === 'select') assert.deepEqual(f.options, zf.unwrap?.().options ?? zf.options, `${f.name}: Auswahl`);
+      if (f.widget === 'select') assert.deepEqual(f.options.map((o) => o.value ?? o), zf.unwrap?.().options ?? zf.options, `${f.name}: Auswahl`);
     }
     assert.equal(editor.fields.some((f) => f.name === 'body'), sammlung.text);
   });
