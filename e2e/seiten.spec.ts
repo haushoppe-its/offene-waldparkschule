@@ -1,5 +1,5 @@
 // Jede Seite in fünf Breiten: kein waagerechtes Scrollen, kein Fehler in der Konsole, jeder Text mit genug
-// Kontrast (WCAG AA, e2e/kontrast-pruefen.js), alle Bilder geladen. Die lokale Vorschau liefert public/_headers
+// Kontrast (WCAG AA, e2e/kontrast-pruefen.js), alle Bilder geladen, das Tier der Bühne über keinem Text. Die lokale Vorschau liefert public/_headers
 // nicht aus; die Tests setzen die Content-Security-Policy daraus selbst, damit ein Verstoß als Fehler auffällt.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -15,12 +15,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-// Die festen Seiten. Beitragsseiten kommen aus der Sitemap des Builds, damit die Tests nicht an Inhalten hängen,
-// die die Redaktion ändert.
+// Die festen Seiten und alle Beitragsseiten aus der Sitemap des Builds: Jeder Beitrag hat seine eigene Bühne, und
+// erst ein langer Titel oder eine lange Kurzfassung der Redaktion zeigt, ob das Tier Platz behält.
 const FEST = ['/', '/schule/', '/neu/', '/schulleben/', '/eltern/', '/kollegium/', '/impressum/', '/datenschutz/', '/404.html'];
 const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
-const beitrag = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/schulleben\/[^<]+\/)<\/loc>/g)].map((m) => m[1])[0];
-const SEITEN = beitrag ? [...FEST, beitrag] : FEST;
+const beitraege = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/schulleben\/[^<]+\/)<\/loc>/g)].map((m) => m[1]);
+const SEITEN = [...FEST, ...beitraege];
 const BREITEN = [320, 390, 834, 1440, 2560];
 const kontrast = readFileSync(new URL('./kontrast-pruefen.js', import.meta.url), 'utf8');
 
@@ -42,6 +42,15 @@ for (const breite of BREITEN) {
       await expect.poll(() => page.evaluate(() => [...document.images].every((i) => !i.getAttribute('src') || i.complete)), { timeout: 15_000 }).toBe(true);
 
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), 'waagerechtes Scrollen').toBe(false);
+      const unterTier = await page.evaluate(() => {
+        const tier = document.querySelector('.hero-tier img')?.getBoundingClientRect();
+        if (!tier) return [];
+        return [...document.querySelectorAll('.hero-text > *')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.bottom > tier.top + 10 && r.top < tier.bottom && r.right > tier.left + 10 && r.left < tier.right;
+        }).map((e) => e.tagName);
+      });
+      expect(unterTier, 'Text unter dem Tier der Bühne').toEqual([]);
       const kaputt = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.src));
       expect(kaputt, 'Bilder, die nicht laden').toEqual([]);
       const ergebnis = await page.evaluate((code) => (0, eval)(code), kontrast) as { fehler: unknown[] };

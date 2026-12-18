@@ -32,7 +32,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 
 | Test | Datei | Was er prüft |
 | --- | --- | --- |
-| Seiten in fünf Breiten | `e2e/seiten.spec.ts` | 320, 390, 834, 1440 und 2560 px: kein waagerechtes Scrollen, keine Fehler in der Konsole, alle Bilder geladen, jeder Text mit Kontrast nach WCAG AA (`e2e/kontrast-pruefen.js`), keine Verletzung der Content-Security-Policy aus `public/_headers` |
+| Seiten in fünf Breiten | `e2e/seiten.spec.ts` | Alle festen Seiten und alle Beiträge bei 320, 390, 834, 1440 und 2560 px: kein waagerechtes Scrollen, kein Text unter dem Tier der Bühne, keine Fehler in der Konsole, alle Bilder geladen, jeder Text mit Kontrast nach WCAG AA (`e2e/kontrast-pruefen.js`), keine Verletzung der Content-Security-Policy aus `public/_headers` |
 | Editor | `e2e/editor.spec.ts` | `/admin/` mit der CSP für den Editor: startet auf Deutsch, lädt Skript, Sprachdatei und Schriften von der eigenen Seite, fragt außer GitHub keinen fremden Server an, keine fehlende Datei, keine Fehler in der Konsole, `noindex` |
 | Bedienung | `e2e/bedienung.spec.ts` | Menü am Telefon samt Escape, Navigation in einer Zeile, Lightbox mit Pfeiltasten und Fokus, Link „Zum Inhalt“ mit der Tastatur, Kopf für Suchmaschinen und Teilen |
 

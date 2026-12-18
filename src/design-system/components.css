@@ -410,7 +410,8 @@ body[data-tier="igel"] {
    daneben groß das Tier. Fest so hoch wie --wps-buehne-hoehe, auf jeder Seite gleich, egal wie viel
    Text darin steht; der Titel wächst mit Breite und Höhe des Fensters, damit er hineinpasst. Das
    Tier steht unten über die Kante ins Weiß und rechts über den Inhaltsrand, nie über den
-   Fensterrand. Schmal steht der Text oben und das Tier kleiner unten rechts. */
+   Fensterrand. Schmal steht der Text oben und das Tier kleiner unten rechts; unter dem Text bleibt
+   Platz für das Tier, und langer Text macht die Bühne höher, statt unter das Tier zu laufen. */
 .hero {
   position: relative;
   overflow-x: clip;
@@ -464,8 +465,14 @@ body[data-tier="igel"] {
     flex-direction: column;
   }
 
+  .hero-inner {
+    height: auto;
+    min-height: var(--wps-buehne-hoehe);
+  }
+
   .hero-text {
     align-self: stretch;
+    padding-bottom: calc(var(--wps-buehne-hoehe) * 0.42);
   }
 
   .hero .actions .btn {
