@@ -29,4 +29,5 @@ npm run e2e      # Tests im Browser gegen dist/
   - die Zeichnungen der Waldparktiere von Mehrdad Zaeri (`src/design-system/tiere/`),
   - die Fotos der Schule (`src/design-system/fotos/` und Fotos in `src/content/`),
   - die Logos von IServ und Untis (`src/design-system/logos/`),
-  - die Schriften Inter und Patrick Hand (SIL Open Font License, `src/design-system/fonts/LIZENZEN.txt`).
+  - die Schriften Inter und Patrick Hand (SIL Open Font License, `src/design-system/fonts/LIZENZEN.txt`),
+  - der Editor Sveltia CMS (MIT, `public/admin/sveltia/LICENSE.txt`) mit seinen Schriften (SIL Open Font License und Apache 2.0, `public/admin/sveltia/fonts/LIZENZEN.txt`).

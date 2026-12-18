@@ -1,0 +1,3 @@
+Source Sans 3 und Noto Mono: SIL Open Font License 1.1 (https://openfontlicense.org)
+Material Symbols Outlined: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+Bezogen über Fontsource (https://fontsource.org), unverändert.

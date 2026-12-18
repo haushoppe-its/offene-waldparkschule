@@ -1,5 +1,6 @@
 // Prüft nach dem Bauen jede Seite in dist/: Sprache Deutsch, genau ein h1, Titel und Beschreibung gesetzt,
-// canonical (außer auf Seiten mit noindex), jedes Bild mit alt, jeder interne Link samt Sprungmarke und jede
+// canonical (außer auf Seiten mit noindex), der Editor unter /admin/ mit noindex (er baut seine Oberfläche selbst,
+// ohne h1, Beschreibung und canonical), jedes Bild mit alt, jeder interne Link samt Sprungmarke und jede
 // eingebundene Datei vorhanden, keine Geviertstriche (U+2014) oder Mittelpunkte (U+00B7) im fertigen Text, auch
 // nicht als HTML-Entität. Endet mit Code 1 bei einem Fund.
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -28,14 +29,16 @@ const fehler = [];
 for (const [pfad, inhalt] of html) {
   const melde = (text) => fehler.push(`${pfad.slice(DIST.length)}: ${text}`);
   const noindex = /<meta name="robots" content="noindex">/.test(inhalt);
+  const editor = pfad.startsWith(join(DIST, 'admin/'));
+  if (editor && !noindex) melde('der Editor braucht noindex');
 
   if (!/<html lang="de">/.test(inhalt)) melde('lang="de" fehlt');
   const h1 = (inhalt.match(/<h1[\s>]/g) ?? []).length;
-  if (h1 !== 1) melde(`${h1} Überschriften h1 statt einer`);
+  if (h1 !== 1 && !editor) melde(`${h1} Überschriften h1 statt einer`);
   if (!/<title>[^<]{3,}<\/title>/.test(inhalt)) melde('Titel fehlt');
-  if (!/<meta name="description" content="[^"]{20,}">/.test(inhalt)) melde('Beschreibung fehlt oder ist zu kurz');
+  if (!/<meta name="description" content="[^"]{20,}">/.test(inhalt) && !editor) melde('Beschreibung fehlt oder ist zu kurz');
   const canonical = inhalt.match(/<link rel="canonical" href="(https:\/\/[^"]+)">/)?.[1];
-  if (!canonical && !/\/404\.html$/.test(pfad)) melde('canonical fehlt');
+  if (!canonical && !editor && !/\/404\.html$/.test(pfad)) melde('canonical fehlt');
   if (canonical && !datei(new URL(canonical).pathname)) melde(`canonical zeigt auf eine Seite, die es nicht gibt: ${canonical}`);
   if (/\/404\.html$/.test(pfad) && (canonical || !noindex)) melde('die Fehlerseite braucht noindex und kein canonical');
   for (const img of inhalt.match(/<img\b[^>]*>/g) ?? []) if (!/\salt="/.test(img)) melde(`Bild ohne alt: ${img.slice(0, 80)}`);

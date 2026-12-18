@@ -7,3 +7,4 @@ dist/
 public/instagram/
 test-results/
 playwright-report/
+.wrangler/

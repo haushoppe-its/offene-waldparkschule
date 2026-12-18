@@ -1,0 +1,19 @@
+---
+// Der Editor (Sveltia CMS) für die Redaktion. Skript und nachgeladene Teile liegen unter /admin/sveltia/
+// (scripts/editor-holen.sh), die Konfiguration entsteht aus src/lib/sammlungen.mjs (config.yml.ts).
+// Die Seite trägt bewusst kein Layout der Website: Sveltia baut die ganze Oberfläche selbst.
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor | Waldparkschule</title>
+<link rel="cms-config-url" type="application/yaml" href="/admin/config.yml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+</head>
+<body>
+<script is:inline src="/admin/sveltia/sveltia-cms.js"></script>
+</body>
+</html>

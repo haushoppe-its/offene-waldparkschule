@@ -13,6 +13,8 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 - Anmeldung über GitHub: eine GitHub-OAuth-App der Schule und der Worker `sveltia-cms-auth` im Cloudflare-Konto der Schule.
 - Die Adresse des Workers steht in der Variable `EDITOR_AUTH_URL` des Builds (keine geheime Angabe). Ohne sie meldet man sich im Editor mit einem persönlichen GitHub-Token an.
 - Wer im Editor arbeitet, braucht Schreibrechte im Repository (Team „redaktion“).
+- Der Editor liegt fertig im Repository unter `public/admin/sveltia/`: Skript, nachgeladene Teile, Sprachdateien und Schriften, mit fester Version und Prüfsumme geholt von `scripts/editor-holen.sh`. Das Skript schreibt die beiden Adressen um, unter denen Sveltia Sprachdateien und Schriften sonst bei unpkg.com und jsDelivr holt; so verlässt beim Arbeiten im Editor nur der Verkehr mit GitHub die Seite.
+- Update: im Skript `VERSION` und `INTEGRITY` anpassen (`npm view @sveltia/cms@<version> dist.integrity`), Skript laufen lassen, `npm run build` und `npm run e2e -- e2e/editor.spec.ts`. Bricht das Skript ab, weil Sveltia andere Schriften verlangt, die Liste `SCHRIFTEN` ergänzen. Danach einmal mit einem Zugriffstoken anmelden und einen Eintrag öffnen.
 
 ## Instagram
 
