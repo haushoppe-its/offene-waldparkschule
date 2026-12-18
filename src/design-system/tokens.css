@@ -32,15 +32,24 @@
   --wps-link: var(--wps-ink);
 
   /* ---------- Töne ----------
-     Die Mützenfarben der Tiere, kräftig. Jeder Ton bringt seine Schriftfarbe mit (Kontrast in
-     Klammern); .section-ton stellt sie selbst ein. Auf einer Tonfläche steht das Tier, dessen
-     Mütze diese Farbe trägt. */
+     Die Mützenfarben der Tiere, kräftig: Striche, Kanten, Marker und Chips. Als Fläche stehen sie
+     nur in ihrer hellen Fassung (Flächen, unten). */
   --wps-ton-gruen: #a8c43c; /* Fuchs, Schrift schwarz (8,7:1) */
   --wps-ton-tuerkis: #4fd0d0; /* Singvogel, Schrift schwarz (9,2:1) */
   --wps-ton-grau: #b9b7b2; /* Bühne des Igels, Schrift schwarz (8,6:1); gleich hell wie Grün und Türkis */
   --wps-ton-rot: #e3241b; /* Igel: nie als Fläche (zu schwer, 12° neben Orange), nur als Strich und Marker */
   --wps-ton-orange: #fa6e32; /* Eule, Schrift schwarz (6:1) */
   --wps-ton-gelb: #fad20a; /* Dachs, Schrift schwarz (11,7:1) */
+
+  /* ---------- Flächen ----------
+     Die helle Fassung jedes Tons für die Bühne: 55 % Ton, 45 % Weiß (OKLab). Auf ihr hebt sich die
+     kräftige Mütze des Tiers ab, das darauf steht. Schrift schwarz (Kontrast in Klammern);
+     .section-ton stellt sie selbst ein. */
+  --wps-flaeche-gruen: #cedf9d; /* Fuchs (12:1) */
+  --wps-flaeche-tuerkis: #a9e6e5; /* Singvogel (12,4:1) */
+  --wps-flaeche-grau: #d8d7d4; /* Igel (12:1) */
+  --wps-flaeche-orange: #ffb395; /* Eule (10:1) */
+  --wps-flaeche-gelb: #fce89c; /* Dachs (14,1:1) */
 
   /* ---------- Akzent ----------
      Nie als Fläche, nur klein: Datum, Kante eines dringenden Hinweises, Markierung. Himbeerrot
@@ -54,8 +63,9 @@
   --wps-bereich: var(--wps-ton-gelb);
   --wps-strich: 3px; /* Stärke der Striche über Spalten und Beiträgen */
 
-  /* Fläche und Schrift eines Bausteins; .ton-* (components.css) setzt beide. */
+  /* Fläche (hell) und Chip (kräftig) eines Bausteins; .ton-* (components.css) setzt beide. */
   --wps-ton: var(--wps-surface-muted);
+  --wps-ton-chip: var(--wps-surface-muted);
   --wps-auf-ton: var(--wps-ink);
 
   /* ---------- Rückmeldungen ---------- */

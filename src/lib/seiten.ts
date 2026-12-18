@@ -13,13 +13,14 @@ export const BEREICHE: { id: Bereich; pfad: string; titel: string; tier: Tier; t
   { id: 'eltern', pfad: '/eltern/', titel: 'Für Eltern', tier: 'igel', ton: 'grau' },
 ];
 
-/** Farbe der Töne für die Leiste des Browsers am Telefon (theme-color); src/lib/seiten.test.mjs hält sie gleich mit tokens.css. */
+/** Fläche der Töne für die Leiste des Browsers am Telefon (theme-color), dieselbe wie der Kopf; src/lib/seiten.test.mjs
+ *  hält sie gleich mit --wps-flaeche-* in tokens.css. */
 export const TON_FARBE: Record<Ton, string> = {
-  gruen: '#a8c43c',
-  orange: '#fa6e32',
-  tuerkis: '#4fd0d0',
-  gelb: '#fad20a',
-  grau: '#b9b7b2',
+  gruen: '#cedf9d',
+  orange: '#ffb395',
+  tuerkis: '#a9e6e5',
+  gelb: '#fce89c',
+  grau: '#d8d7d4',
 };
 
 export function bereich(id: Bereich) {

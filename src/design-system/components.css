@@ -9,27 +9,32 @@
    Baustein; zwei Bausteine auf einem Element gibt es nicht, nur Baustein plus Ton (.ton-*). */
 
 /* ---------- Töne ----------
-   Setzt Fläche und Schriftfarbe für .section-ton und .chip. */
+   Setzt die helle Fläche für .section-ton und .figur-flaeche und den kräftigen Ton für .chip. */
 .ton-gruen {
-  --wps-ton: var(--wps-ton-gruen);
+  --wps-ton: var(--wps-flaeche-gruen);
+  --wps-ton-chip: var(--wps-ton-gruen);
 }
 
 .ton-tuerkis {
-  --wps-ton: var(--wps-ton-tuerkis);
+  --wps-ton: var(--wps-flaeche-tuerkis);
+  --wps-ton-chip: var(--wps-ton-tuerkis);
 }
 
 .ton-orange {
-  --wps-ton: var(--wps-ton-orange);
+  --wps-ton: var(--wps-flaeche-orange);
+  --wps-ton-chip: var(--wps-ton-orange);
 }
 
 .ton-gelb {
-  --wps-ton: var(--wps-ton-gelb);
+  --wps-ton: var(--wps-flaeche-gelb);
+  --wps-ton-chip: var(--wps-ton-gelb);
 }
 
 /* Grau: die Bühne des Igels. Rot ist keine Fläche; auf dem warmen Grau stehen der weiße Körper und
    die rote Mütze. Gleich hell wie Grün und Türkis, Schrift schwarz. */
 .ton-grau {
-  --wps-ton: var(--wps-ton-grau);
+  --wps-ton: var(--wps-flaeche-grau);
+  --wps-ton-chip: var(--wps-ton-grau);
 }
 
 /* ---------- Bereich ----------
@@ -209,7 +214,7 @@ body[data-tier="igel"] {
   align-self: flex-start;
   min-height: 30px;
   padding: 0 14px;
-  background: var(--wps-ton);
+  background: var(--wps-ton-chip);
   color: var(--wps-auf-ton);
   font-size: var(--wps-text-label);
   font-weight: 600;
