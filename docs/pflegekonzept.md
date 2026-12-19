@@ -15,7 +15,7 @@ Die Website hat keinen Administrationsbereich. Alles liegt öffentlich in einem 
 - Die GitHub-Organisation und das Cloudflare-Konto gehören der Schule und laufen auf eine Funktionsadresse der Schule, keine persönliche.
 - Mindestens zwei Personen sind Eigentümer, etwa die Schulleitung und jemand aus dem Vorstand des Fördervereins. Der Entwickler bekommt die Rechte, die er für die Arbeit braucht.
 - Die Domain waldparkschule.de bleibt, wo sie ist; nur die DNS-Einträge zeigen auf Cloudflare Pages.
-- Alle Rechte an Code und Inhalten liegen bei der Schule.
+- Website, Konten und Domain gehören der Schule; Code und Inhalte stehen unter offenen Lizenzen (unten), damit die Schule sie ohne jemanden fragen zu müssen nutzen, ändern und weitergeben kann.
 
 ## Offene Lizenzen
 
@@ -33,6 +33,8 @@ Die Website hat keinen Administrationsbereich. Alles liegt öffentlich in einem 
 | 2, Entwicklung | Seiten, Bausteine, Layout, Navigation, Funktionen, Konfiguration | Maintainer, also Programmierer oder ein KI-Assistent unter ihrer Aufsicht | über Git mit Code-Review |
 
 Einfaches soll keine Kenntnisse in Git oder KI verlangen und kaum falsch zu bedienen sein. Komplexes verlangt Erfahrung und bleibt bei den Maintainern.
+
+Wer über einen Pull-Request beiträgt, gehört zu einer von drei Stufen: **alle** (jedes GitHub-Konto), **Schulteam** (Collaborators des Repositorys) und **Maintainer** (`.github/MAINTAINER`). Was jede Stufe darf, steht unter „Automatische Prüfung jedes Pull-Requests“.
 
 ## Inhalte nur als Markdown und Bilder
 
@@ -66,32 +68,51 @@ Beide Schemas sind deckungsgleich: Sie entstehen aus einer Quelle, `src/lib/samm
 - **`CODEOWNERS`:**
   - `src/content/` gehört der Redaktion.
   - Alles andere gehört den Maintainern: Komponenten, Layouts, Konfiguration, `.github/`, `CODEOWNERS` selbst.
-- **Ruleset auf `main`:** Nichts landet ohne Pull-Request, ohne grüne Prüfung und ohne Freigabe der zuständigen Code-Owner. Force-Pushes auf `main` sind gesperrt, außer für den Löschprozess (siehe unten).
+- **Ruleset „main schützen“:** Nichts landet ohne Pull-Request, ohne grüne Prüfung („pruefen“) und ohne Freigabe durch jemanden mit Schreibrecht. Eine Freigabe verfällt, sobald neue Commits kommen, und der letzte Stand muss von jemand anderem freigegeben sein als von dem, der ihn hochgeladen hat; offene Kommentare müssen erledigt sein. Force-Pushes und Löschen von `main` sind gesperrt. Admins dürfen das Ruleset umgehen: solange es nur einen Maintainer gibt, für dessen eigene Änderungen, und für den Löschprozess (siehe unten).
 - **Verantwortung:** Für die Inhalte haftet die Schule (Impressum). Darum gibt ein Mensch aus der Redaktion jeden Beitrag frei. Die Redaktion braucht klare Zuständigkeiten, sonst bleiben Vorschläge liegen.
 
 ## Automatische Prüfung jedes Pull-Requests
 
 Ein Workflow prüft jeden Pull-Request, bevor ein Mensch ihn ansieht. Er läuft ohne Secrets und mit Leserechten. Scheitert eine Prüfung, lässt sich der Pull-Request nicht mergen, und die Meldung sagt in einfachen Worten, was zu tun ist.
 
+Die Stufe ergibt sich aus dem Konto, von dem der Pull-Request kommt; GitHub liefert dazu die Rolle im Repository, die niemand fälschen kann.
+
+| Stufe | Darf |
+| --- | --- |
+| alle | Neue Beiträge und Termine; kleine Korrekturen an bestehenden Beiträgen und Terminen; reine Textkorrekturen in Seiten (Tags, Attribute, Links und Code bleiben gleich) bis zu einer Grenze; höchstens einige Dateien je Pull-Request. Nicht löschen, keine E-Mail-Adressen, Telefonnummern, Bankverbindungen oder bestehenden Links ändern |
+| Schulteam | Alle Inhalte unter `src/content/`, Formulare unter `public/dokumente/`, Texte der Seiten in beliebigem Umfang |
+| Maintainer | Alles |
+
 | Prüfung | Bedingung |
 | --- | --- |
-| Pfade | Wer kein Maintainer ist, ändert nur Dateien unter `src/content/` |
+| Stufe | Die Änderung ist für die Stufe des Autors erlaubt (siehe oben) |
+| Für alle Stufen | Keine symbolischen Links oder Submodule; keine unsichtbaren oder die Leserichtung umkehrenden Zeichen („Trojan Source“) |
 | Dateitypen | Nur `.md` und Bilder (`.jpg`, `.jpeg`, `.png`, `.webp`) unter `src/content/` |
 | Markdown | Kein HTML, keine Skripte, keine `javascript:`-Links, kein Import |
 | Schema | Der Build mit `.strict()`-Schemas läuft durch |
 | Bilder | Echte Bilder (Inhalt passt zur Endung), unter einer Größengrenze, ohne GPS- und Kameradaten (EXIF) |
 | Rechte | Enthält der Pull-Request Bilder, sind die Häkchen zu den Rechten gesetzt (siehe unten) |
 
-Die Prüfungen sind eigener, kleiner Code im Repository, ohne zusätzliche Abhängigkeiten (`scripts/pruefung/`, mit Tests). Die Häkchen zu den Rechten verlangt die Prüfung nur bei Pull-Requests von außen; wer im Editor ein Foto einstellt, bestätigt die Rechte an jedem Foto in einem Pflichtfeld.
+Die Prüfungen sind eigener, kleiner Code im Repository, ohne zusätzliche Abhängigkeiten (`scripts/pruefung/`, mit Tests). Sie kommen immer aus dem Basis-Commit: Wer sie im Pull-Request ändert, ändert nicht, wonach geprüft wird. Die Häkchen zu den Rechten verlangt die Prüfung von allen außer den Maintainern; wer im Editor ein Foto einstellt, bestätigt die Rechte an jedem Foto in einem Pflichtfeld.
+
+## Abgleich: Tut die Änderung, was sie ankündigt?
+
+Ein Bot schreibt in jeden Pull-Request einen Kommentar, der die Beschreibung mit der tatsächlichen Änderung vergleicht (`.github/workflows/abgleich.yml`, `scripts/pruefung/abgleich.mjs`):
+
+- **Feste Befunde ohne KI:** Stufe und Regeln, jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeder Link mit „vorher“ und „nachher“, neue fremde Domains, geänderte Formulare, alle Dateien. Genau so würde man unbemerkt etwas unterschieben, etwa die Bankverbindung des Freundeskreises tauschen.
+- **Einschätzung der KI:** GitHub Models fasst zusammen, was die Änderung tut, und listet, was nicht angekündigt ist. Es läuft mit dem eingebauten Token des Workflows, ohne eigenen Schlüssel und ohne Kosten.
+- **Warnung:** Tut die Änderung mehr als angekündigt oder fehlt die Beschreibung, steht oben im Kommentar „WARNUNG: Diese Änderung macht Dinge, die nicht angekündigt sind“, und der Pull-Request bekommt das Label „nicht angekündigt“. Der Bot sperrt nichts; freigeben darf nur ein Mensch.
+- **Gegen Tricks:** Beschreibung und Diff gehen nur als Daten an das Modell, seine Antwort muss einem festen Format folgen, und alles, was im Kommentar aus dem Pull-Request oder vom Modell stammt, wird entschärft (keine Erwähnungen, keine Links, kein HTML). Eine eingeschleuste Anweisung kann höchstens die Einschätzung der KI verfälschen, nie die festen Befunde. Fällt das Modell aus, steht das im Kommentar.
 
 ## Vorschau, sicher auch für Forks
 
 Jeder Pull-Request bekommt eine Vorschau-Adresse, damit die Redaktion den Beitrag vor der Freigabe auf der echten Seite sieht.
 
 - Pull-Requests aus Forks bekommen in GitHub Actions bewusst keine Secrets. Die Vorschau läuft darum in zwei getrennten Schritten:
-  1. Ein Lauf ohne Rechte (`pull_request`) baut die Seite aus dem fremden Code.
-  2. Ein zweiter Lauf (`workflow_run`) mit dem Cloudflare-Token lädt nur das fertige Ergebnis hoch und führt keinen Code aus dem Pull-Request aus.
-- **Nie** `pull_request_target` zusammen mit einem Checkout des fremden Codes. Genau dort entstehen bei Open-Source-Projekten die meisten Sicherheitslücken.
+  1. Ein Lauf ohne Rechte und ohne Secrets (`pull_request`) baut die Seite aus dem fremden Code.
+  2. Ein zweiter Lauf (`workflow_run`) mit dem Stand aus `main` lädt nur das fertige Ergebnis hoch. Vorher prüft er, dass das Ergebnis zum aktuellen Stand des Pull-Requests gehört, wendet die Regeln aus `main` noch einmal auf den Pull-Request an (ein Pull-Request kann seine eigene `ci.yml` ändern oder einen eigenen Workflow namens „CI“ anlegen; beides verletzt die Regeln, und es gibt keine Vorschau) und entfernt alles, was Cloudflare als Code ausführen würde. Der Cloudflare-Token steht nur im Schritt, der hochlädt.
+- **Nie** `pull_request_target` zusammen mit einem Checkout des fremden Codes. Genau dort entstehen bei Open-Source-Projekten die meisten Sicherheitslücken. Der Abgleich läuft mit `pull_request_target`, liest den Pull-Request aber nur als Git-Objekte und führt nichts aus ihm aus.
+- Die Vorschau liegt auf einer eigenen Adresse unter `pages.dev`, getrennt von der Website. Im Editor einer Vorschau meldet sich nur an, wer weiß, von wem der Pull-Request stammt.
 
 ## Bilder und Rechte
 

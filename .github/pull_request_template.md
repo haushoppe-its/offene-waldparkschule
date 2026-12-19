@@ -1,6 +1,6 @@
 ## Was ändert sich?
 
-<!-- Ein, zwei Sätze: Was ist neu oder anders? -->
+<!-- Jede Datei mit einem Satz, was sich daran ändert. Nennen Sie ausdrücklich jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung, jeden Link und jedes Datum. Ein Bot vergleicht diese Beschreibung mit der Änderung und warnt, wenn etwas nicht angekündigt ist. -->
 
 ## Fotos
 

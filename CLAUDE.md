@@ -14,7 +14,8 @@ Why: Die Website ist öffentlich und offen für Beiträge; über den Inhalt darf
 ## RULE: Halte Secrets aus dem Repository
 
 - Schreib nie ein Token, Passwort oder einen Schlüssel in eine Datei; sie liegen nur als Secrets bei GitHub.
-- Führ in einem Workflow mit Secrets nie Code aus einem Pull-Request aus: gebaut wird ohne Rechte in `ci.yml`, hochgeladen in `vorschau.yml`. Nie `pull_request_target` mit einem Checkout des fremden Codes.
+- Führ in einem Workflow mit Secrets nie Code aus einem Pull-Request aus: gebaut wird ohne Rechte in `ci.yml`, hochgeladen in `vorschau.yml`. Nie `pull_request_target` mit einem Checkout des fremden Codes; ein Workflow mit Rechten liest einen Pull-Request nur als Git-Objekte (`scripts/pruefung/aenderungen.mjs`).
+- Gib ein Secret nur dem Schritt, der es braucht, nie dem ganzen Job.
 - Pinne jede Action auf einen Commit-SHA.
 
 ## RULE: Zeig nie mehr als fünf

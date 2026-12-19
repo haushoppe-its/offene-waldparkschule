@@ -12,6 +12,8 @@ ordner=$(mktemp -d)
 echo "Klone $quelle nach $ordner …"
 git clone --quiet "$quelle" "$ordner/repo"
 cd "$ordner/repo"
+# Alle Branches und Tags lokal, damit das Foto aus jedem verschwindet (auch Entwürfe des Editors), nicht nur aus main.
+git fetch --quiet --update-head-ok origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
 
 argumente=()
 for pfad in "$@"; do
@@ -25,7 +27,9 @@ git remote add origin "$quelle"
 echo
 echo "Entfernt aus der Historie: $*"
 echo "Verweist noch ein Beitrag auf das Foto, schlägt der Build fehl: vorher den Beitrag anpassen."
-read -r -p "Jetzt mit Force-Push hochladen? (ja/nein) " antwort
+echo "Branches: $(git branch --format='%(refname:short)' | tr '\n' ' ')"
+read -r -p "Jetzt alle Branches und Tags mit Force-Push hochladen? (ja/nein) " antwort
 [ "$antwort" = "ja" ] || { echo "Nichts hochgeladen. Der bereinigte Klon liegt in $ordner/repo."; exit 0; }
-git push --force origin main
-echo "Hochgeladen. Weiter mit Schritt 3 in docs/loeschen.md (GitHub-Support)."
+git push --force --all origin
+git push --force --tags origin
+echo "Hochgeladen (alle Branches und Tags). Weiter mit Schritt 3 in docs/loeschen.md (GitHub-Support)."

@@ -83,7 +83,7 @@ export function pruefeBild(pfad, bytes) {
   if (format !== erwartet) fehler.push(`${pfad}: Die Datei ist ein ${format.toUpperCase()}-Bild, hat aber die Endung ${endung(pfad)}. Bitte die Endung anpassen.`);
   if (bytes.length > MAX_BILD_BYTES) fehler.push(`${pfad}: Das Bild ist größer als ${MAX_BILD_BYTES / 1024 / 1024} MB. Bitte verkleinern.`);
   const funde = metadaten(bytes, format);
-  if (funde.length) fehler.push(`${pfad}: Das Foto enthält Kameradaten (${funde.join(', ')}), oft mit dem Ort der Aufnahme. Bitte über den Editor hochladen, der sie entfernt, oder ohne Metadaten speichern.`);
+  if (funde.length) fehler.push(`${pfad}: Das Foto enthält Kameradaten (${funde.join(', ')}), oft mit dem Ort der Aufnahme. Bitte ohne Kameradaten speichern: mit node scripts/foto-bereinigen.mjs foto.jpg (ohne das Bild neu zu kodieren) oder im Bildprogramm beim Exportieren ohne Metadaten.`);
   return fehler;
 }
 

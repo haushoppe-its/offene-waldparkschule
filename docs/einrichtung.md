@@ -12,7 +12,7 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 
 - Anmeldung über GitHub: eine GitHub-OAuth-App der Schule und der Worker `sveltia-cms-auth` im Cloudflare-Konto der Schule.
 - Die Adresse des Workers steht in der Variable `EDITOR_AUTH_URL` des Builds (keine geheime Angabe). Ohne sie meldet man sich im Editor mit einem persönlichen GitHub-Token an.
-- Wer im Editor arbeitet, braucht Schreibrechte im Repository (Team „redaktion“).
+- Wer im Editor arbeitet, braucht Schreibrechte im Repository: Das Schulteam wird als Collaborator eingeladen (Settings > Collaborators). Collaborators gehören für die Prüfung zur Stufe „Schulteam“.
 - Der Editor liegt fertig im Repository unter `public/admin/sveltia/`: Skript, nachgeladene Teile, Sprachdateien und Schriften, geholt von `scripts/editor-holen.mjs`. Version und Prüfsummen stehen in `scripts/editor-version.json`; das Skript übernimmt nur, was dazu passt, und schreibt die beiden Adressen um, unter denen Sveltia Sprachdateien und Schriften sonst bei unpkg.com und jsDelivr holt. So verlässt beim Arbeiten im Editor nur der Verkehr mit GitHub die Seite.
 - Update: unter Actions den Workflow „Editor aktualisieren“ starten. Er holt die neueste Version, baut, prüft den Editor im Browser und schiebt einen Branch; den Pull-Request legt man über den Link in der Zusammenfassung des Laufs an. Nach CI und Vorschau einmal unter `/admin` der Vorschau mit einem Zugriffstoken anmelden und einen Eintrag öffnen, dann mergen. Lokal geht dasselbe mit `node scripts/editor-holen.mjs --neueste`.
 - Verlangt eine neue Version eine neue Schriftfamilie, bricht das Skript ab, bis ihre Lizenz in `LIZENZEN` im Skript steht.
@@ -20,13 +20,16 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 ## Instagram
 
 - `INSTAGRAM_TOKEN`: Token der Instagram-API mit Instagram-Login für das Konto der Schule.
-- `GH_SECRETS_TOKEN`: fine-grained Token nur für dieses Repository mit „Secrets: Read and write“, damit der nächtliche Lauf den Instagram-Token verlängern kann.
+- `GH_SECRETS_TOKEN`: fine-grained Token nur für dieses Repository mit „Secrets: Read and write“, damit der nächtliche Lauf den verlängerten Instagram-Token zurückschreiben kann. Der eingebaute Token der Workflows kann keine Secrets schreiben; für alles andere (Kommentare, Labels, Vorschau-Link, KI-Abgleich über GitHub Models) reicht er.
 
 ## Regeln auf GitHub
 
-- Ruleset auf `main`: Pull-Request nötig, Prüfung „CI“ grün, Freigabe durch die Code-Owner, kein Force-Push außer für Eigentümer (Löschprozess, `docs/loeschen.md`).
-- Team „redaktion“ anlegen und in `.github/CODEOWNERS` für `/src/content/` eintragen.
-- Actions: Workflows aus Forks brauchen die Freigabe eines Maintainers beim ersten Beitrag.
+- Ruleset „main schützen“ (eingerichtet): Pull-Request nötig, Prüfung „pruefen“ grün, eine Freigabe durch jemanden mit Schreibrecht, Freigabe verfällt bei neuen Commits und muss für den letzten Stand von jemand anderem kommen, offene Kommentare erledigt, kein Force-Push, kein Löschen von `main`. Admins dürfen es umgehen (eigene Änderungen, solange es nur einen Maintainer gibt, und der Löschprozess, `docs/loeschen.md`).
+- Maintainer stehen in `.github/MAINTAINER`, ein GitHub-Login je Zeile. Die Prüfung liest die Datei aus dem Basis-Commit.
+- Wenn die Schule eine eigene Organisation hat: Team „redaktion“ anlegen und in `.github/CODEOWNERS` für `/src/content/` eintragen.
+- Actions: Workflows aus Forks laufen beim ersten Beitrag eines Kontos erst nach Freigabe durch einen Maintainer (GitHubs Voreinstellung).
+- Sicherheit (eingeschaltet): Secret Scanning mit Push-Schutz, vertrauliche Meldung von Sicherheitslücken (`SECURITY.md`).
+- Für den KI-Abgleich ist nichts einzurichten: `abgleich.yml` fordert `models: read` an und nutzt den eingebauten Token.
 
 ## Umzug auf waldparkschule.de
 
