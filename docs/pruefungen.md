@@ -38,7 +38,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 
 Lokal: `npm run build`, dann `npm run e2e`. Beim ersten Mal den Browser holen: `npm run playwright -- install chromium`.
 
-## Im Pull-Request (`abgleich.yml`)
+## Im Pull-Request (`abgleich-anstossen.yml`, dann `abgleich.yml`)
 
 | Prüfung | Datei | Was sie tut |
 | --- | --- | --- |

@@ -5,12 +5,14 @@ name: Abgleich
 # eine Einschätzung über GitHub Models mit dem eingebauten Token. Bei einer Abweichung warnt er groß und setzt das
 # Label „nicht angekündigt“; er sperrt nichts, freigeben darf nur ein Mensch.
 #
-# Sicherheit: pull_request_target läuft mit dem Stand aus main und Schreibrechten für Kommentare. Darum wird der
-# Pull-Request nie ausgecheckt und nichts aus ihm ausgeführt: Sein Stand wird nur als Git-Objekte geholt und mit
-# git diff und git show gelesen. Es gibt keine Secrets außer dem eingebauten Token und keine Installation von Paketen.
+# Sicherheit: Läuft nach abgleich-anstossen.yml (workflow_run) mit dem Stand aus main und dem Recht, Kommentare und
+# Labels zu schreiben. Der Pull-Request wird nie ausgecheckt und nichts aus ihm ausgeführt: Sein Stand wird nur als
+# Git-Objekte geholt und mit git diff und git show gelesen; Titel, Beschreibung und Autor kommen aus der API und
+# gehen nur über Umgebungsvariablen in das Skript. Keine Secrets außer dem eingebauten Token, keine Pakete.
 on:
-  pull_request_target:
-    types: [opened, edited, synchronize, reopened]
+  workflow_run:
+    workflows: [Abgleich anstoßen]
+    types: [completed]
 
 permissions:
   contents: read
@@ -18,13 +20,16 @@ permissions:
   issues: write
   models: read
 
-concurrency:
-  group: abgleich-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   abgleich:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
+    concurrency:
+      group: abgleich-${{ github.event.workflow_run.head_sha }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KOPF: ${{ github.event.workflow_run.head_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,19 +38,31 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
+      # Bei Pull-Requests aus Forks nennt workflow_run die Nummer nicht; sie ergibt sich aus dem Commit, den der
+      # Pull-Request gerade trägt. Trägt keiner (mehr) diesen Commit, gibt es nichts abzugleichen.
+      - name: Pull-Request finden
+        id: pr
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq ".[] | select(.head.sha == \"$KOPF\")" | head -c 1000000)
+          nummer=$(jq -r '.number // empty' <<< "$pr" | head -1)
+          [ -n "$nummer" ] || { echo "Kein offener Pull-Request trägt $KOPF."; exit 0; }
+          echo "nummer=$nummer" >> "$GITHUB_OUTPUT"
       - name: Stand des Pull-Requests holen (nur als Daten)
+        if: steps.pr.outputs.nummer != ''
         env:
-          NUMMER: ${{ github.event.pull_request.number }}
-        run: git fetch --no-tags origin "pull/$NUMMER/head:pr-kopf"
+          NUMMER: ${{ steps.pr.outputs.nummer }}
+        run: |
+          git fetch --no-tags origin "pull/$NUMMER/head"
+          [ "$(git rev-parse FETCH_HEAD)" = "$KOPF" ] || { echo "Der Pull-Request hat schon einen neueren Stand."; exit 0; }
+          echo "da=ja" >> "$GITHUB_ENV"
       - name: Abgleich
+        if: env.da == 'ja'
         env:
-          BASIS: ${{ github.event.pull_request.base.sha }}
-          KOPF: pr-kopf
-          NUMMER: ${{ github.event.pull_request.number }}
+          NUMMER: ${{ steps.pr.outputs.nummer }}
           REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
-          AUTOR: ${{ github.event.pull_request.user.login }}
-          ROLLE: ${{ github.event.pull_request.author_association }}
-          TITEL: ${{ github.event.pull_request.title }}
-          BESCHREIBUNG: ${{ github.event.pull_request.body }}
-        run: node scripts/pruefung/abgleich.mjs
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMMER")
+          export BASIS=$(jq -r .base.sha <<< "$pr") AUTOR=$(jq -r .user.login <<< "$pr") ROLLE=$(jq -r .author_association <<< "$pr")
+          export TITEL=$(jq -r '.title // ""' <<< "$pr") BESCHREIBUNG=$(jq -r '.body // ""' <<< "$pr")
+          node scripts/pruefung/abgleich.mjs

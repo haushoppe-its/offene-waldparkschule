@@ -111,7 +111,7 @@ Jeder Pull-Request bekommt eine Vorschau-Adresse, damit die Redaktion den Beitra
 - Pull-Requests aus Forks bekommen in GitHub Actions bewusst keine Secrets. Die Vorschau läuft darum in zwei getrennten Schritten:
   1. Ein Lauf ohne Rechte und ohne Secrets (`pull_request`) baut die Seite aus dem fremden Code.
   2. Ein zweiter Lauf (`workflow_run`) mit dem Stand aus `main` lädt nur das fertige Ergebnis hoch. Vorher prüft er, dass das Ergebnis zum aktuellen Stand des Pull-Requests gehört, wendet die Regeln aus `main` noch einmal auf den Pull-Request an (ein Pull-Request kann seine eigene `ci.yml` ändern oder einen eigenen Workflow namens „CI“ anlegen; beides verletzt die Regeln, und es gibt keine Vorschau) und entfernt alles, was Cloudflare als Code ausführen würde. Der Cloudflare-Token steht nur im Schritt, der hochlädt.
-- **Nie** `pull_request_target` zusammen mit einem Checkout des fremden Codes. Genau dort entstehen bei Open-Source-Projekten die meisten Sicherheitslücken. Der Abgleich läuft mit `pull_request_target`, liest den Pull-Request aber nur als Git-Objekte und führt nichts aus ihm aus.
+- **Nie** `pull_request_target` zusammen mit einem Checkout des fremden Codes. Genau dort entstehen bei Open-Source-Projekten die meisten Sicherheitslücken. Der Abgleich nutzt dasselbe Muster wie die Vorschau: Ein Lauf ohne Rechte (`abgleich-anstossen.yml`) meldet nur, dass sich der Pull-Request geändert hat; darauf startet `abgleich.yml` mit dem Stand aus `main`, liest den Pull-Request nur als Git-Objekte und führt nichts aus ihm aus.
 - Die Vorschau liegt auf einer eigenen Adresse unter `pages.dev`, getrennt von der Website. Im Editor einer Vorschau meldet sich nur an, wer weiß, von wem der Pull-Request stammt.
 
 ## Bilder und Rechte

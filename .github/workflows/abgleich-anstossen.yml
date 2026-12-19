@@ -1,0 +1,15 @@
+name: Abgleich anstoßen
+
+# Meldet nur, dass sich ein Pull-Request geändert hat (neu, neuer Stand, neue Beschreibung). Ohne Rechte, ohne
+# Checkout, ohne Code aus dem Pull-Request; auf das Ende dieses Laufs startet abgleich.yml mit dem Stand aus main.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  anstossen:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Abgleich für diesen Stand angestoßen."
