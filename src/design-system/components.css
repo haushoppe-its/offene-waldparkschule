@@ -500,12 +500,31 @@ body[data-tier="igel"] {
 
 /* ---------- Gesang des Singvogels ----------
    Bühne mit Ton: Solange der Vogel singt, steigen Noten aus seinem Schnabel, klein beginnend, wachsen und
-   verblassen wie eine Schallwelle. Rechts unten am Vogel schaltet ein gezeichneter Knopf den Gesang an und aus. */
+   verblassen wie eine Schallwelle. Die gezeichnete Note am Schnabel verschwindet dann: Darüber liegt dieselbe
+   Zeichnung ohne sie, deckungsgleich. Rechts unten am Vogel schaltet ein gezeichneter Knopf den Gesang an und aus. */
 .gesang {
   position: relative;
   display: flex;
   align-items: flex-end;
   max-width: 100%;
+}
+
+.hero-tier .gesang-ohne-note {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.singt .gesang-ohne-note {
+  visibility: visible;
+}
+
+/* Das Original tritt beim Singen zurück, bleibt aber im Dokument (sein Alternativtext gilt weiter). */
+.singt img.tier {
+  opacity: 0;
 }
 
 .hero-tier .gesang-note {
@@ -520,15 +539,32 @@ body[data-tier="igel"] {
 }
 
 .singt .gesang-note {
-  animation: gesang-note 2.7s ease-out infinite;
+  animation: gesang-note 4.2s ease-out infinite;
+}
+
+/* Jede Note fliegt in eine etwas andere Richtung und startet mit gut einer Sekunde Abstand, damit sie sich
+   nicht drängen. */
+.gesang-note.n1 {
+  --ziel-x: 260%;
+  --ziel-y: -190%;
+}
+
+.gesang-note.n2 {
+  --ziel-x: 330%;
+  --ziel-y: -90%;
+}
+
+.gesang-note.n3 {
+  --ziel-x: 170%;
+  --ziel-y: -290%;
 }
 
 .singt .gesang-note.n2 {
-  animation-delay: 0.9s;
+  animation-delay: 1.4s;
 }
 
 .singt .gesang-note.n3 {
-  animation-delay: 1.8s;
+  animation-delay: 2.8s;
 }
 
 @keyframes gesang-note {
@@ -536,15 +572,16 @@ body[data-tier="igel"] {
     opacity: 0;
     transform: translate(0, 0) scale(0.35) rotate(-10deg);
   }
-  20% {
+  15% {
     opacity: 1;
   }
-  65% {
+  60% {
     opacity: 0.85;
   }
+  85%,
   100% {
     opacity: 0;
-    transform: translate(90%, -110%) scale(1.6) rotate(12deg);
+    transform: translate(var(--ziel-x), var(--ziel-y)) scale(1.6) rotate(12deg);
   }
 }
 

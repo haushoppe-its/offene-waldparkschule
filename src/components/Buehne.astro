@@ -18,6 +18,8 @@ interface Props {
 const { tier, ton, titel, satz, knopf, knopf2, gesang } = Astro.props;
 const bild = tierBild(tier);
 const note = tierBild('singvogel-note');
+// Beim Singen liegt über dem Vogel dieselbe Zeichnung ohne die Note am Schnabel; die fliegenden Noten ersetzen sie.
+const ohneNote = tierBild('singvogel-ohne-note');
 ---
 <section class={`hero section-ton ton-${ton}`} aria-labelledby="titel">
   <div class="wrap hero-inner">
@@ -35,6 +37,7 @@ const note = tierBild('singvogel-note');
       {gesang ? (
         <div class="gesang" data-gesang>
           <img class="tier" src={bild.src} width={bild.width} height={bild.height} alt={TIER_ALT[tier]} fetchpriority="high">
+          <img class="gesang-ohne-note" src={ohneNote.src} width={ohneNote.width} height={ohneNote.height} alt="" aria-hidden="true" loading="lazy">
           {['n1', 'n2', 'n3'].map((n) => <img class={`gesang-note ${n}`} src={note.src} width={note.width} height={note.height} alt="" aria-hidden="true">)}
           <audio src={gesang} loop preload="none"></audio>
           <button class="gesang-knopf" type="button" aria-label="Vogelgesang" aria-pressed="false" hidden>
