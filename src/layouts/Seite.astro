@@ -2,7 +2,7 @@
 // Rahmen jeder Seite: Kopf mit dem Tier des Bereichs und genau einer Navigation, Inhalt, Fuß.
 // Eine Unterseite (unterseite) markiert ihren Bereich in der Navigation mit aria-current="true".
 // Der Kopf trägt, was Suchmaschinen und Vorschauen beim Teilen brauchen: canonical, Open Graph, strukturierte
-// Daten (JSON-LD) und Favicons. In der Vorschau (nicht unter waldparkschule.de) steht noindex.
+// Daten (JSON-LD) und Favicons.
 import '../design-system/waldpark.css';
 import kopfSkript from '../design-system/kopf.js?url';
 import fotowandSkript from '../design-system/fotowand.js?url';
@@ -12,7 +12,6 @@ import Fuss from '../components/Fuss.astro';
 import { tier } from '../lib/bilder';
 import { BEREICHE, TON_FARBE, bereich, type Bereich } from '../lib/seiten';
 import { SCHULE, adresse } from '../lib/schule';
-import { istVorschau } from '../../site.mjs';
 import { kuerze, ldJson, schuleLd, seitentitel as titelMit } from '../lib/seo';
 
 interface Props {
@@ -51,7 +50,7 @@ const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? unde
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{(istVorschau(site.href) || !kanonisch) && <meta name="robots" content="noindex">}
+{!kanonisch && <meta name="robots" content="noindex">}
 <title>{seitentitel}</title>
 <meta name="description" content={text}>
 {kanonisch && <link rel="canonical" href={canonical}>}

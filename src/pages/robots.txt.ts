@@ -1,5 +1,4 @@
-// robots.txt aus der Adresse der Website (astro.config.mjs). In der Vorschau hält noindex die Seiten aus dem
-// Index; robots.txt sperrt sie bewusst nicht, sonst läse eine Suchmaschine das noindex nie.
+// robots.txt aus der Adresse der Website (astro.config.mjs): alles erlaubt außer dem Editor.
 import type { APIRoute } from 'astro';
 import { adresse } from '../lib/schule';
 

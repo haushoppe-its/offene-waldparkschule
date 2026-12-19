@@ -30,7 +30,7 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 
 ## Umzug auf waldparkschule.de
 
-1. In `site.mjs` die Adresse auf `https://waldparkschule.de` setzen. Damit entfallen `noindex` und der `X-Robots-Tag` der Vorschau von selbst, und canonical, Sitemap, `robots.txt` und der Instagram-Fallback zeigen auf die neue Adresse.
+1. In `site.mjs` die Adresse auf die Domain der Schule setzen. Damit zeigen canonical, Sitemap, `robots.txt` und der Instagram-Fallback auf die neue Adresse.
 2. Die Domain im Pages-Projekt hinzufügen, DNS auf Cloudflare Pages zeigen lassen.
 3. `www.waldparkschule.de` per Redirect Rule der Zone auf die Adresse ohne `www` leiten; `_redirects` kann nicht nach Host unterscheiden.
 4. In der Zone ausschalten: „Email Address Obfuscation“ und „Rocket Loader“. Beide fügen eigene Skripte in die Seiten ein; das verletzt die Content-Security-Policy, und Rocket Loader bricht Skripte.
