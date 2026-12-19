@@ -44,7 +44,7 @@ const artikel = {
 <Seite bereich="schulleben" unterseite titel={titel} beschreibung={anriss} art="article" bild={vorschau} jsonLd={[artikel]}>
   <Buehne tier="dachs" ton="gelb" titel={titel}
     satz={termin ? `${datumLang(termin)}. ${anriss}` : anriss}
-    knopf={link ? [link.text, link.ziel] : undefined} knopf2={['Alle Beiträge', '/schulleben/#aktuelles']} />
+    knopf={link ? [link.text, link.ziel] : undefined} knopf2={['Alle Beiträge', '/schulleben/beitraege/']} />
 
   {(hatText || fotos.length > 0) && (
     <section class="section" aria-label={titel}>
@@ -60,7 +60,7 @@ const artikel = {
       <div class="haupt">
         <div class="head"><h2 id="weitere-titel">Mehr aus dem Schulleben.</h2></div>
         <Beitraege anzahl={3} ohne={b.id} />
-        <p class="linkreihe"><a class="link-arrow" href="/schulleben/#aktuelles">Alle Beiträge</a></p>
+        <p class="linkreihe"><a class="link-arrow" href="/schulleben/beitraege/">Alle Beiträge</a></p>
       </div>
       <aside class="neben" aria-labelledby="termine-titel">
         <h2 class="titel-s" id="termine-titel">Termine.</h2>

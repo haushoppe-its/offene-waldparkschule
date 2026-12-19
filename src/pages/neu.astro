@@ -6,11 +6,11 @@ import Marker from '../components/Marker.astro';
 import { SCHULE } from '../lib/schule';
 
 const fragen = [
-  ['Welche Abschlüsse kann mein Kind hier machen?', 'An der Waldparkschule wird auf drei Niveaustufen gearbeitet. Es kann der Hauptschulabschluss oder Realschulabschluss erworben werden. Zudem kann auf erweitertem Niveau gearbeitet werden. Hiermit ist ein Wechsel auf ein Gymnasium möglich. Über den Bildungsgang der Gemeinschaftsschule kann das Abitur erworben werden.'],
-  ['Wie lange dauert ein Schultag?', 'Der Unterricht beginnt um 7.50 Uhr. Ab Klasse 5 haben die Kinder an drei Nachmittagen Unterricht bis spätestens 16 Uhr, an den beiden anderen gibt es freiwillige Angebote.'],
-  ['Gibt es eine Betreuung für Grundschulkinder?', 'Ja. Unser Partner päd-aktiv betreut Kinder der Klassen 1 bis 4 von 7.30 bis 16 Uhr, mit Mittagstisch und Hausaufgabenbetreuung.'],
-  ['Welche Fremdsprachen gibt es?', 'Ab Klassenstufe 6 wird an der Waldparkschule Französisch als zweite Fremdsprache angeboten. Ab Klasse 8 kommt Spanisch als Profilfach dazu.'],
-  ['Wie kommt mein Kind zur Schule?', 'Vom Bismarckplatz fährt die Linie 39 alle 20 Minuten und braucht 22 Minuten bis zur Schule. Vom Rathaus Kirchheim ist man mit der Linie 33 in 16 Minuten da.'],
+  ['Welche Abschlüsse kann mein Kind hier machen?', 'Alle Kinder lernen gemeinsam, jedes auf seinem Niveau. So führt der Weg zum Hauptschul- oder Realschulabschluss. Wer auf erweitertem Niveau lernt, kann auf ein Gymnasium wechseln oder über die Gemeinschaftsschule das Abitur machen.'],
+  ['Wie lange dauert ein Schultag?', 'Der Unterricht beginnt um 7.50 Uhr. Ab Klasse 5 lernen die Kinder an drei Nachmittagen bis 16 Uhr in der Schule, an den beiden anderen Nachmittagen gibt es freiwillige Angebote.'],
+  ['Gibt es eine Betreuung für Grundschulkinder?', 'Ja. Unser Partner päd-aktiv betreut Kinder der Klassen 1 bis 4 vor und nach dem Unterricht, je nach gewählten Modulen bis zu vier Stunden am Tag zwischen 7.30 und 16 Uhr, mit Mittagessen und Hausaufgabenbetreuung.'],
+  ['Welche Fremdsprachen gibt es?', 'Ab Klasse 6 lernen die Kinder Französisch als zweite Fremdsprache. Ab Klasse 8 können sie Spanisch als Profilfach wählen.'],
+  ['Wie kommt mein Kind zur Schule?', 'Vom Bismarckplatz fährt die Linie 39 alle 20 Minuten in 22 Minuten zur Schule. Vom Rathaus Kirchheim sind es mit der Linie 33 16 Minuten. Aus Rohrbach und Leimen steigen die Kinder an Rohrbach Süd in die Linie 33 oder 29 um, aus Sandhausen am Rathaus Kirchheim von der 720 in die 33.'],
 ];
 ---
 <Seite bereich="neu" beschreibung="Die Waldparkschule kennenlernen und Ihr Kind für Klasse 1 oder Klasse 5 anmelden.">
@@ -26,7 +26,7 @@ const fragen = [
       </div>
       <ul class="features features-2">
         <li class="feature"><h3>Tag der offenen Tür</h3><p class="text">Samstag, 27.02.2027, von 10 bis 12 Uhr. Kommen Sie mit Ihrem Kind vorbei und schauen Sie sich in Ruhe um.</p></li>
-        <li class="feature"><h3>Ein Vormittag im Unterricht</h3><p class="text">Wer sehen möchte, wie bei uns wirklich gearbeitet wird, kommt mit seinem Kind zu einem Einzeltermin an einem Unterrichtsvormittag.</p><a class="link-arrow" href={`mailto:${SCHULE.email}`}>Einzeltermin anfragen</a></li>
+        <li class="feature"><h3>Ein Vormittag im Unterricht</h3><p class="text">Wer unseren Unterricht erleben möchte, besucht uns nach Absprache mit seinem Kind an einem ganz normalen Schulvormittag.</p><a class="link-arrow" href={`mailto:${SCHULE.email}`}>Einzeltermin anfragen</a></li>
       </ul>
       <Fotowand fotos={[
         { datei: 'schulgebaeude', alt: 'Das Schulgebäude der Waldparkschule zwischen Bäumen und Wiese', satz: 'Unser Schulgebäude' },
@@ -43,7 +43,7 @@ const fragen = [
         <p class="lead">Schicken Sie uns das Anmeldeformular zusammen mit den Unterlagen. Bei Fragen hilft Ihnen das Sekretariat unter {SCHULE.telefonText}.</p>
       </div>
       <ul class="features features-2">
-        <li class="feature"><h3>Klasse 1</h3><p class="text">Hier finden Sie das Anmeldeformular der Primarstufe. Die Betreuung durch päd-aktiv melden Sie mit einem eigenen Formular an.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-1.pdf">Anmeldeformular Klasse 1</a></li>
+        <li class="feature"><h3>Klasse 1</h3><p class="text">Hier finden Sie das Anmeldeformular der Primarstufe. Die Betreuung durch päd-aktiv melden Sie bei päd-aktiv mit einem eigenen Formular an.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-1.pdf">Anmeldeformular Klasse 1</a></li>
         <li class="feature"><h3>Klasse 5</h3><p class="text">Im Anmeldeformular geben Sie den Religionsunterricht an und ob Ihr Kind ab Klasse 6 Schnupperfranzösisch besuchen möchte.</p><a class="link-arrow" href="/dokumente/anmeldeformular-klasse-5.pdf">Anmeldeformular Klasse 5</a></li>
       </ul>
       <Fotowand fotos={[
@@ -58,7 +58,7 @@ const fragen = [
             <li>die Datenschutzerklärung und das Formular zum Religionsunterricht</li>
             <li>eine Kopie der Geburtsurkunde, gegebenenfalls der Taufurkunde und eines Nachweises über das Sorgerecht</li>
             <li>eine Kopie des Nachweises über zwei Masernimpfungen</li>
-            <li>für Klasse 1 das gelbe Blatt der Einschulungsuntersuchung oder das U9-Heft, für Klasse 5 die Anmeldung zum Mittagessen und die Bestellung des Maxx-Tickets</li>
+            <li>für Klasse 1 das gelbe Blatt der Einschulungsuntersuchung oder das U9-Heft, für Klasse 5 die Anmeldung zum Mittagessen und die Bestellung des Maxx-Tickets (beides erhalten Sie im Sekretariat)</li>
           </ul>
         </div>
       </details>

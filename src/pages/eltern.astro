@@ -4,6 +4,7 @@ import Buehne from '../components/Buehne.astro';
 import Fotowand from '../components/Fotowand.astro';
 import Marker from '../components/Marker.astro';
 import Kontakt from '../components/Kontakt.astro';
+import Dateien from '../components/Dateien.astro';
 ---
 <Seite bereich="eltern" beschreibung="Krankmeldung, Mittagessen, Unterrichtszeiten, Formulare, Hilfe bei Sorgen und Kontakt zur Waldparkschule.">
   <Buehne tier="igel" ton="grau" titel="Für Eltern."
@@ -13,18 +14,17 @@ import Kontakt from '../components/Kontakt.astro';
   <section class="section" id="formulare" aria-labelledby="alltag-titel">
     <div class="wrap">
       <div class="head"><h2 id="alltag-titel">Im Alltag.</h2></div>
-      <ul class="features features-4">
+      <ul class="features features-3">
         <li class="feature"><h3>Krankmeldung</h3><p class="text">Ist Ihr Kind krank, schreiben Sie uns bitte eine kurze Mail.</p><a class="link-arrow" href="mailto:Krankmeldung@waldparkschule.de">Krankmeldung schreiben</a></li>
         <li class="feature"><h3>Mittagessen</h3><p class="text">Jeden Tag stehen zwei Menüs zur Auswahl. Die Unterlagen zur Anmeldung bekommen Sie im Sekretariat.</p><a class="link-arrow" href="https://opc-asp.de/heidelberg2/">Essen bestellen</a></li>
-        <li class="feature"><h3>Unterrichtszeiten</h3><p class="text">Der Unterricht beginnt um 7.50 Uhr. Am Vormittag gibt es zwei große Pausen, ab 13 Uhr Mittagspause, und spätestens um 16 Uhr ist Schluss.</p><a class="link-arrow" href="/dokumente/unterrichtszeiten.pdf">Alle Zeiten als PDF</a></li>
-        <li class="feature"><h3>Formulare</h3><p class="text">Hier finden Sie die Formulare für eine Beurlaubung, die Abmeldung von der Schule und die An- und Abmeldung zum Religionsunterricht. Die Anmeldung für Klasse 1 und Klasse 5 steht unter „Neu bei uns“.</p><a class="link-arrow" href="#formulare-liste">Alle Formulare</a></li>
+        <li class="feature"><h3>Unterrichtszeiten</h3><p class="text">Der Unterricht beginnt um 7.50 Uhr. Am Vormittag gibt es zwei große Pausen, ab 13 Uhr die Mittagspause. Der Ganztag endet um 16 Uhr.</p><a class="link-arrow" href="/dokumente/unterrichtszeiten.pdf">Alle Zeiten als PDF</a></li>
       </ul>
-      <p class="linkreihe" id="formulare-liste">Formulare als PDF:
-        <a class="link-arrow" href="/dokumente/beurlaubung.pdf">Beurlaubung</a>
-        <a class="link-arrow" href="/dokumente/abmeldung.pdf">Abmeldung von der Schule</a>
-        <a class="link-arrow" href="/dokumente/religionsunterricht.pdf">Religionsunterricht</a>
-        <a class="link-arrow" href="/neu/#anmeldung">Anmeldung Klasse 1 und 5</a>
-      </p>
+      <Dateien titel="Formulare" id="formulare-liste" eintraege={[
+        { titel: 'Beurlaubung', text: 'Antrag auf Beurlaubung aus besonderen Gründen, über die Klassenlehrerin oder den Klassenlehrer.', ziel: '/dokumente/beurlaubung.pdf', art: 'PDF öffnen' },
+        { titel: 'Abmeldung von der Schule', text: 'Wenn Ihr Kind die Schule wechselt oder verlässt.', ziel: '/dokumente/abmeldung.pdf', art: 'PDF öffnen' },
+        { titel: 'Religionsunterricht', text: 'Anmeldung zum oder Abmeldung vom evangelischen oder katholischen Religionsunterricht.', ziel: '/dokumente/religionsunterricht.pdf', art: 'PDF öffnen' },
+        { titel: 'Anmeldung', text: 'Die Anmeldeformulare für Klasse 1 und Klasse 5 stehen auf der Seite „Neu bei uns“.', ziel: '/neu/#anmeldung', art: 'Zur Anmeldung' },
+      ]} />
       <Fotowand fotos={[
         { datei: 'mensa', alt: 'Die große helle Mensa mit Holzbalkendecke und Fensterfront, die Stühle stehen auf den Tischen', satz: 'Unsere Mensa' },
       ]} />
@@ -38,7 +38,7 @@ import Kontakt from '../components/Kontakt.astro';
         <p class="lead">Kinder, Eltern und Lehrkräfte finden an der Schule Ansprechpartner. Die Gespräche der Schulsozialarbeit und der psychologischen Beratung sind vertraulich.</p>
       </div>
       <ul class="features features-3">
-        <li class="feature"><h3>Schulsozialarbeit</h3><p class="text">Die Schulsozialarbeit hilft bei Streit, bei Problemen in der Familie und bei Schwierigkeiten in der Schule. Sie finden sie in Zimmer F3.3 im Fachtrakt.</p><a class="link-arrow" href="tel:+4962218937719">06221 8937719</a></li>
+        <li class="feature"><h3>Schulsozialarbeit</h3><p class="text">Die Schulsozialarbeit hilft bei Streit, bei Problemen in der Familie und bei Schwierigkeiten in der Schule. Sie finden sie in Zimmer F3.3 im Fachtrakt, per Mail unter schulsozialarbeit@waldparkschule.de oder am Telefon.</p><a class="link-arrow" href="tel:+4962218937719">06221 8937719</a></li>
         <li class="feature"><h3>Beratungslehrerin</h3><p class="text">Unsere Beratungslehrerin hilft bei Lernschwierigkeiten und Fragen zur Schullaufbahn, aber auch bei Angst oder Mobbing.</p><a class="link-arrow" href="mailto:d.deseyve-nohl@waldparkschule.de">Frau Deseyve-Nohl schreiben</a></li>
         <li class="feature"><h3>Psychologische Beratung</h3><p class="text">Frau Skupien vom Institut für analytische Kinder- und Jugendlichenpsychotherapie ist dienstags von 8.30 bis 13.30 Uhr an der Schule.</p><a class="link-arrow" href="mailto:skupien@akjp-hd.de">Termin vereinbaren</a></li>
       </ul>
@@ -59,7 +59,7 @@ import Kontakt from '../components/Kontakt.astro';
         <li><span class="datum">7.30</span><span class="text">Die Frühbetreuung läuft bis 8.30 Uhr.</span></li>
         <li><span class="datum">12.00</span><span class="text">Nach dem Unterricht beginnt die Betreuung, mit Zeit zum Spielen im Freien.</span></li>
         <li><span class="datum">13.00</span><span class="text">Im Schülercafé essen die Kinder gemeinsam zu Mittag.</span></li>
-        <li><span class="datum">14.00</span><span class="text">Bis 15 Uhr werden die Hausaufgaben betreut, danach gibt es bis 16 Uhr Hausaufgabenhilfe.</span></li>
+        <li><span class="datum">14.00</span><span class="text">Bis 15 Uhr erledigen die Kinder in kleinen Gruppen ihre Hausaufgaben. Kinder mit besonderem Bedarf bekommen bis 16 Uhr eine intensive Hausaufgabenhilfe.</span></li>
       </ul>
     </div>
   </section>

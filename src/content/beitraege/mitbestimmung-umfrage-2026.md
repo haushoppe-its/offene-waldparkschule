@@ -1,7 +1,7 @@
 ---
 titel: Wie viel dürfen wir mitbestimmen?
 datum: 2026-03-16
-anriss: Im März 2026 haben wir alle Schülerinnen und Schüler der Klassen 4 bis 10 gefragt, wie sie Mitbestimmung und demokratische Teilhabe an unserer Schule erleben. Rund 250 haben geantwortet.
+anriss: Im März 2026 haben wir alle Schülerinnen und Schüler der Klassen 4 bis 10 gefragt, wie sie Mitbestimmung und demokratische Teilhabe an unserer Schule erleben. Rund 260 haben mitgemacht.
 schild: Umfrage
 ton: tuerkis
 ---

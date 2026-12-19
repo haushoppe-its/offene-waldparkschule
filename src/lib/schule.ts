@@ -16,7 +16,7 @@ export const SCHULE = {
   leitungRolle: 'Rektor',
   stellvertretung: 'Mathias Peitz',
   instagram: 'https://www.instagram.com/waldparkschule_heidelberg/',
-  beschreibung: 'Gemeinschaftsschule von Klasse 1 bis 10 in Heidelberg-Boxberg, direkt am Waldrand. Alle Abschlüsse, Ganztag ab Klasse 5.',
+  beschreibung: 'Gemeinschaftsschule von Klasse 1 bis 10 in Heidelberg-Boxberg, direkt am Waldrand. Haupt- und Realschulabschluss, der Weg zum Abitur, Ganztag ab Klasse 5.',
 } as const;
 
 /** Die Adresse der Website aus Astro.site; ohne sie lassen sich keine absoluten Links bauen. */

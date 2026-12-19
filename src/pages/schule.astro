@@ -3,6 +3,7 @@ import Seite from '../layouts/Seite.astro';
 import Buehne from '../components/Buehne.astro';
 import Fotowand from '../components/Fotowand.astro';
 import Marker from '../components/Marker.astro';
+import Dateien from '../components/Dateien.astro';
 import { tier } from '../lib/bilder';
 
 const tierreihe = [
@@ -22,19 +23,19 @@ const tierreihe = [
     <div class="wrap">
       <div class="head">
         <h2 id="lernen-titel">So lernen wir <Marker>hier</Marker>.</h2>
-        <p class="lead">An der Waldparkschule wird auf drei Niveaustufen gearbeitet. Es kann der Hauptschulabschluss oder Realschulabschluss erworben werden. Zudem kann auf erweitertem Niveau gearbeitet werden. Hiermit ist ein Wechsel auf ein Gymnasium möglich. Über den Bildungsgang der Gemeinschaftsschule kann das Abitur erworben werden. Ein Aufstieg von einem zum anderen Leistungsniveau ist während der gesamten Schulzeit möglich.</p>
+        <p class="lead">Bei uns lernen alle Kinder gemeinsam, jedes auf seinem Niveau: grundlegend, mittel oder erweitert. So führt der Weg zum Hauptschul- oder Realschulabschluss. Wer auf erweitertem Niveau lernt, kann auf ein Gymnasium wechseln oder über die Gemeinschaftsschule das Abitur machen. Den Schritt auf ein höheres Niveau kann jedes Kind während der ganzen Schulzeit gehen.</p>
       </div>
       <ul class="features features-4">
         <li class="feature"><h3>Lernbüro und Coaching</h3><p class="text">Jedes Kind hat im Lernbüro einen eigenen Arbeitsplatz. Ab Klasse 5 kommt jede Woche ein Coachinggespräch dazu.</p></li>
         <li class="feature"><h3>Ganztag ab Klasse 5</h3><p class="text">An drei Nachmittagen lernen alle Kinder verbindlich in der Schule, an den beiden anderen gibt es freiwillige Angebote. In Klasse 5 beginnt der Tag gleitend zwischen 7.50 und 8.35 Uhr.</p></li>
-        <li class="feature"><h3>Sprachen und Profile</h3><p class="text">Ab Klassenstufe 6 wird an der Waldparkschule Französisch als zweite Fremdsprache angeboten. Ab Klasse 7 wählen die Kinder ein Wahlpflichtfach: Technik, AES (Alltagskultur, Ernährung, Soziales) oder Französisch. Ab Klasse 8 legen wir einen besonderen Schwerpunkt auf unsere Profilfächer „Naturwissenschaft und Technik“, „Spanisch“ sowie „Bildende Kunst“.</p></li>
+        <li class="feature"><h3>Sprachen und Profile</h3><p class="text">Ab Klasse 6 lernen die Kinder Französisch als zweite Fremdsprache. Ab Klasse 7 wählen sie ein Wahlpflichtfach: Technik, AES (Alltagskultur, Ernährung, Soziales) oder Französisch. Ab Klasse 8 kommt ein Profilfach dazu: Naturwissenschaft und Technik, Spanisch oder Bildende Kunst.</p></li>
         <li class="feature"><h3>Gespräche mit Eltern</h3><p class="text">Neben den Zeugnissen erhalten Sie zweimal im Jahr eine Quartalsinformation. Jedes Halbjahr sprechen Kind, Eltern und Lehrkraft gemeinsam über die Lernentwicklung.</p></li>
       </ul>
-      <p class="linkreihe" id="wahlpflicht">Unsere Jugendlichen erklären ihre Wahlpflichtfächer:
-        <a class="link-arrow" href="https://youtu.be/7a1aSFNB2C0">Technik</a>
-        <a class="link-arrow" href="https://youtu.be/XdILmJD4rwM">AES</a>
-        <a class="link-arrow" href="https://www.youtube.com/watch?v=c30uCO3fz-A">Französisch</a>
-      </p>
+      <Dateien titel="Wahlpflichtfächer im Video" id="wahlpflicht" eintraege={[
+        { titel: 'Technik', text: 'Unsere Jugendlichen stellen das Fach Technik vor.', ziel: 'https://youtu.be/7a1aSFNB2C0', art: 'Video ansehen' },
+        { titel: 'AES', text: 'Unsere Jugendlichen stellen Alltagskultur, Ernährung und Soziales vor.', ziel: 'https://youtu.be/XdILmJD4rwM', art: 'Video ansehen' },
+        { titel: 'Französisch', text: 'Unsere Jugendlichen stellen Französisch als Wahlpflichtfach vor.', ziel: 'https://www.youtube.com/watch?v=c30uCO3fz-A', art: 'Video ansehen' },
+      ]} />
     </div>
   </section>
 
@@ -42,7 +43,7 @@ const tierreihe = [
     <div class="wrap">
       <div class="head">
         <h2 id="rundgang-titel">Ein Rundgang.</h2>
-        <p class="lead">Im Lernbüro hat jedes Kind seinen eigenen Arbeitsplatz. Im Input-Raum wird gecoacht, und in der Aula treffen sich Lerngruppen im „Fuchsbau“.</p>
+        <p class="lead">Ein Blick in unsere Räume: das Lernbüro, der Input-Raum für neue Themen und die Aula, in deren „Fuchsbau“ sich Lerngruppen treffen.</p>
       </div>
       <Fotowand fotos={[
         { datei: 'aula', alt: 'Die Aula mit dem Fuchsbau: ein großer hellgrüner Rahmen, darin rote und grüne Sitzpolster im Kreis', satz: 'Die Aula mit dem „Fuchsbau“' },

@@ -1,0 +1,18 @@
+---
+// Formulare, Pläne oder Videos zum Öffnen: eine Überschrift und je Eintrag eine Karte mit Titel, einem Satz,
+// wozu er dient, und unten, was passiert (PDF öffnen, Video ansehen). Die ganze Karte ist der Link.
+interface Props {
+  titel: string;
+  id: string;
+  eintraege: { titel: string; text: string; ziel: string; art: string }[];
+}
+const { titel, id, eintraege } = Astro.props;
+---
+<div class="dateien-block" id={id}>
+  <h3 class="dateien-titel">{titel}</h3>
+  <ul class="dateien">
+    {eintraege.map((e) => (
+      <li><a href={e.ziel}><span class="datei-titel">{e.titel}</span><span class="datei-text">{e.text}</span><span class="datei-art">{e.art}</span></a></li>
+    ))}
+  </ul>
+</div>

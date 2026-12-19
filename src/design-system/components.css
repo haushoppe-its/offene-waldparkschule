@@ -778,6 +778,74 @@ main > .hero:last-child {
   overflow-wrap: anywhere;
 }
 
+/* ---------- Dateien ----------
+   Formulare, Pläne oder Videos zum Öffnen, unter einer kleinen Überschrift. Jeder Eintrag ist eine
+   Karte wie im Register: Titel in der Handschrift, ein Satz, wozu er dient, unten wie ein Link mit
+   Pfeil, was passiert (PDF öffnen, Video ansehen). Die ganze Karte ist der Link. */
+.dateien-block {
+  margin-top: var(--wps-space-5);
+}
+
+.dateien-titel {
+  margin-bottom: var(--wps-space-4);
+  font-size: var(--wps-text-h2-s);
+  line-height: 1;
+}
+
+.dateien {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--wps-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.dateien a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-1);
+  height: 100%;
+  padding: var(--wps-space-3);
+  border-top: 6px solid var(--wps-bereich);
+  background: var(--wps-surface);
+  box-shadow: var(--wps-shadow);
+  color: var(--wps-ink);
+  text-decoration: none;
+}
+
+.datei-titel {
+  font-family: var(--wps-font-heading);
+  font-size: var(--wps-text-h3);
+  line-height: 1.05;
+}
+
+.datei-text {
+  font-size: var(--wps-text-small);
+  color: var(--wps-ink-muted);
+}
+
+.datei-art {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wps-space-2);
+  margin-top: auto;
+  padding-top: var(--wps-space-2);
+  font-weight: 600;
+}
+
+.datei-art::after {
+  content: "→";
+  transition: transform 0.15s ease;
+}
+
+.dateien a:hover .datei-art::after {
+  transform: translateX(3px);
+}
+
+.dateien a:hover .datei-art {
+  text-decoration: underline;
+}
+
 /* ---------- Bild mit Unterschrift ----------
    Ein Foto (img direkt) oder ein Tier auf einer Tonfläche (.figur-flaeche). */
 .figur > img,
