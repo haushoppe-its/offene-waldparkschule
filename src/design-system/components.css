@@ -500,6 +500,120 @@ body[data-tier="igel"] {
   }
 }
 
+/* ---------- Gesang des Singvogels ----------
+   Bühne mit Ton: Solange der Vogel singt, steigen Noten aus seinem Schnabel, klein beginnend, wachsen und
+   verblassen wie eine Schallwelle. Rechts unten am Vogel schaltet ein gezeichneter Knopf den Gesang an und aus. */
+.gesang {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  max-width: 100%;
+}
+
+.hero-tier .gesang-note {
+  position: absolute;
+  left: 71%;
+  top: 30%;
+  width: 6%;
+  height: auto;
+  opacity: 0;
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+
+.singt .gesang-note {
+  animation: gesang-note 2.7s ease-out infinite;
+}
+
+.singt .gesang-note.n2 {
+  animation-delay: 0.9s;
+}
+
+.singt .gesang-note.n3 {
+  animation-delay: 1.8s;
+}
+
+@keyframes gesang-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(90%, -110%) scale(1.6) rotate(12deg);
+  }
+}
+
+.gesang-knopf {
+  position: absolute;
+  right: 4%;
+  bottom: calc(var(--wps-tier-ueberhang) + 4%);
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--wps-ink);
+  cursor: pointer;
+}
+
+.gesang-knopf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.gesang-knopf .rand {
+  fill: var(--wps-white);
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.gesang-knopf .zeichen {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.gesang-knopf .stopp,
+.singt .gesang-knopf .start {
+  display: none;
+}
+
+.singt .gesang-knopf .stopp {
+  display: block;
+}
+
+.gesang-knopf:hover svg {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.gesang-knopf:focus-visible {
+  outline: 3px solid var(--wps-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .singt .gesang-note {
+    animation: none;
+  }
+
+  .gesang-knopf svg {
+    transition: none;
+  }
+}
+
 /* ---------- Zweispalter ----------
    Zwei gleich breite Spalten, oben bündig; schmal untereinander. */
 .split {

@@ -1,4 +1,4 @@
-// Bedienung: Menü am Telefon, Lightbox der Fotowand, Navigation in einer Zeile, Tastatur.
+// Bedienung: Menü am Telefon, Lightbox der Fotowand, Navigation in einer Zeile, Tastatur, Gesang des Singvogels.
 import { expect, test } from '@playwright/test';
 
 test('Menü am Telefon öffnet und schließt, auch mit Escape', async ({ page }) => {
@@ -57,4 +57,28 @@ test('Kopf für Suchmaschinen und Teilen', async ({ page, request }) => {
   for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png']) {
     expect((await request.get(pfad)).status(), pfad).toBe(200);
   }
+});
+
+test('Singvogel: Knopf schaltet den Gesang, die Wahl bleibt im Browser', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/neu/');
+  const vogel = page.locator('[data-gesang]');
+  const knopf = vogel.locator('.gesang-knopf');
+  const ton = vogel.locator('audio');
+  await expect(knopf).toBeVisible();
+  // Ob der Browser ohne Bedienung abspielt, ist seine Sache; der Knopf zeigt immer den echten Zustand.
+  if ((await knopf.getAttribute('aria-pressed')) === 'true') await knopf.click();
+  await expect(knopf).toHaveAttribute('aria-pressed', 'false');
+  await knopf.click();
+  await expect(knopf).toHaveAttribute('aria-pressed', 'true');
+  await expect(vogel).toHaveClass(/singt/);
+  await expect(ton).toHaveJSProperty('paused', false);
+  await knopf.click();
+  await expect(knopf).toHaveAttribute('aria-pressed', 'false');
+  await expect(ton).toHaveJSProperty('paused', true);
+  expect(await page.evaluate(() => localStorage.getItem('wps-gesang'))).toBe('aus');
+  await page.reload();
+  await page.mouse.click(10, 300);
+  await expect(knopf).toHaveAttribute('aria-pressed', 'false');
+  await expect(ton).toHaveJSProperty('paused', true);
 });
