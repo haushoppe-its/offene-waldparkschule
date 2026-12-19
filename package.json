@@ -10,6 +10,7 @@
     "build": "astro build && node scripts/bilder-aufraeumen.mjs && node scripts/headers-pruefen.mjs && node scripts/weiterleitungen-pruefen.mjs && node scripts/seiten-pruefen.mjs",
     "preview": "astro preview --port 4203",
     "check": "node scripts/typografie-pruefen.mjs && node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\"",
+    "weiterleitungen:live": "node scripts/weiterleitungen-live.mjs",
     "astro": "astro",
     "deploy:pages": "wrangler pages deploy dist --project-name=offene-waldparkschule --branch=main --commit-dirty=true",
     "playwright": "playwright",

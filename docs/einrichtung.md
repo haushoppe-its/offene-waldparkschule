@@ -32,6 +32,8 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 
 1. In `site.mjs` die Adresse auf `https://waldparkschule.de` setzen (ohne `www`). Damit zeigen canonical, Sitemap, `robots.txt` und der Instagram-Fallback auf die neue Adresse.
 2. Die Domain im Pages-Projekt hinzufügen, DNS auf Cloudflare Pages zeigen lassen.
-3. `www.waldparkschule.de` per Redirect Rule der Zone auf die Adresse ohne `www` leiten; `_redirects` kann nicht nach Host unterscheiden.
+3. `www.waldparkschule.de` per Redirect Rule der Zone auf die Adresse ohne `www` leiten, mit 301, Pfad und Parametern; `_redirects` kann nicht nach Host unterscheiden. „Always Use HTTPS“ einschalten, damit `http` ebenfalls weiterleitet.
 4. In der Zone ausschalten: „Email Address Obfuscation“ und „Rocket Loader“. Beide fügen eigene Skripte in die Seiten ein; das verletzt die Content-Security-Policy, und Rocket Loader bricht Skripte.
-5. Nach dem ersten Deploy in Google Search Console die Sitemap einreichen.
+5. Die Weiterleitungen am Server prüfen: `npm run weiterleitungen:live -- https://waldparkschule.de --hosts`. Es ruft jede alte Adresse aus `public/_redirects` auf und prüft, dass `http`, `https`, mit und ohne `www` in einem Schritt auf `https://waldparkschule.de` leiten.
+6. Die bisherige Vorschau-Adresse `waldparkschule-live.haushoppe-its.de` auf die neue Domain weiterleiten.
+7. In der Google Search Console die Domain bestätigen und die Sitemap einreichen.
