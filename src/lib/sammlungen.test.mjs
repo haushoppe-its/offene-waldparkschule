@@ -18,6 +18,15 @@ for (const [name, sammlung] of Object.entries(SAMMLUNGEN)) {
       const zf = schema.shape[f.name];
       assert.equal(f.required, !zf.safeParse(undefined).success, `${f.name}: Pflicht stimmt nicht überein`);
       if (f.widget === 'select') assert.deepEqual(f.options.map((o) => o.value ?? o), zf.unwrap?.().options ?? zf.options, `${f.name}: Auswahl`);
+      // Listen mit Unterfeldern (Fotos): dieselben Unterfelder, und jedes Pflicht-Unterfeld lässt sich nicht leer speichern.
+      if (f.widget === 'list') {
+        const eintrag = (zf.unwrap?.() ?? zf).element;
+        assert.deepEqual(f.fields.map((u) => u.name), Object.keys(eintrag.shape), `${f.name}: Unterfelder`);
+        for (const u of f.fields) {
+          if (eintrag.shape[u.name].safeParse(u.default).success && u.widget === 'boolean') assert.fail(`${f.name}.${u.name}: Standardwert besteht die Prüfung`);
+          if (u.widget === 'select') assert.equal(u.required, true, `${f.name}.${u.name}: Auswahl muss Pflicht sein`);
+        }
+      }
     }
     assert.equal(editor.fields.some((f) => f.name === 'body'), sammlung.text);
   });
@@ -44,7 +53,7 @@ test('Fotos nur mit bestätigten Rechten, höchstens drei', () => {
   const schema = zodSchema(SAMMLUNGEN.beitraege, image);
   const basis = { titel: 'Ein Titel', datum: '2027-01-01', anriss: 'Eine Kurzfassung mit genug Zeichen.' };
   const foto = { bild: './a.webp', alt: 'Kinder auf dem Schulhof', satz: 'Pause' };
-  assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: true }] }).success, true);
-  assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: false }] }).success, false);
-  assert.equal(schema.safeParse({ ...basis, fotos: Array(4).fill({ ...foto, rechte: true }) }).success, false);
+  assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: 'ja' }] }).success, true);
+  assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: true }] }).success, false);
+  assert.equal(schema.safeParse({ ...basis, fotos: Array(4).fill({ ...foto, rechte: 'ja' }) }).success, false);
 });

@@ -125,7 +125,7 @@ function zodFeld(feld, image) {
         bild: image(),
         alt: z.string().trim().min(10, 'Beschreibung des Fotos: mindestens 10 Zeichen'),
         satz: z.string().trim().min(3).max(60),
-        rechte: z.literal(true, { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
+        rechte: z.literal('ja', { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
       }).strict()).max(3, 'Höchstens drei Fotos');
       break;
     default:
@@ -159,7 +159,9 @@ function editorFeld(feld) {
       { name: 'bild', label: 'Foto', widget: 'image' },
       { name: 'alt', label: 'Was ist zu sehen? (für Menschen, die das Foto nicht sehen)', widget: 'string', minlength: 10 },
       { name: 'satz', label: 'Bildunterschrift', widget: 'string', minlength: 3, maxlength: 60 },
-      { name: 'rechte', label: RECHTE_FOTO, widget: 'boolean', default: false },
+      // Auswahl mit genau einer Möglichkeit und Pflicht: Der Editor speichert erst, wenn bestätigt ist (ein Häkchen
+      // ließe sich leer speichern).
+      { name: 'rechte', label: RECHTE_FOTO, widget: 'select', required: true, options: [{ label: 'Ja, bestätigt', value: 'ja' }] },
     ] };
     default: throw new Error(`Unbekannter Feldtyp: ${feld.typ}`);
   }

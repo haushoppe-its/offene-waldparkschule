@@ -41,10 +41,14 @@
 
   if (gewaehlt() === 'aus') return;
   singe();
-  const ereignisse = ['pointerdown', 'keydown'];
+  // Ton ohne Bedienung blockiert: Erst ein Antippen, Klicken oder eine Taste schaltet ihn frei (pointerdown zählt am
+  // Telefon nicht). Versucht wird es bei jeder Bedienung, bis der Vogel singt; danach hören die Versuche auf, damit
+  // ein Anhalten über die Mediensteuerung des Geräts nicht beim nächsten Klick wieder aufgehoben wird.
+  const ereignisse = ['pointerup', 'click', 'keydown'];
   const beiBedienung = (ereignis) => {
-    ereignisse.forEach((art) => document.removeEventListener(art, beiBedienung, true));
     if (ton.paused && gewaehlt() !== 'aus' && !knopf.contains(ereignis.target)) singe();
   };
+  const aufhoeren = () => ereignisse.forEach((art) => document.removeEventListener(art, beiBedienung, true));
   ereignisse.forEach((art) => document.addEventListener(art, beiBedienung, true));
+  ton.addEventListener('play', aufhoeren, { once: true });
 })();

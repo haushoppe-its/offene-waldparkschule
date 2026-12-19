@@ -33,9 +33,12 @@ export function bildmasse(bytes) {
   return null;
 }
 
+/** Zeichen, die die Seitenprüfung im Text der Website nicht zulässt (Geviertstrich, Mittelpunkt), in erlaubte. */
+export const glaette = (text = '') => text.replace(/\s*\u2014\s*/g, ', ').replace(/\s*\u00b7\s*/g, ' | ');
+
 /** Erste nicht-leere Zeile des Bildtexts, ohne Hashtags, gekürzt für die Bildunterschrift. */
 export function unterschrift(text = '') {
-  const zeile = text.split('\n').map((z) => z.replace(/#\S+/g, '').trim()).find(Boolean) ?? '';
+  const zeile = glaette(text).split('\n').map((z) => z.replace(/#\S+/g, '').trim()).find(Boolean) ?? '';
   return zeile.length > 60 ? `${zeile.slice(0, 57).trimEnd()} …` : zeile;
 }
 
@@ -74,7 +77,7 @@ async function vonInstagram(token) {
       const masse = speichere(m.shortcode, await holeBild(bild));
       if (!masse) continue;
       const satz = unterschrift(m.caption) || 'Auf Instagram';
-      beitraege.push({ shortcode: m.shortcode, url: m.permalink, datum: m.timestamp, satz, alt: m.alt_text?.trim() || `Beitrag auf Instagram: ${satz}`, ...masse });
+      beitraege.push({ shortcode: m.shortcode, url: m.permalink, datum: m.timestamp, satz, alt: glaette(m.alt_text?.trim()) || `Beitrag auf Instagram: ${satz}`, ...masse });
     } catch (e) {
       console.warn(`instagram-holen: ${m.shortcode} übersprungen (${e.message})`);
     }
@@ -88,7 +91,11 @@ async function vonDerSeite() {
   const beitraege = [];
   for (const b of await res.json()) {
     if (!/^[A-Za-z0-9_-]+$/.test(b.shortcode ?? '')) continue;
-    if (speichere(b.shortcode, await holeBild(`${SEITE}/instagram/${b.shortcode}.jpg`))) beitraege.push(b);
+    try {
+      if (speichere(b.shortcode, await holeBild(`${SEITE}/instagram/${b.shortcode}.jpg`))) beitraege.push(b);
+    } catch (fehler) {
+      console.log(`Instagram: Bild ${b.shortcode} nicht geladen (${fehler.message}), Beitrag ausgelassen.`);
+    }
   }
   return beitraege;
 }

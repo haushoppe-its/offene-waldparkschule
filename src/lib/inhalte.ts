@@ -44,8 +44,11 @@ export async function kollegium(gruppe: Gruppe) {
 
 export { sortiername };
 
+/** Der Weg von Klasse 1 bis 10, höchstens fünf Abschnitte; ein sechster bricht den Build mit klarer Meldung ab. */
 export async function meilensteine() {
-  return (await getCollection('meilensteine')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge || a.id.localeCompare(b.id)).map((m) => m.data);
+  const alle = await getCollection('meilensteine');
+  if (alle.length > 5) throw new Error(`Meilensteine: höchstens fünf Abschnitte, es sind ${alle.length}. Bitte zusammenfassen.`);
+  return alle.sort((a, b) => a.data.reihenfolge - b.data.reihenfolge || a.id.localeCompare(b.id)).map((m) => m.data);
 }
 
 /** Instagram-Highlights, höchstens vier (mit dem Link zum Profil sind es fünf). */

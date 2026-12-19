@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bildmasse, unterschrift } from './instagram-holen.mjs';
+import { bildmasse, glaette, unterschrift } from './instagram-holen.mjs';
 
 test('Maße aus dem Kopf eines JPEG und PNG', () => {
   const sof = Buffer.from([0xff, 0xc0, 0, 17, 8, 0x02, 0x58, 0x03, 0x20, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
@@ -18,4 +18,9 @@ test('Bildunterschrift aus der ersten Zeile, ohne Hashtags, gekürzt', () => {
   assert.equal(unterschrift('\n  Schulfest im Sommer #schule #heidelberg\nMehr Text'), 'Schulfest im Sommer');
   assert.equal(unterschrift(''), '');
   assert.ok(unterschrift('x'.repeat(100)).length <= 60);
+});
+
+test('Geviertstrich und Mittelpunkt aus Instagram brechen den Build nicht', () => {
+  assert.equal(glaette('Sportfest \u2014 alle dabei \u00b7 Heidelberg'), 'Sportfest, alle dabei | Heidelberg');
+  assert.ok(!/[\u2014\u00b7]/.test(unterschrift('Fest \u00b7 Sommer \u2014 2027')));
 });

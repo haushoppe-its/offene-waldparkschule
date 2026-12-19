@@ -15,8 +15,10 @@ const fehler = [];
 const hole = (adresse) => fetch(adresse, { redirect: 'manual', headers: { 'User-Agent': 'waldparkschule-weiterleitungen' } });
 
 const regeln = readFileSync('public/_redirects', 'utf8').split('\n')
-  .filter((z) => z.startsWith('/') && !z.includes('*'))
-  .map((z) => z.split(/\s+/));
+  .filter((z) => z.startsWith('/'))
+  .map((z) => z.split(/\s+/))
+  // Eine Regel mit * wird an einer Beispieladresse geprüft.
+  .map(([quelle, ziel, code]) => [quelle.replace('*', 'pruefung/beispiel.pdf'), ziel, code]);
 
 for (const [quelle, ziel, code] of regeln) {
   const antwort = await hole(new URL(quelle, haupt));
@@ -24,7 +26,8 @@ for (const [quelle, ziel, code] of regeln) {
   const erwartet = new URL(ziel, haupt);
   if (String(antwort.status) !== code) { fehler.push(`${quelle}: Status ${antwort.status} statt ${code}`); continue; }
   const bekommen = new URL(ort, haupt);
-  if (bekommen.pathname !== erwartet.pathname) fehler.push(`${quelle}: Ziel ${ort} statt ${ziel}`);
+  const genau = (u) => u.origin + u.pathname + u.hash;
+  if (genau(bekommen) !== genau(erwartet)) fehler.push(`${quelle}: Ziel ${ort} statt ${erwartet.href}`);
   const am = await hole(new URL(erwartet.pathname, haupt));
   if (am.status !== 200) fehler.push(`${quelle}: Ziel ${ziel} antwortet mit ${am.status}`);
 }

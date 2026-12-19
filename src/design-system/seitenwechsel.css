@@ -24,15 +24,15 @@
     view-transition-name: nav-strich;
   }
 
-  .hero-tier img {
+  .hero-tier img.tier {
     view-transition-class: buehnen-tier;
   }
 
-  body[data-tier="fuchs"] .hero-tier img { view-transition-name: buehne-fuchs; }
-  body[data-tier="singvogel"] .hero-tier img { view-transition-name: buehne-singvogel; }
-  body[data-tier="eule"] .hero-tier img { view-transition-name: buehne-eule; }
-  body[data-tier="dachs"] .hero-tier img { view-transition-name: buehne-dachs; }
-  body[data-tier="igel"] .hero-tier img { view-transition-name: buehne-igel; }
+  body[data-tier="fuchs"] .hero-tier img.tier { view-transition-name: buehne-fuchs; }
+  body[data-tier="singvogel"] .hero-tier img.tier { view-transition-name: buehne-singvogel; }
+  body[data-tier="eule"] .hero-tier img.tier { view-transition-name: buehne-eule; }
+  body[data-tier="dachs"] .hero-tier img.tier { view-transition-name: buehne-dachs; }
+  body[data-tier="igel"] .hero-tier img.tier { view-transition-name: buehne-igel; }
 
   /* Weiche Überblendung der ganzen Seite. */
   ::view-transition-old(root),
