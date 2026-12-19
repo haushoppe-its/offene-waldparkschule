@@ -51,6 +51,24 @@ for (const breite of BREITEN) {
         }).map((e) => e.tagName);
       });
       expect(unterTier, 'Text unter dem Tier der Bühne').toEqual([]);
+      // Die Bühne fasst ihren Text: nichts davon unter dem klebenden Kopf oder unterhalb der Bühne.
+      const ausserhalb = await page.evaluate(() => {
+        const kopf = document.querySelector('.kopf')?.getBoundingClientRect();
+        const buehne = document.querySelector('.hero')?.getBoundingClientRect();
+        if (!kopf || !buehne) return [];
+        return [...document.querySelectorAll('.hero-text > *')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.top < kopf.bottom - 1 || r.bottom > buehne.bottom + 1;
+        }).map((e) => e.tagName);
+      });
+      expect(ausserhalb, 'Text der Bühne unter dem Kopf oder außerhalb der Bühne').toEqual([]);
+      // Das Tier ragt in die nächste Sektion, aber nie in die Fußzeile.
+      const inFuss = await page.evaluate(() => {
+        const tier = document.querySelector('.hero-tier img')?.getBoundingClientRect();
+        const fuss = document.querySelector('.site-footer')?.getBoundingClientRect();
+        return !!tier && !!fuss && tier.bottom > fuss.top + 1;
+      });
+      expect(inFuss, 'Tier der Bühne ragt in die Fußzeile').toBe(false);
       const kaputt = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.src));
       expect(kaputt, 'Bilder, die nicht laden').toEqual([]);
       const ergebnis = await page.evaluate((code) => (0, eval)(code), kontrast) as { fehler: unknown[] };

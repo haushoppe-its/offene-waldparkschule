@@ -200,10 +200,12 @@ body[data-tier="igel"] {
   transform: translateX(3px);
 }
 
-/* Mehrere weiterführende Links nebeneinander, am Ende eines Abschnitts. */
+/* Mehrere weiterführende Links nebeneinander, am Ende eines Abschnitts; ein einleitender Text steht auf
+   der Höhe der Links. */
 .linkreihe {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 var(--wps-space-4);
 }
 
@@ -407,11 +409,11 @@ body[data-tier="igel"] {
 
 /* ---------- Bühne ----------
    Der große Einstieg einer Seite auf dem Ton ihres Tiers: plakatgroßer Titel, ein Satz, Aktionen,
-   daneben groß das Tier. Fest so hoch wie --wps-buehne-hoehe, auf jeder Seite gleich, egal wie viel
-   Text darin steht; der Titel wächst mit Breite und Höhe des Fensters, damit er hineinpasst. Das
-   Tier steht unten über die Kante ins Weiß und rechts über den Inhaltsrand, nie über den
-   Fensterrand. Schmal steht der Text oben und das Tier kleiner unten rechts; unter dem Text bleibt
-   Platz für das Tier, und langer Text macht die Bühne höher, statt unter das Tier zu laufen. */
+   daneben groß das Tier. Mindestens so hoch wie --wps-buehne-hoehe, auf jeder Seite gleich; nur
+   ungewöhnlich langer Text (ein langer Titel eines Beitrags) macht sie höher, statt unter den Kopf zu
+   rutschen. Der Titel wächst mit Breite und Höhe des Fensters. Das Tier steht unten über die Kante
+   ins Weiß und rechts über den Inhaltsrand, nie über den Fensterrand. Schmal steht der Text oben und
+   das Tier kleiner unten rechts; unter dem Text bleibt Platz für das Tier. */
 .hero {
   position: relative;
   overflow-x: clip;
@@ -422,7 +424,12 @@ body[data-tier="igel"] {
   flex-direction: row;
   align-items: stretch;
   gap: 0 var(--wps-space-4);
-  height: var(--wps-buehne-hoehe);
+  min-height: var(--wps-buehne-hoehe);
+}
+
+/* Folgt auf die Bühne direkt die Fußzeile (Fehlerseite), bleibt unter ihr Platz für das überstehende Tier. */
+main > .hero:last-child {
+  margin-bottom: var(--wps-tier-ueberhang);
 }
 
 .hero-text {
@@ -463,11 +470,6 @@ body[data-tier="igel"] {
 @media (width < 600px) {
   .hero-inner {
     flex-direction: column;
-  }
-
-  .hero-inner {
-    height: auto;
-    min-height: var(--wps-buehne-hoehe);
   }
 
   .hero-text {
