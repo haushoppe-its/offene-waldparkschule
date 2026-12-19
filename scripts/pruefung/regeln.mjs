@@ -1,34 +1,13 @@
-// Regeln für Beiträge von außen: was ein Pull-Request ändern darf und wie Markdown und Bilder aussehen müssen.
-// Reine Funktionen ohne Abhängigkeiten; scripts/pruefung/pr-pruefen.mjs wendet sie auf einen Pull-Request an,
+// Regeln für Beiträge: wie Markdown und Bilder aussehen müssen und welche Rechte bei Fotos bestätigt sind. Wer was
+// ändern darf, steht in stufen.mjs. Reine Funktionen ohne Abhängigkeiten; scripts/pruefung/pr-pruefen.mjs wendet sie an,
 // scripts/pruefung/regeln.test.mjs legt sie fest. Jede Meldung sagt in einfachen Worten, was zu tun ist.
 
-export const INHALT = 'src/content/';
 export const MAX_BILD_BYTES = 8 * 1024 * 1024;
 
 const BILDTYPEN = { '.jpg': 'jpeg', '.jpeg': 'jpeg', '.png': 'png', '.webp': 'webp' };
 
-/** Rollen, die laut GitHub Schreibrechte im Repository haben. Alle anderen ändern nur Inhalte. */
-const MAINTAINER = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
-export const istMaintainer = (rolle) => MAINTAINER.has(rolle);
-
 const endung = (pfad) => (pfad.match(/\.[^./]+$/)?.[0] ?? '').toLowerCase();
 export const istBild = (pfad) => endung(pfad) in BILDTYPEN;
-
-/** Pfade und Dateitypen. `dateien` sind die geänderten Pfade, `geloescht` die entfernten. */
-export function pruefePfade(dateien, maintainer) {
-  const fehler = [];
-  for (const pfad of dateien) {
-    if (!pfad.startsWith(INHALT)) {
-      if (!maintainer) fehler.push(`${pfad}: Bitte nur Dateien unter ${INHALT} ändern. Seiten, Bausteine und Einstellungen ändern die Maintainer.`);
-      continue;
-    }
-    const e = endung(pfad);
-    if (e !== '.md' && !(e in BILDTYPEN)) {
-      fehler.push(`${pfad}: Unter ${INHALT} sind nur Markdown (.md) und Bilder (.jpg, .png, .webp) erlaubt.`);
-    }
-  }
-  return fehler;
-}
 
 /** Markdown: kein HTML, keine Skript-Links, kein Code, der beim Bauen ausgeführt würde. */
 export function pruefeMarkdown(pfad, text) {

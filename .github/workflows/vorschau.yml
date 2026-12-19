@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -48,6 +49,18 @@ jobs:
           [ "$kopf" = "$COMMIT" ] || { echo "Pull-Request $nummer trägt nicht den gebauten Commit"; exit 1; }
           rm -rf vorschau/.pr-nummer vorschau/_worker.js vorschau/_routes.json vorschau/functions
           echo "nummer=$nummer" >> "$GITHUB_OUTPUT"
+      # Ein Pull-Request kann seine eigene ci.yml ändern und so die Regeln in CI überspringen. Darum hier noch einmal
+      # dieselben Regeln, aber aus main; der Stand des Pull-Requests wird nur als Git-Objekte gelesen. Verletzt er sie,
+      # gibt es keine Vorschau.
+      - name: Regeln aus main
+        env:
+          NUMMER: ${{ steps.pr.outputs.nummer }}
+          KOPF: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git fetch --no-tags origin "pull/$NUMMER/head"
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMMER")
+          BASIS=$(jq -r .base.sha <<< "$pr") AUTOR=$(jq -r .user.login <<< "$pr") ROLLE=$(jq -r .author_association <<< "$pr") \
+            BESCHREIBUNG=$(jq -r '.body // ""' <<< "$pr") node scripts/pruefung/pr-pruefen.mjs
       - name: Hochladen
         id: hoch
         if: env.CLOUDFLARE_API_TOKEN != ''
@@ -64,7 +77,7 @@ jobs:
           NUMMER: ${{ steps.pr.outputs.nummer }}
         run: |
           text=$(printf '%s\n**Vorschau dieses Pull-Requests:** %s\n\nSie aktualisiert sich bei jedem neuen Stand.' '<!-- vorschau -->' "$URL")
-          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMMER/comments" --paginate --jq '.[] | select(.body | contains("<!-- vorschau -->")) | .id' | head -1)
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMMER/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- vorschau -->"))) | .id' | head -1)
           if [ -n "$id" ]; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$text" > /dev/null
           else

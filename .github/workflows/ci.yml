@@ -5,7 +5,9 @@ name: CI
 # Bei Pull-Requests legt er die gebaute Seite als Artefakt ab; vorschau.yml lädt sie hoch, ohne Code aus dem
 # Pull-Request auszuführen, und prüft dabei die Nummer des Pull-Requests gegen den gebauten Commit.
 on:
+  # edited: Wer die Häkchen zu den Rechten an Fotos setzt, ändert nur die Beschreibung; die Prüfung läuft dann neu.
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 
@@ -29,11 +31,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       # Zuerst die Regeln, vor jeder Installation: Sie brauchen keine Pakete, und ein Pull-Request von außen,
-      # der package.json oder Skripte ändert, scheitert hier, bevor Code aus ihm laufen kann.
+      # der package.json oder Skripte ändert, scheitert hier, bevor Code aus ihm laufen kann. Ändert er diese Datei
+      # selbst, läuft seine Fassung; dann greifen dieselben Regeln aus main in vorschau.yml (keine Vorschau) und
+      # abgleich.yml (Kommentar), und Workflows von außen laufen erst nach Freigabe durch einen Maintainer.
       - name: Regeln für Beiträge
         if: github.event_name == 'pull_request'
         env:
           BASIS: ${{ github.event.pull_request.base.sha }}
+          AUTOR: ${{ github.event.pull_request.user.login }}
           ROLLE: ${{ github.event.pull_request.author_association }}
           BESCHREIBUNG: ${{ github.event.pull_request.body }}
         # Die Regeln kommen aus dem Basis-Commit, nicht aus dem Pull-Request: Wer sie im Pull-Request ändert,
@@ -57,6 +62,8 @@ jobs:
       - name: Instagram (veröffentlichter Stand, ohne Token)
         run: node scripts/instagram-holen.mjs
       - run: npm run build
+        env:
+          EDITOR_AUTH_URL: ${{ vars.EDITOR_AUTH_URL }}
       # Chromium nur neu laden, wenn sich die Version von Playwright ändert; die Systempakete kommen jedes Mal.
       - name: Browser-Cache
         id: browser

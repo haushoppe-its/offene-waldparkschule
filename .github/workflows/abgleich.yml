@@ -1,0 +1,51 @@
+name: Abgleich
+
+# Vergleicht bei jedem Pull-Request Beschreibung und Änderung und schreibt das Ergebnis als Kommentar in den
+# Pull-Request (scripts/pruefung/abgleich.mjs): feste Befunde (Stufe, Regeln, heikle Angaben, fremde Domains) und
+# eine Einschätzung über GitHub Models mit dem eingebauten Token. Bei einer Abweichung warnt er groß und setzt das
+# Label „nicht angekündigt“; er sperrt nichts, freigeben darf nur ein Mensch.
+#
+# Sicherheit: pull_request_target läuft mit dem Stand aus main und Schreibrechten für Kommentare. Darum wird der
+# Pull-Request nie ausgecheckt und nichts aus ihm ausgeführt: Sein Stand wird nur als Git-Objekte geholt und mit
+# git diff und git show gelesen. Es gibt keine Secrets außer dem eingebauten Token und keine Installation von Paketen.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  models: read
+
+concurrency:
+  group: abgleich-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Stand des Pull-Requests holen (nur als Daten)
+        env:
+          NUMMER: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "pull/$NUMMER/head:pr-kopf"
+      - name: Abgleich
+        env:
+          BASIS: ${{ github.event.pull_request.base.sha }}
+          KOPF: pr-kopf
+          NUMMER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+          AUTOR: ${{ github.event.pull_request.user.login }}
+          ROLLE: ${{ github.event.pull_request.author_association }}
+          TITEL: ${{ github.event.pull_request.title }}
+          BESCHREIBUNG: ${{ github.event.pull_request.body }}
+        run: node scripts/pruefung/abgleich.mjs

@@ -1,14 +1,18 @@
 name: Deploy
 
-# Baut die Website und lädt sie auf Cloudflare Pages: bei jedem Push auf main und jede Nacht, damit vergangene
-# Termine verschwinden und neue Instagram-Beiträge erscheinen. Ohne Token (CLOUDFLARE_API_TOKEN, nur Cloudflare
-# Pages Edit) wird nur gebaut.
+# Baut die Website und lädt sie auf Cloudflare Pages: nach jeder grünen CI auf main (nie an der CI vorbei) und jede
+# Nacht, damit vergangene Termine verschwinden und neue Instagram-Beiträge erscheinen. Ohne Token
+# (CLOUDFLARE_API_TOKEN, nur Cloudflare Pages Edit) wird nur gebaut. Der Token steht nur im Schritt, der hochlädt,
+# nicht beim Bauen.
 #
-# Instagram: INSTAGRAM_TOKEN gilt 60 Tage ab der letzten Verlängerung. Der Lauf verlängert ihn jede Nacht und
+# Instagram: INSTAGRAM_TOKEN gilt 60 Tage ab der letzten Verlängerung. Der nächtliche Lauf verlängert ihn und
 # schreibt ihn zurück; dafür braucht es GH_SECRETS_TOKEN (fine-grained, nur dieses Repository, Secrets: Read and
-# write). Ohne Instagram-Token übernimmt der Build den zuletzt veröffentlichten Feed.
+# write), weil der eingebaute Token keine Secrets schreiben kann. Ohne Instagram-Token übernimmt der Build den
+# zuletzt veröffentlichten Feed.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   schedule:
     - cron: '17 2 * * *'
@@ -23,13 +27,13 @@ concurrency:
 
 jobs:
   deploy:
+    # Nach CI nur, wenn sie auf einem Push nach main grün war; Pull-Requests deployt vorschau.yml.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -53,7 +57,8 @@ jobs:
         run: |
           set -uo pipefail
           token="$INSTAGRAM_TOKEN"
-          if [ -n "$token" ]; then
+          # Verlängert wird nur nachts; ein Lauf nach einem Push nimmt den gespeicherten Token.
+          if [ -n "$token" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             neu=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}" | jq -r '.access_token // empty') || neu=""
             if [ -n "$neu" ]; then
               echo "::add-mask::$neu"
@@ -73,13 +78,21 @@ jobs:
           INSTAGRAM_TOKEN: ${{ steps.instagram.outputs.token }}
         run: node scripts/instagram-holen.mjs
       - run: npm run build
+        env:
+          EDITOR_AUTH_URL: ${{ vars.EDITOR_AUTH_URL }}
       - name: Hochladen
-        if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npm run deploy:pages
+        id: hoch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Ohne CLOUDFLARE_API_TOKEN wird nur gebaut."; exit 0; fi
+          npm run deploy:pages
+          echo "fertig=ja" >> "$GITHUB_OUTPUT"
       # Cloudflare verwirft fehlerhafte Regeln in _headers ohne Meldung; darum nach dem Hochladen die ausgelieferten
       # Sicherheits-Header an der Produktionsadresse von Pages prüfen.
       - name: Header prüfen
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: steps.hoch.outputs.fertig == 'ja'
         run: |
           kopf=$(curl -sS --retry 5 --retry-delay 5 -D - -o /dev/null https://offene-waldparkschule.pages.dev/)
           for h in content-security-policy strict-transport-security x-frame-options permissions-policy; do

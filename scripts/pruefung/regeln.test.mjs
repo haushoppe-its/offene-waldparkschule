@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bildformat, metadaten, pruefeBild, pruefeMarkdown, pruefePfade, pruefeRechte, RECHTE } from './regeln.mjs';
+import { bildformat, metadaten, pruefeBild, pruefeMarkdown, pruefeRechte, RECHTE } from './regeln.mjs';
 
 const segment = (marke, inhalt) => {
   const kopf = Buffer.from([0xff, marke, 0, 0]);
@@ -27,14 +27,6 @@ const webp = (...chunks) => {
   kopf.writeUInt32LE(rumpf.length, 4);
   return Buffer.concat([kopf, rumpf]);
 };
-
-test('Pfade: von außen nur Inhalte, als Markdown oder Bild', () => {
-  assert.deepEqual(pruefePfade(['src/content/beitraege/a.md', 'src/content/beitraege/a.webp'], false), []);
-  assert.equal(pruefePfade(['src/pages/index.astro'], false).length, 1);
-  assert.equal(pruefePfade(['src/pages/index.astro'], true).length, 0);
-  assert.equal(pruefePfade(['src/content/beitraege/a.mdx'], true).length, 1);
-  assert.equal(pruefePfade(['src/content/beitraege/a.svg'], false).length, 1);
-});
 
 test('Markdown: kein HTML, keine Skript-Links, kein import', () => {
   assert.deepEqual(pruefeMarkdown('a.md', '---\ntitel: Hallo\n---\nEin **fetter** [Link](https://example.org) und `<code>`.\n'), []);

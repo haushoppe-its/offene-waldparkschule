@@ -19,7 +19,11 @@ jobs:
   aktualisieren:
     runs-on: ubuntu-latest
     steps:
+      # Ohne gespeicherten Token: Der neue Editor ist noch ungeprüfter Fremdcode und läuft beim Bauen und Testen; das
+      # Schreibrecht kommt erst im letzten Schritt dazu.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -56,6 +60,7 @@ jobs:
         env:
           ALT: ${{ steps.holen.outputs.alt }}
           NEU: ${{ steps.holen.outputs.neu }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           branch="editor/sveltia-$NEU"
           git config user.name "github-actions[bot]"
@@ -63,7 +68,7 @@ jobs:
           git switch -c "$branch"
           git add scripts/editor-version.json public/admin/sveltia
           git commit -m "Editor: Sveltia CMS $NEU (vorher $ALT)"
-          git push --force origin "$branch"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           {
             echo "Sveltia CMS $ALT → $NEU liegt auf \`$branch\`; Build und Editor-Test sind grün."
             echo ""
