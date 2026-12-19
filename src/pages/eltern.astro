@@ -16,9 +16,15 @@ import Kontakt from '../components/Kontakt.astro';
       <ul class="features features-4">
         <li class="feature"><h3>Krankmeldung</h3><p class="text">Ist Ihr Kind krank, schreiben Sie uns bitte eine kurze Mail.</p><a class="link-arrow" href="mailto:Krankmeldung@waldparkschule.de">Krankmeldung schreiben</a></li>
         <li class="feature"><h3>Mittagessen</h3><p class="text">Jeden Tag stehen zwei Menüs zur Auswahl. Die Unterlagen zur Anmeldung bekommen Sie im Sekretariat.</p><a class="link-arrow" href="https://opc-asp.de/heidelberg2/">Essen bestellen</a></li>
-        <li class="feature"><h3>Unterrichtszeiten</h3><p class="text">Der Unterricht beginnt um 7.50 Uhr. Am Vormittag gibt es zwei große Pausen, ab 13 Uhr Mittagspause, und spätestens um 16 Uhr ist Schluss.</p><a class="link-arrow" href="#">Alle Zeiten als PDF</a></li>
-        <li class="feature"><h3>Formulare</h3><p class="text">Hier finden Sie alle Formulare, etwa für eine Beurlaubung, die Abmeldung, den Religionsunterricht, das Maxx-Ticket und das Bildungs- und Teilhabepaket.</p><a class="link-arrow" href="#">Alle Formulare</a></li>
+        <li class="feature"><h3>Unterrichtszeiten</h3><p class="text">Der Unterricht beginnt um 7.50 Uhr. Am Vormittag gibt es zwei große Pausen, ab 13 Uhr Mittagspause, und spätestens um 16 Uhr ist Schluss.</p><a class="link-arrow" href="/dokumente/unterrichtszeiten.pdf">Alle Zeiten als PDF</a></li>
+        <li class="feature"><h3>Formulare</h3><p class="text">Hier finden Sie die Formulare für eine Beurlaubung, die Abmeldung von der Schule und die An- und Abmeldung zum Religionsunterricht. Die Anmeldung für Klasse 1 und Klasse 5 steht unter „Neu bei uns“.</p><a class="link-arrow" href="#formulare-liste">Alle Formulare</a></li>
       </ul>
+      <p class="linkreihe" id="formulare-liste">Formulare als PDF:
+        <a class="link-arrow" href="/dokumente/beurlaubung.pdf">Beurlaubung</a>
+        <a class="link-arrow" href="/dokumente/abmeldung.pdf">Abmeldung von der Schule</a>
+        <a class="link-arrow" href="/dokumente/religionsunterricht.pdf">Religionsunterricht</a>
+        <a class="link-arrow" href="/neu/#anmeldung">Anmeldung Klasse 1 und 5</a>
+      </p>
       <Fotowand fotos={[
         { datei: 'mensa', alt: 'Die große helle Mensa mit Holzbalkendecke und Fensterfront, die Stühle stehen auf den Tischen', satz: 'Unsere Mensa' },
       ]} />

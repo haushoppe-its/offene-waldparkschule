@@ -75,5 +75,33 @@
 /interessierte/presse /schulleben/#aktuelles 301
 /datenschutzerklaerung/ /datenschutz/ 301
 /datenschutzerklaerung /datenschutz/ 301
-# Files of the previous website (forms, plans): to the overview of forms.
+/eltern/aktuelles/elternbriefe/ /eltern/ 301
+/eltern/aktuelles/elternbriefe /eltern/ 301
+/eltern/aktuelles/kurs-des-monats/ /schulleben/#angebote 301
+/eltern/aktuelles/kurs-des-monats /schulleben/#angebote 301
+/eltern/aktuelles/ /schulleben/#aktuelles 301
+/eltern/aktuelles /schulleben/#aktuelles 301
+/schueler/aktuelles/ /schulleben/#aktuelles 301
+/schueler/aktuelles /schulleben/#aktuelles 301
+/schueler/zusatzangebote/ /schulleben/#angebote 301
+/schueler/zusatzangebote /schulleben/#angebote 301
+/schueler/ /schulleben/ 301
+/schueler /schulleben/ 301
+/unsere-schule/ /schule/ 301
+/unsere-schule /schule/ 301
+/interessierte/die-waldparkschule/ /schule/ 301
+/interessierte/die-waldparkschule /schule/ 301
+/interessierte/ /neu/ 301
+/interessierte /neu/ 301
+# TYPO3 addresses with a page id (index.php?id=...): the query is not matched, so all go to the start page.
+/index.php / 301
+# Files of the previous website that live on under a new address.
+/fileadmin/user_upload/Downloads/sonstige/Unterrichtszeiten.pdf /dokumente/unterrichtszeiten.pdf 301
+/fileadmin/user_upload/Downloads/sonstige/Abmeldung_Gemeinschaftsschule.pdf /dokumente/abmeldung.pdf 301
+/fileadmin/user_upload/Downloads/sonstige/Anmeldung_und_Abmeldung_Religionsunterricht.pdf /dokumente/religionsunterricht.pdf 301
+/fileadmin/user_upload/Downloads/unsere-schule/antrag-auf-beurlaubung-aus-besonderen-gruenden.pdf /dokumente/beurlaubung.pdf 301
+/fileadmin/user_upload/Downloads/sonstige/Anmeldung_Grundschule_Waldparkschule_ohne_Tests.pdf /dokumente/anmeldeformular-klasse-1.pdf 301
+/fileadmin/user_upload/Downloads/eltern/Anmeldung_Gemeinschaftsschule_Waldparkschule_ab_Klasse_5.pdf /dokumente/anmeldeformular-klasse-5.pdf 301
+/fileadmin/user_upload/Downloads/unsere-schule/Anmeldung_Gemeinschaftsschule_Waldparkschule_Neu.pdf /dokumente/anmeldeformular-klasse-5.pdf 301
+# All other files of the previous website (forms, plans): to the overview of forms.
 /fileadmin/* /eltern/#formulare 302

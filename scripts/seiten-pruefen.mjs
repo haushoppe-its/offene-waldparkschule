@@ -1,7 +1,7 @@
 // Prüft nach dem Bauen jede Seite in dist/: Sprache Deutsch, genau ein h1, Titel und Beschreibung gesetzt,
 // canonical (außer auf Seiten mit noindex), der Editor unter /admin/ mit noindex (er baut seine Oberfläche selbst,
 // ohne h1, Beschreibung und canonical), jedes Bild mit alt, jeder interne Link samt Sprungmarke und jede
-// eingebundene Datei vorhanden, keine Geviertstriche (U+2014) oder Mittelpunkte (U+00B7) im fertigen Text, auch
+// eingebundene Datei vorhanden, kein Link ins Leere (href="#"), keine Geviertstriche (U+2014) oder Mittelpunkte (U+00B7) im fertigen Text, auch
 // nicht als HTML-Entität. Endet mit Code 1 bei einem Fund.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -56,6 +56,7 @@ for (const [pfad, inhalt] of html) {
     const marke = v.split('#')[1];
     if (marke && ziel.endsWith('.html') && !(html.get(ziel) ?? '').includes(`id="${dekodiere(marke)}"`)) melde(`Sprungmarke fehlt: ${v}`);
   }
+  if (/\shref="#"/.test(inhalt)) melde('Link ins Leere (href="#")');
   for (const [, marke] of inhalt.matchAll(/\shref="#([^"]+)"/g)) {
     if (!inhalt.includes(`id="${dekodiere(marke)}"`)) melde(`Sprungmarke fehlt auf der Seite: #${marke}`);
   }
