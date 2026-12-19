@@ -145,6 +145,11 @@ a:hover {
 
 /* Platz für das Tier der Bühne, das unten in die nächste Sektion steht: Die Nachbarin wächst von
    selbst, mindestens so weit, dass ihre Überschrift unter dem Fensterrand beginnt. */
+/* Folgt auf die Bühne keine Sektion (Fehlerseite), bleibt vor der Fußzeile Platz für das Tier. */
+main > .hero:last-child {
+  margin-bottom: var(--wps-tier-ueberhang);
+}
+
 .hero + .section {
   padding-top: max(calc(var(--wps-space-6) + var(--wps-tier-ueberhang)), calc(20svh + var(--wps-space-5)));
 }

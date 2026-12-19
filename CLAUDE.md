@@ -58,6 +58,7 @@ Why: Ein Fremd-Request überträgt IP und User-Agent an Dritte; auf einer Schuls
 
 - Echte Umlaute, keine Geviertstriche (U+2014), kein Mittelpunkt (U+00B7) als Trenner; `npm run check` prüft das.
 - Sieze Erwachsene; was Kinder lesen, im du.
-- Übernimm Texte, die auf waldparkschule.de stehen, im Wortlaut; erfinde keine Fakten, Daten oder Namen.
+- Übernimm Fakten von waldparkschule.de unverändert; erfinde keine Fakten, Daten oder Namen.
+- Formuliere aktiv, freundlich und zugewandt, ohne Amtsdeutsch und ohne Unterton, als wäre Schule eine Last: „der Ganztag endet um 16 Uhr“, nie „um 16 Uhr ist Schluss“; „wer unseren Unterricht erleben möchte“, nie „wie bei uns wirklich gearbeitet wird“.
 - Kennzeichne Fehlendes: ein Hinweis mit „Entwurf:“, ein Eintrag mit „Platzhalter:“.
 - Beschreibe in Code, Kommentaren und Doku nur den Ist-Zustand.

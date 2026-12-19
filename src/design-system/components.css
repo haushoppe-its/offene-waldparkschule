@@ -427,10 +427,6 @@ body[data-tier="igel"] {
   min-height: var(--wps-buehne-hoehe);
 }
 
-/* Folgt auf die Bühne direkt die Fußzeile (Fehlerseite), bleibt unter ihr Platz für das überstehende Tier. */
-main > .hero:last-child {
-  margin-bottom: var(--wps-tier-ueberhang);
-}
 
 .hero-text {
   position: relative;
@@ -783,11 +779,12 @@ main > .hero:last-child {
    Karte wie im Register: Titel in der Handschrift, ein Satz, wozu er dient, unten wie ein Link mit
    Pfeil, was passiert (PDF öffnen, Video ansehen). Die ganze Karte ist der Link. */
 .dateien-block {
-  margin-top: var(--wps-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wps-space-4);
 }
 
 .dateien-titel {
-  margin-bottom: var(--wps-space-4);
   font-size: var(--wps-text-h2-s);
   line-height: 1;
 }
