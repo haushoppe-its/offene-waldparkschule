@@ -2,6 +2,7 @@
 import Seite from '../../layouts/Seite.astro';
 import Buehne from '../../components/Buehne.astro';
 import Beitraege from '../../components/Beitraege.astro';
+import Termine from '../../components/Termine.astro';
 ---
 <Seite bereich="schulleben" unterseite titel="Alle Beiträge" beschreibung="Alle Neuigkeiten und Berichte aus dem Schulleben der Waldparkschule Heidelberg, die neuesten zuerst.">
   <Buehne tier="dachs" ton="gelb" titel="Alle Beiträge."
@@ -9,9 +10,15 @@ import Beitraege from '../../components/Beitraege.astro';
     knopf={['Zum Schulleben', '/schulleben/']} />
 
   <section class="section" id="beitraege" aria-labelledby="beitraege-titel">
-    <div class="wrap">
-      <div class="head"><h2 id="beitraege-titel">Aus dem Schulleben.</h2></div>
-      <Beitraege />
+    <div class="wrap haupt-neben">
+      <div class="haupt">
+        <div class="head"><h2 id="beitraege-titel">Aus dem Schulleben.</h2></div>
+        <Beitraege />
+      </div>
+      <aside class="neben" aria-labelledby="termine-titel">
+        <h2 class="titel-s" id="termine-titel">Termine.</h2>
+        <Termine anzahl={5} />
+      </aside>
     </div>
   </section>
 </Seite>
