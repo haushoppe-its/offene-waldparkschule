@@ -100,7 +100,8 @@ Die Prüfungen sind eigener, kleiner Code im Repository, ohne zusätzliche Abhä
 Ein Bot schreibt in jeden Pull-Request einen Kommentar, der die Beschreibung mit der tatsächlichen Änderung vergleicht (`.github/workflows/abgleich.yml`, `scripts/pruefung/abgleich.mjs`):
 
 - **Feste Befunde ohne KI:** Stufe und Regeln, jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeder Link mit „vorher“ und „nachher“, neue fremde Domains, geänderte Formulare, alle Dateien. Genau so würde man unbemerkt etwas unterschieben, etwa die Bankverbindung des Freundeskreises tauschen.
-- **Einschätzung der KI:** GitHub Models fasst zusammen, was die Änderung tut, und listet, was nicht angekündigt ist. Es läuft mit dem eingebauten Token des Workflows, ohne eigenen Schlüssel und ohne Kosten.
+- **Nicht erwähnt:** Jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeder Link, den Titel und Beschreibung nicht erwähnen, gilt als nicht angekündigt, fest programmiert und ohne KI.
+- **Einschätzung der KI:** Cloudflare Workers AI fasst zusammen, was die Änderung tut, und listet, was nicht angekündigt ist; das kostenlose Tageskontingent im Cloudflare-Konto der Schule reicht dafür. Ohne eingerichteten Token entfällt nur dieser Teil.
 - **Warnung:** Tut die Änderung mehr als angekündigt oder fehlt die Beschreibung, steht oben im Kommentar „WARNUNG: Diese Änderung macht Dinge, die nicht angekündigt sind“, und der Pull-Request bekommt das Label „nicht angekündigt“. Der Bot sperrt nichts; freigeben darf nur ein Mensch.
 - **Gegen Tricks:** Beschreibung und Diff gehen nur als Daten an das Modell, seine Antwort muss einem festen Format folgen, und alles, was im Kommentar aus dem Pull-Request oder vom Modell stammt, wird entschärft (keine Erwähnungen, keine Links, kein HTML). Eine eingeschleuste Anweisung kann höchstens die Einschätzung der KI verfälschen, nie die festen Befunde. Fällt das Modell aus, steht das im Kommentar.
 

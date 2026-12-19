@@ -42,7 +42,7 @@ Lokal: `npm run build`, dann `npm run e2e`. Beim ersten Mal den Browser holen: `
 
 | Prüfung | Datei | Was sie tut |
 | --- | --- | --- |
-| Abgleich | `scripts/pruefung/abgleich.mjs` | Kommentar im Pull-Request: Stufe, Regeln, jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeder Link mit „vorher“ und „nachher“, neue fremde Domains, geänderte Formulare, Liste der Dateien; dazu eine Einschätzung über GitHub Models, ob die Änderung zur Beschreibung passt. Bei einer Abweichung oder fehlender Beschreibung ein großer Warnkasten und das Label „nicht angekündigt“. Er warnt nur, er sperrt nichts |
+| Abgleich | `scripts/pruefung/abgleich.mjs` | Kommentar im Pull-Request: Stufe, Regeln, jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeder Link mit „vorher“ und „nachher“, neue fremde Domains, geänderte Formulare, Liste der Dateien; Abweichung ist, was die Beschreibung nicht erwähnt; dazu eine Einschätzung über Cloudflare Workers AI, ob die Änderung zur Beschreibung passt. Bei einer Abweichung oder fehlender Beschreibung ein großer Warnkasten und das Label „nicht angekündigt“. Er warnt nur, er sperrt nichts |
 
 Nach dem Umzug auf die Domain der Schule prüft `npm run weiterleitungen:live -- <Adresse> --hosts` die Weiterleitungen am Server (`scripts/weiterleitungen-live.mjs`).
 

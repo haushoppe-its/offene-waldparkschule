@@ -2,13 +2,14 @@ name: Abgleich
 
 # Vergleicht bei jedem Pull-Request Beschreibung und Änderung und schreibt das Ergebnis als Kommentar in den
 # Pull-Request (scripts/pruefung/abgleich.mjs): feste Befunde (Stufe, Regeln, heikle Angaben, fremde Domains) und
-# eine Einschätzung über GitHub Models mit dem eingebauten Token. Bei einer Abweichung warnt er groß und setzt das
+# eine Einschätzung über Cloudflare Workers AI, wenn KI_TOKEN eingerichtet ist (docs/einrichtung.md). Bei einer Abweichung warnt er groß und setzt das
 # Label „nicht angekündigt“; er sperrt nichts, freigeben darf nur ein Mensch.
 #
 # Sicherheit: Läuft nach abgleich-anstossen.yml (workflow_run) mit dem Stand aus main und dem Recht, Kommentare und
 # Labels zu schreiben. Der Pull-Request wird nie ausgecheckt und nichts aus ihm ausgeführt: Sein Stand wird nur als
 # Git-Objekte geholt und mit git diff und git show gelesen; Titel, Beschreibung und Autor kommen aus der API und
-# gehen nur über Umgebungsvariablen in das Skript. Keine Secrets außer dem eingebauten Token, keine Pakete.
+# gehen nur über Umgebungsvariablen in das Skript. Einziges Secret ist KI_TOKEN (nur „Workers AI Read“), und nur im
+# Schritt, der es braucht; keine Pakete.
 on:
   workflow_run:
     workflows: [Abgleich anstoßen]
@@ -18,7 +19,6 @@ permissions:
   contents: read
   pull-requests: write
   issues: write
-  models: read
 
 jobs:
   abgleich:
@@ -61,6 +61,8 @@ jobs:
           NUMMER: ${{ steps.pr.outputs.nummer }}
           REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
+          KI_TOKEN: ${{ secrets.KI_TOKEN }}
+          KI_KONTO: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMMER")
           export BASIS=$(jq -r .base.sha <<< "$pr") AUTOR=$(jq -r .user.login <<< "$pr") ROLLE=$(jq -r .author_association <<< "$pr")

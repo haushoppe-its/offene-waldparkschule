@@ -20,7 +20,7 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 ## Instagram
 
 - `INSTAGRAM_TOKEN`: Token der Instagram-API mit Instagram-Login für das Konto der Schule.
-- `GH_SECRETS_TOKEN`: fine-grained Token nur für dieses Repository mit „Secrets: Read and write“, damit der nächtliche Lauf den verlängerten Instagram-Token zurückschreiben kann. Der eingebaute Token der Workflows kann keine Secrets schreiben; für alles andere (Kommentare, Labels, Vorschau-Link, KI-Abgleich über GitHub Models) reicht er.
+- `GH_SECRETS_TOKEN`: fine-grained Token nur für dieses Repository mit „Secrets: Read and write“, damit der nächtliche Lauf den verlängerten Instagram-Token zurückschreiben kann. Der eingebaute Token der Workflows kann keine Secrets schreiben; für alles andere auf GitHub (Kommentare, Labels, Vorschau-Link) reicht er.
 
 ## Regeln auf GitHub
 
@@ -29,7 +29,7 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 - Wenn die Schule eine eigene Organisation hat: Team „redaktion“ anlegen und in `.github/CODEOWNERS` für `/src/content/` eintragen.
 - Actions: Workflows aus Forks laufen beim ersten Beitrag eines Kontos erst nach Freigabe durch einen Maintainer (GitHubs Voreinstellung).
 - Sicherheit (eingeschaltet): Secret Scanning mit Push-Schutz, vertrauliche Meldung von Sicherheitslücken (`SECURITY.md`).
-- Für den KI-Abgleich ist nichts einzurichten: `abgleich.yml` fordert `models: read` an und nutzt den eingebauten Token.
+- KI im Abgleich (`abgleich.yml`): Secret `KI_TOKEN`, ein Cloudflare-Token nur mit „Account > Workers AI > Read“. Er nutzt das kostenlose Tageskontingent von Workers AI im selben Konto (`CLOUDFLARE_ACCOUNT_ID`). Ohne ihn zeigt der Abgleich nur die festen Befunde.
 
 ## Umzug auf waldparkschule.de
 

@@ -42,7 +42,7 @@ Ein Konto bei GitHub gibt es ab 13 Jahren. Jüngere Kinder schreiben ihre Beitr�
 
 - **Prüfung:** Ein Workflow prüft jeden Pull-Request, bevor ein Mensch ihn ansieht: Ist die Änderung für die Stufe erlaubt, ist der Text frei von HTML und Skripten, sind Fotos echte Bilder ohne Ortsangabe, läuft der Build, stimmt die Darstellung in fünf Bildschirmbreiten? Was nicht passt, steht in einfachen Worten in der Meldung.
 - **Vorschau:** Jeder Pull-Request bekommt eine eigene Adresse, unter der die Website mit der Änderung zu sehen ist. Der Bot schreibt den Link in den Pull-Request.
-- **Abgleich:** Der Bot vergleicht die Beschreibung des Pull-Requests mit dem, was die Änderung tatsächlich tut. Er zeigt jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeden neuen Link mit „vorher“ und „nachher“, und eine KI fasst die Änderung zusammen. Tut sie mehr, als angekündigt ist, steht oben eine große Warnung.
+- **Abgleich:** Der Bot vergleicht die Beschreibung des Pull-Requests mit dem, was die Änderung tatsächlich tut. Er zeigt jede geänderte E-Mail-Adresse, Telefonnummer, Bankverbindung und jeden neuen Link mit „vorher“ und „nachher“, und eine KI fasst die Änderung zusammen. Tut die Änderung mehr, als angekündigt ist, oder erwähnt die Beschreibung eine solche Angabe nicht, steht oben eine große Warnung.
 - **Freigabe:** Online geht nur, was ein Mensch aus dem Schulteam oder ein Maintainer freigegeben hat.
 
 Alle Prüfungen im Einzelnen: [Prüfungen](docs/pruefungen.md).
