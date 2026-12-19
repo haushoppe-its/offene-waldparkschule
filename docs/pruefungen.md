@@ -26,7 +26,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 | Bilder aufräumen | `scripts/bilder-aufraeumen.mjs` | Löscht Bilder ohne Verweis, damit kein Original in voller Auflösung öffentlich liegt (`docs/fotos.md`) |
 | Header | `scripts/headers-pruefen.mjs` | Bricht ab, wenn `_headers` oder `_redirects` ein Zeichen außerhalb von ASCII enthält (Cloudflare ignoriert sonst die Datei) oder ein Pfad in `_headers` doppelt vorkommt (Cloudflare wertet je Pfad nur einen Block aus) |
 | Weiterleitungen | `scripts/weiterleitungen-pruefen.mjs` | Jedes Ziel in `_redirects` gibt es als Seite oder Datei, samt Sprungmarke |
-| Seiten | `scripts/seiten-pruefen.mjs` | Jede Seite: Deutsch, genau ein h1, Titel, Beschreibung, canonical, Bilder mit alt, keine toten internen Verweise, kein Link ins Leere (`href="#"`), Typografie im fertigen Text. Der Editor unter `/admin/` baut seine Oberfläche selbst; für ihn gelten nur Sprache, Titel, Verweise und `noindex` |
+| Seiten | `scripts/seiten-pruefen.mjs` | Jede Seite: Deutsch, genau ein h1, Titel, Beschreibung, canonical, ein vorhandenes Vorschaubild zum Teilen (`og:image`), Bilder mit alt, keine toten internen Verweise, kein Link ins Leere (`href="#"`), Typografie im fertigen Text. Der Editor unter `/admin/` baut seine Oberfläche selbst; für ihn gelten nur Sprache, Titel, Verweise und `noindex` |
 
 ## Im Browser (`npm run e2e`, Playwright)
 

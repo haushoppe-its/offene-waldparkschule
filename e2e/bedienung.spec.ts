@@ -53,8 +53,9 @@ test('Tastatur: der erste Tab zeigt den Link „Zum Inhalt“', async ({ page })
 test('Kopf für Suchmaschinen und Teilen', async ({ page, request }) => {
   await page.goto('/schulleben/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/schulleben\/$/);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/standard\.png$/);
-  for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png']) {
+  // Jede Seite zeigt beim Teilen ihr eigenes Vorschaubild.
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/schulleben\.png$/);
+  for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png', '/og/schulleben.png', '/og/neu.png']) {
     expect((await request.get(pfad)).status(), pfad).toBe(200);
   }
 });

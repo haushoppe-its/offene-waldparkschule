@@ -1,24 +1,40 @@
 <!doctype html>
-<!-- Vorlage für das Standard-Vorschaubild beim Teilen (1200 x 630). scripts/bilder-erzeugen.mjs macht daraus
-     public/og/standard.png. Farben und Schrift wie die Bühne der Startseite. -->
+<!-- Vorlage für die Vorschaubilder beim Teilen (1200 x 630). scripts/bilder-erzeugen.mjs macht daraus je Seite ein
+     Bild in public/og/: ohne Parameter das Standardbild mit dem Namen der Schule, mit ?titel=…&satz=…&tier=…&ton=…
+     das Bild einer Seite mit ihrer Bühne. Farben und Schrift wie die Bühne. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <style>
   @font-face { font-family: "Patrick Hand"; src: url("../src/design-system/fonts/patrick-hand-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Inter"; src: url("../src/design-system/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("../src/design-system/fonts/inter-latin-600-normal.woff2") format("woff2"); }
   html, body { margin: 0; }
-  body { width: 1200px; height: 630px; background: #cedf9d; color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; padding: 0 70px 0 90px; box-sizing: border-box; overflow: hidden; }
+  body { width: 1200px; height: 630px; background: var(--ton, #cedf9d); color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 60px 0 90px; box-sizing: border-box; overflow: hidden; }
+  .text { flex: 1 1 0; min-width: 0; }
+  .marke { font-family: "Inter", sans-serif; font-weight: 600; font-size: 28px; margin: 0 0 22px; }
   h1 { font-family: "Patrick Hand", sans-serif; font-weight: 400; font-size: 118px; line-height: 0.95; margin: 0 0 28px; }
-  p { font-family: "Inter", sans-serif; font-size: 34px; line-height: 1.35; margin: 0; max-width: 620px; }
-  img { height: 560px; width: auto; align-self: flex-end; }
+  p { font-family: "Inter", sans-serif; font-size: 32px; line-height: 1.35; margin: 0; max-width: 640px; }
+  img { height: 560px; max-width: 480px; width: auto; object-fit: contain; object-position: bottom right; align-self: flex-end; flex: 0 0 auto; }
 </style>
 </head>
 <body>
-  <div>
+  <div class="text">
+    <p class="marke" hidden>Waldparkschule Heidelberg</p>
     <h1>Waldparkschule<br>Heidelberg</h1>
-    <p>Gemeinschaftsschule von Klasse&nbsp;1&nbsp;bis&nbsp;10, direkt am Waldrand.</p>
+    <p class="satz">Gemeinschaftsschule von Klasse&nbsp;1&nbsp;bis&nbsp;10, direkt am Waldrand.</p>
   </div>
   <img src="../src/design-system/tiere/fuchs.webp" alt="">
+  <script>
+    const p = new URLSearchParams(location.search);
+    const farben = { gruen: '#cedf9d', tuerkis: '#a9e6e5', grau: '#d8d7d4', orange: '#ffb395', gelb: '#fce89c' };
+    if (p.get('titel')) {
+      document.querySelector('.marke').hidden = false;
+      document.querySelector('h1').textContent = p.get('titel');
+      document.querySelector('.satz').textContent = p.get('satz') ?? '';
+      document.querySelector('img').src = `../src/design-system/tiere/${p.get('tier')}.webp`;
+      document.body.style.setProperty('--ton', farben[p.get('ton')]);
+    }
+  </script>
 </body>
 </html>

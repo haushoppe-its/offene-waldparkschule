@@ -9,7 +9,8 @@ import fotowandSkript from '../design-system/fotowand.js?url';
 // Dieselbe Datei wie in fonts.css: Vite gibt ihr dieselbe URL, der Browser lädt sie nur einmal, aber früher.
 import ueberschrift from '../design-system/fonts/patrick-hand-latin-400-normal.woff2?url';
 import Fuss from '../components/Fuss.astro';
-import { tier } from '../lib/bilder';
+import { TIER_ALT, tier } from '../lib/bilder';
+import { vorschaubildFuer } from '../lib/vorschaubild.mjs';
 import { BEREICHE, TON_FARBE, bereich, type Bereich } from '../lib/seiten';
 import { SCHULE, adresse } from '../lib/schule';
 import { kuerze, ldJson, schuleLd, seitentitel as titelMit } from '../lib/seo';
@@ -38,9 +39,10 @@ const seitentitel = istStart ? `${SCHULE.name} | Mehr als Schule` : titelMit(tit
 const text = kuerze(beschreibung);
 const site = adresse(Astro.site);
 const canonical = new URL(Astro.url.pathname, site).href;
+const eigenesBild = vorschaubildFuer(Astro.url.pathname);
 const vorschaubild = bild
   ? { src: new URL(bild.src, site).href, alt: bild.alt, masse: false }
-  : { src: new URL('/og/standard.png', site).href, alt: `${SCHULE.name}: der Waldpark-Fuchs mit Geweih und grüner Mütze`, masse: true };
+  : { src: new URL(eigenesBild.src, site).href, alt: `${SCHULE.name}: ${eigenesBild.titel ? `„${eigenesBild.titel}“ und d` : 'D'}${TIER_ALT[eigenesBild.tier as keyof typeof TIER_ALT].slice(1)}`, masse: true };
 const daten = [...(istStart ? [schuleLd(site)] : []), ...jsonLd];
 const zeichen = tier(`${b.tier}-zeichen`);
 const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? undefined : unterseite ? 'true' : 'page');

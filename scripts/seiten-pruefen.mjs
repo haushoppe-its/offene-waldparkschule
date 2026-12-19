@@ -1,5 +1,5 @@
 // Prüft nach dem Bauen jede Seite in dist/: Sprache Deutsch, genau ein h1, Titel und Beschreibung gesetzt,
-// canonical (außer auf Seiten mit noindex), der Editor unter /admin/ mit noindex (er baut seine Oberfläche selbst,
+// canonical (außer auf Seiten mit noindex), ein Vorschaubild zum Teilen, das es gibt, der Editor unter /admin/ mit noindex (er baut seine Oberfläche selbst,
 // ohne h1, Beschreibung und canonical), jedes Bild mit alt, jeder interne Link samt Sprungmarke und jede
 // eingebundene Datei vorhanden, kein Link ins Leere (href="#"), keine Geviertstriche (U+2014) oder Mittelpunkte (U+00B7) im fertigen Text, auch
 // nicht als HTML-Entität. Endet mit Code 1 bei einem Fund.
@@ -40,6 +40,9 @@ for (const [pfad, inhalt] of html) {
   const canonical = inhalt.match(/<link rel="canonical" href="(https:\/\/[^"]+)">/)?.[1];
   if (!canonical && !editor && !/\/404\.html$/.test(pfad)) melde('canonical fehlt');
   if (canonical && !datei(new URL(canonical).pathname)) melde(`canonical zeigt auf eine Seite, die es nicht gibt: ${canonical}`);
+  const ogBild = inhalt.match(/<meta property="og:image" content="(https:\/\/[^"]+)">/)?.[1];
+  if (!editor && !ogBild) melde('Vorschaubild (og:image) fehlt');
+  if (ogBild && !datei(new URL(ogBild).pathname)) melde(`Vorschaubild gibt es nicht: ${ogBild} (node scripts/bilder-erzeugen.mjs)`);
   if (/\/404\.html$/.test(pfad) && (canonical || !noindex)) melde('die Fehlerseite braucht noindex und kein canonical');
   for (const img of inhalt.match(/<img\b[^>]*>/g) ?? []) if (!/\salt="/.test(img)) melde(`Bild ohne alt: ${img.slice(0, 80)}`);
 
