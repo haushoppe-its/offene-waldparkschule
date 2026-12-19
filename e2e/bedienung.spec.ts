@@ -82,3 +82,30 @@ test('Singvogel: Knopf schaltet den Gesang, die Wahl bleibt im Browser', async (
   await expect(knopf).toHaveAttribute('aria-pressed', 'false');
   await expect(ton).toHaveJSProperty('paused', true);
 });
+
+test('Singvogel: Zeichnung und Fassung ohne Note unverzerrt und deckungsgleich, auch in hohen Fenstern', async ({ page }) => {
+  for (const [breite, hoehe] of [[320, 568], [390, 844], [834, 1194], [980, 2000], [1440, 900], [2560, 1440]]) {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    await page.goto('/neu/');
+    await expect(page.locator('.gesang-ohne-note')).toHaveJSProperty('complete', true);
+    const m = await page.evaluate(() => {
+      document.querySelector('[data-gesang]')?.classList.add('singt');
+      const masse = (sel: string) => {
+        const i = document.querySelector(sel) as HTMLImageElement;
+        const b = i.getBoundingClientRect();
+        return { b, verzerrung: Math.abs((b.width / b.height) / (i.naturalWidth / i.naturalHeight) - 1) };
+      };
+      const tier = masse('.gesang img.tier');
+      const ohne = masse('.gesang-ohne-note');
+      const k = document.querySelector('.gesang-knopf')!.getBoundingClientRect();
+      return {
+        verzerrung: Math.max(tier.verzerrung, ohne.verzerrung),
+        versatz: Math.abs(tier.b.x - ohne.b.x) + Math.abs(tier.b.y - ohne.b.y) + Math.abs(tier.b.width - ohne.b.width) + Math.abs(tier.b.height - ohne.b.height),
+        knopfAmVogel: k.right <= tier.b.right + 1 && k.bottom <= tier.b.bottom + 1,
+      };
+    });
+    expect(m.verzerrung, `verzerrt bei ${breite}×${hoehe}`).toBeLessThan(0.01);
+    expect(m.versatz, `Fassung ohne Note verschoben bei ${breite}×${hoehe}`).toBeLessThan(1);
+    expect(m.knopfAmVogel, `Knopf neben dem Vogel bei ${breite}×${hoehe}`).toBe(true);
+  }
+});
