@@ -10,7 +10,7 @@ import fotowandSkript from '../design-system/fotowand.js?url';
 import ueberschrift from '../design-system/fonts/patrick-hand-latin-400-normal.woff2?url';
 import Fuss from '../components/Fuss.astro';
 import { TIER_ALT, tier } from '../lib/bilder';
-import { vorschaubildFuer } from '../lib/vorschaubild.mjs';
+import { STANDARDBILD, vorschaubildFuer } from '../lib/vorschaubild.mjs';
 import { BEREICHE, TON_FARBE, bereich, type Bereich } from '../lib/seiten';
 import { SCHULE, adresse } from '../lib/schule';
 import { kuerze, ldJson, schuleLd, seitentitel as titelMit } from '../lib/seo';
@@ -22,7 +22,7 @@ interface Props {
   unterseite?: boolean;
   /** false: die Seite gehört zu keinem Bereich (etwa das Impressum) und markiert nichts in der Navigation. */
   navMarkieren?: boolean;
-  /** Vorschaubild beim Teilen; ohne Angabe das Standardbild mit Tier und Namen. */
+  /** Vorschaubild beim Teilen; ohne Angabe das der Seite mit Titel und Tier ihrer Bühne (scripts/vorschaubilder.mjs). */
   bild?: { src: string; alt: string };
   /** article für Beiträge, sonst website. */
   art?: 'website' | 'article';
@@ -39,10 +39,10 @@ const seitentitel = istStart ? `${SCHULE.name} | Mehr als Schule` : titelMit(tit
 const text = kuerze(beschreibung);
 const site = adresse(Astro.site);
 const canonical = new URL(Astro.url.pathname, site).href;
-const eigenesBild = vorschaubildFuer(Astro.url.pathname);
+const bildTitel = istStart ? 'Mehr als Schule' : (titel ?? b.titel);
 const vorschaubild = bild
   ? { src: new URL(bild.src, site).href, alt: bild.alt, masse: false }
-  : { src: new URL(eigenesBild.src, site).href, alt: `${SCHULE.name}: ${eigenesBild.titel ? `„${eigenesBild.titel}“ und d` : 'D'}${TIER_ALT[eigenesBild.tier as keyof typeof TIER_ALT].slice(1)}`, masse: true };
+  : { src: new URL(kanonisch ? vorschaubildFuer(Astro.url.pathname) : STANDARDBILD, site).href, alt: `${SCHULE.name}${kanonisch ? `: „${bildTitel}“ und d` : ': D'}${TIER_ALT[b.tier].slice(1)}`, masse: true };
 const daten = [...(istStart ? [schuleLd(site)] : []), ...jsonLd];
 const zeichen = tier(`${b.tier}-zeichen`);
 const markierung = (eintrag: Bereich) => (!navMarkieren || eintrag !== id ? undefined : unterseite ? 'true' : 'page');

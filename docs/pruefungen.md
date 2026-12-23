@@ -24,9 +24,10 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 | Schritt | Datei | Was er tut |
 | --- | --- | --- |
 | Bilder aufräumen | `scripts/bilder-aufraeumen.mjs` | Löscht Bilder ohne Verweis, damit kein Original in voller Auflösung öffentlich liegt (`docs/fotos.md`) |
+| Vorschaubilder | `scripts/vorschaubilder.mjs` | Geht durch alle fertigen Seiten und rendert jeder ihr eigenes Bild zum Teilen aus Titel, Satz, Tier und Farbe ihrer Bühne (`vorlagen/vorschaubild.html`), auch jedem neuen Beitrag ohne Foto. Bricht ab, wenn der Alternativtext nicht zur Bühne passt |
 | Header | `scripts/headers-pruefen.mjs` | Bricht ab, wenn `_headers` oder `_redirects` ein Zeichen außerhalb von ASCII enthält (Cloudflare ignoriert sonst die Datei) oder ein Pfad in `_headers` doppelt vorkommt (Cloudflare wertet je Pfad nur einen Block aus) |
 | Weiterleitungen | `scripts/weiterleitungen-pruefen.mjs` | Jedes Ziel in `_redirects` gibt es als Seite oder Datei, samt Sprungmarke |
-| Seiten | `scripts/seiten-pruefen.mjs` | Jede Seite: Deutsch, genau ein h1, Titel, Beschreibung, canonical, ein vorhandenes Vorschaubild zum Teilen (`og:image`), Bilder mit alt, keine toten internen Verweise, kein Link ins Leere (`href="#"`), Typografie im fertigen Text. Der Editor unter `/admin/` baut seine Oberfläche selbst; für ihn gelten nur Sprache, Titel, Verweise und `noindex` |
+| Seiten | `scripts/seiten-pruefen.mjs` | Jede Seite: Deutsch, genau ein h1, Titel, Beschreibung, canonical, ein vorhandenes, eigenes Vorschaubild zum Teilen (`og:image`), Bilder mit alt, keine toten internen Verweise, kein Link ins Leere (`href="#"`), Typografie im fertigen Text. Der Editor unter `/admin/` baut seine Oberfläche selbst; für ihn gelten nur Sprache, Titel, Verweise und `noindex` |
 
 ## Im Browser (`npm run e2e`, Playwright)
 
@@ -36,7 +37,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 | Editor | `e2e/editor.spec.ts` | `/admin/` mit der CSP für den Editor: startet auf Deutsch, lädt Skript, Sprachdatei und Schriften von der eigenen Seite, fragt außer GitHub keinen fremden Server an, keine fehlende Datei, keine Fehler in der Konsole, `noindex` |
 | Bedienung | `e2e/bedienung.spec.ts` | Menü am Telefon samt Escape, Navigation in einer Zeile, Lightbox mit Pfeiltasten und Fokus, Link „Zum Inhalt“ mit der Tastatur, Kopf für Suchmaschinen und Teilen, Gesang des Singvogels an und aus mit gemerkter Wahl |
 
-Lokal: `npm run build`, dann `npm run e2e`. Beim ersten Mal den Browser holen: `npm run playwright -- install chromium`.
+Lokal: `npm run build`, dann `npm run e2e`. Beide brauchen Chromium; beim ersten Mal holen: `npm run playwright -- install chromium`.
 
 ## Im Pull-Request (`abgleich-anstossen.yml`, dann `abgleich.yml`)
 

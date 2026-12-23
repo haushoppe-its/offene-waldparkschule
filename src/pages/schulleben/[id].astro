@@ -11,6 +11,7 @@ import { beitraege, datumIso, datumLang, type Beitrag } from '../../lib/inhalte'
 import { SCHULE, adresse } from '../../lib/schule';
 import { saeubereHtml } from '../../lib/html-sicher.mjs';
 import { schuleRef } from '../../lib/seo';
+import { vorschaubildFuer } from '../../lib/vorschaubild.mjs';
 
 export async function getStaticPaths() {
   return (await beitraege()).map((b) => ({ params: { id: b.id }, props: { b } }));
@@ -23,7 +24,7 @@ const text = saeubereHtml(b.rendered?.html ?? '');
 const hatText = Boolean(text.trim());
 const site = adresse(Astro.site);
 
-// Vorschaubild beim Teilen aus dem ersten Foto, ganz und unbeschnitten, höchstens 1200 px breit.
+// Vorschaubild beim Teilen aus dem ersten Foto, ganz und unbeschnitten, höchstens 1200 px breit; ohne Foto das der Seite.
 const erstes = fotos[0];
 const vorschau = erstes
   ? { src: (await getImage({ src: erstes.bild, format: 'jpeg', width: Math.min(erstes.bild.width, 1200) })).src, alt: erstes.alt }
@@ -36,7 +37,7 @@ const artikel = {
   datePublished: datumIso(b.data.datum),
   inLanguage: 'de',
   url: new URL(Astro.url.pathname, site).href,
-  image: new URL(vorschau?.src ?? '/og/standard.png', site).href,
+  image: new URL(vorschau?.src ?? vorschaubildFuer(Astro.url.pathname), site).href,
   author: schuleRef(site),
   publisher: { ...schuleRef(site), '@type': 'School', name: SCHULE.langname },
 };

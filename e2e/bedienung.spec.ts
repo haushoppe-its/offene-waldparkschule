@@ -55,7 +55,7 @@ test('Kopf für Suchmaschinen und Teilen', async ({ page, request }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/schulleben\/$/);
   // Jede Seite zeigt beim Teilen ihr eigenes Vorschaubild.
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/schulleben\.png$/);
-  for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png', '/og/schulleben.png', '/og/neu.png']) {
+  for (const pfad of ['/robots.txt', '/sitemap-index.xml', '/beitraege.xml', '/favicon.ico', '/apple-touch-icon.png', '/og/standard.png', '/og/schulleben.png', '/og/schulleben-smart-school-2024.png']) {
     expect((await request.get(pfad)).status(), pfad).toBe(200);
   }
 });

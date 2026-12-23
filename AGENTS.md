@@ -23,7 +23,7 @@ Weißt du nicht, welche Stufe dein Auftraggeber hat, geh von „Alle“ aus.
 3. Erfinde keine Fakten, Namen, Daten oder Zahlen. Fehlt eine Angabe, frag nach oder lass sie weg.
 4. Schreib auf Deutsch mit echten Umlauten, ohne Geviertstriche (U+2014) und ohne Mittelpunkt (U+00B7) als Trenner. Erwachsene werden gesiezt, was Kinder lesen, im du. Formuliere freundlich und aktiv.
 5. Fotos nur mit Zustimmung: Wer ein Foto einreicht, bestätigt im Pull-Request die Rechte daran. Keine vollen Namen von Kindern.
-6. Wenn möglich: `npm ci --ignore-scripts`, dann `npm run check` und `npm run build`; beide müssen grün sein.
+6. Wenn möglich: `npm ci --ignore-scripts` und `npm run playwright -- install chromium`, dann `npm run check` und `npm run build`; beide müssen grün sein.
 7. Leg einen Branch an und öffne einen Pull-Request gegen `main`, ein Thema je Pull-Request.
 
 ## Die Beschreibung des Pull-Requests

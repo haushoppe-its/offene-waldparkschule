@@ -77,6 +77,19 @@ jobs:
         env:
           INSTAGRAM_TOKEN: ${{ steps.instagram.outputs.token }}
         run: node scripts/instagram-holen.mjs
+      # Chromium nur neu laden, wenn sich die Version von Playwright ändert; die Systempakete kommen jedes Mal.
+      - name: Browser-Cache
+        id: browser
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+      - name: Browser für die Vorschaubilder
+        if: steps.browser.outputs.cache-hit != 'true'
+        run: npm run playwright -- install --with-deps chromium
+      - name: Systempakete für den Browser
+        if: steps.browser.outputs.cache-hit == 'true'
+        run: npm run playwright -- install-deps chromium
       - run: npm run build
         env:
           EDITOR_AUTH_URL: ${{ vars.EDITOR_AUTH_URL }}

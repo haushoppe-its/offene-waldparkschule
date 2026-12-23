@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- Vorlage für die Vorschaubilder beim Teilen (1200 x 630). scripts/bilder-erzeugen.mjs macht daraus je Seite ein
-     Bild in public/og/: ohne Parameter das Standardbild mit dem Namen der Schule, mit ?titel=…&satz=…&tier=…&ton=…
-     das Bild einer Seite mit ihrer Bühne. Farben und Schrift wie die Bühne. -->
+<!-- Vorlage für die Vorschaubilder beim Teilen (1200 x 630). Ohne Parameter das Bild der Schule
+     (scripts/bilder-erzeugen.mjs), mit ?titel=…&satz=…&tier=…&ton=… das Bild einer Seite mit ihrer Bühne
+     (scripts/vorschaubilder.mjs). Farben und Schrift wie die Bühne. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -13,7 +13,7 @@
   body { width: 1200px; height: 630px; background: var(--ton, #cedf9d); color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 60px 0 90px; box-sizing: border-box; overflow: hidden; }
   .text { flex: 1 1 0; min-width: 0; }
   .marke { font-family: "Inter", sans-serif; font-weight: 600; font-size: 28px; margin: 0 0 22px; }
-  h1 { font-family: "Patrick Hand", sans-serif; font-weight: 400; font-size: 118px; line-height: 0.95; margin: 0 0 28px; }
+  h1 { font-family: "Patrick Hand", sans-serif; font-weight: 400; font-size: 118px; line-height: 0.95; margin: 0 0 28px; text-wrap: balance; }
   p { font-family: "Inter", sans-serif; font-size: 32px; line-height: 1.35; margin: 0; max-width: 640px; }
   img { height: 560px; max-width: 480px; width: auto; object-fit: contain; object-position: bottom right; align-self: flex-end; flex: 0 0 auto; }
 </style>
@@ -26,6 +26,22 @@
   </div>
   <img src="../src/design-system/tiere/fuchs.webp" alt="">
   <script>
+    // Nach dem Laden der Schrift aufrufen: Vom Text bleiben so viele ganze Sätze, wie in vier Zeilen passen, sonst
+    // ganze Wörter mit „…“. Lange Titel werden kleiner, bis Text und längstes Wort in die Fläche passen.
+    window.einpassen = () => {
+      const satz = document.querySelector('.satz');
+      const passt = (t) => { satz.textContent = t; return satz.offsetHeight <= 4 * 32 * 1.35 + 1; };
+      const ganz = satz.textContent;
+      if (!passt(ganz)) {
+        const saetze = ganz.split(/(?<=[.!?]) (?=[A-ZÄÖÜ])/);
+        while (saetze.length && !passt(saetze.join(' '))) saetze.pop();
+        const woerter = ganz.split(' ');
+        if (!saetze.length) while (!passt(`${woerter.join(' ')} …`)) woerter.pop();
+      }
+      const h1 = document.querySelector('h1');
+      const text = document.querySelector('.text');
+      for (let px = 118; px > 48 && (text.offsetHeight > 510 || h1.scrollWidth > h1.clientWidth); px -= 2) h1.style.fontSize = `${px}px`;
+    };
     const p = new URLSearchParams(location.search);
     const farben = { gruen: '#cedf9d', tuerkis: '#a9e6e5', grau: '#d8d7d4', orange: '#ffb395', gelb: '#fce89c' };
     if (p.get('titel')) {

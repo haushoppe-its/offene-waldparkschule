@@ -51,6 +51,7 @@ Alle Prüfungen im Einzelnen: [Prüfungen](docs/pruefungen.md).
 
 ```bash
 npm ci --ignore-scripts
+npm run playwright -- install chromium   # einmalig, für Vorschaubilder und Tests
 npm run dev      # http://localhost:4203
 npm run check    # Typografie und Tests
 npm run build    # statische Seite nach dist/, mit Prüfungen
