@@ -36,7 +36,7 @@ export function bildformat(bytes) {
   return null;
 }
 
-/** Kameradaten (EXIF, darin oft der Ort) und XMP; die Website veröffentlicht Fotos ohne beides. */
+/** Kameradaten im Bild: EXIF (Aufnahmezeit, Kamera, oft der Ort) und XMP. In Beiträgen sind sie erlaubt und bleiben erhalten. */
 export function metadaten(bytes, format) {
   const funde = [];
   if (format === 'jpeg') {
@@ -82,8 +82,6 @@ export function pruefeBild(pfad, bytes) {
   if (!format) return [`${pfad}: Das ist kein Bild im Format JPEG, PNG oder WebP.`];
   if (format !== erwartet) fehler.push(`${pfad}: Die Datei ist ein ${format.toUpperCase()}-Bild, hat aber die Endung ${endung(pfad)}. Bitte die Endung anpassen.`);
   if (bytes.length > MAX_BILD_BYTES) fehler.push(`${pfad}: Das Bild ist größer als ${MAX_BILD_BYTES / 1024 / 1024} MB. Bitte verkleinern.`);
-  const funde = metadaten(bytes, format);
-  if (funde.length) fehler.push(`${pfad}: Das Foto enthält Kameradaten (${funde.join(', ')}), oft mit dem Ort der Aufnahme. Bitte ohne Kameradaten speichern: mit node scripts/foto-bereinigen.mjs foto.jpg (ohne das Bild neu zu kodieren) oder im Bildprogramm beim Exportieren ohne Metadaten.`);
   return fehler;
 }
 

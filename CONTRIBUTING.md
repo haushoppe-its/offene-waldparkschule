@@ -23,7 +23,7 @@ Die Regeln stehen als Code mit Tests in `scripts/pruefung/stufen.mjs`.
 ## Was die Prüfung erwartet
 
 - Im Text kein HTML. Formatieren geht mit `**fett**`, `*kursiv*`, Listen und Links.
-- Fotos als echte Bilder (`.jpg`, `.png`, `.webp`), ohne Kameradaten und höchstens 8 MB groß.
+- Fotos als echte Bilder (`.jpg`, `.png`, `.webp`), höchstens 8 MB groß. Kameradaten wie Aufnahmezeit und Ort bleiben erhalten und sind im Repository öffentlich lesbar; wer das nicht möchte, entfernt sie vorher ([Fotos](docs/fotos.md)).
 - Wer Fotos einreicht, bestätigt im Pull-Request, dass er sie verwenden darf und alle erkennbaren Personen einverstanden sind.
 - Keine unsichtbaren Zeichen im Text (sie entstehen manchmal beim Einfügen aus anderen Programmen).
 
@@ -38,7 +38,6 @@ Passt etwas nicht, sagt die Prüfung in einfachen Worten, was zu ändern ist:
 | „Es ändert sich mehr als Text“ | In Seiten nur den Text zwischen den Tags ändern, nichts an Tags, Klassen, Links oder Code. |
 | „Bitte kein HTML verwenden“ | Spitze Klammern wie `<br>` entfernen; fett, kursiv, Listen und Links gehen mit Markdown. |
 | „Dieser Link ist nicht erlaubt“ | Links beginnen mit `https://`, `mailto:`, `tel:` oder `/` für eine Seite der Website. |
-| „Das Foto enthält Kameradaten“ | Mit `node scripts/foto-bereinigen.mjs foto.jpg` bereinigen oder im Bildprogramm ohne Metadaten exportieren. |
 | „Das Bild ist größer als 8 MB“ | Das Foto in einem Bildprogramm verkleinern, nicht unter 1600 px Breite. |
 | „Bitte in der Beschreibung des Pull-Requests ankreuzen“ | Die beiden Häkchen zu den Rechten an Fotos setzen; die Prüfung läuft dann von selbst neu. |
 | „Enthält unsichtbare Zeichen“ | Den Text neu eintippen statt ihn einzufügen. |

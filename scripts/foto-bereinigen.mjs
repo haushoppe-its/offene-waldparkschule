@@ -1,6 +1,6 @@
 // Entfernt Kameradaten (EXIF, darin oft der Ort, XMP und IPTC) aus JPEG-Fotos, ohne das Bild neu zu kodieren:
-// Die Bilddaten bleiben Byte für Byte erhalten, das Farbprofil (ICC) auch. So kommt ein Foto in bester Qualität
-// ins Archiv. Ein Foto, das laut EXIF gedreht angezeigt werden muss, lehnt das Skript ab, weil es ohne die
+// Die Bilddaten bleiben Byte für Byte erhalten, das Farbprofil (ICC) auch. Freiwillig, für Fotos, deren Ort oder
+// Zeit nicht öffentlich sein soll; sonst bleiben Kameradaten im Archiv erhalten (docs/fotos.md). Ein Foto, das laut EXIF gedreht angezeigt werden muss, lehnt das Skript ab, weil es ohne die
 // Angabe falsch herum stünde; solche Fotos vorher in einem Bildprogramm drehen und speichern.
 // Aufruf: node scripts/foto-bereinigen.mjs <foto.jpg> [weitere …]   (überschreibt die Dateien)
 import { readFileSync, writeFileSync } from 'node:fs';

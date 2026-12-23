@@ -15,7 +15,7 @@ Die Fotos dieser Website sind ein Archiv der Schule. Jedes Foto liegt im Reposit
 
 1. **Die beste Fassung nehmen:** höchste Auflösung, unbeschnitten, farbecht. Liegen mehrere Fassungen vor, die größte.
 2. **Nie hochskalieren:** Ein künstlich vergrößertes Foto erfindet Details. Gibt es nur eine kleine Fassung, ist das in Ordnung: Das Archiv hält den besten Stand fest, nicht mehr.
-3. **Kameradaten entfernen:** EXIF, XMP und IPTC verraten oft den Ort der Aufnahme. `node scripts/foto-bereinigen.mjs <foto.jpg>` entfernt sie bei JPEG, ohne das Bild neu zu kodieren; Bilddaten und Farbprofil bleiben unverändert. Ein Foto, das laut Kamera gedreht angezeigt werden muss, lehnt das Skript ab: erst aufrecht speichern. Die Prüfung jedes Pull-Requests lässt kein Foto mit Kameradaten durch.
+3. **Kameradaten behalten:** Aufnahmezeit und Kamera sagen später, wann ein Foto entstanden ist. Sie bleiben im Archiv unverändert, auch der Ort, wenn die Kamera ihn speichert. Das Repository ist öffentlich, die Angaben sind dort also lesbar; die Web-Fassungen auf der Website enthalten sie nicht. Soll der Ort eines Fotos nicht öffentlich sein, entfernt `node scripts/foto-bereinigen.mjs <foto.jpg>` alle Kameradaten eines JPEG, ohne das Bild neu zu kodieren.
 4. **Sprechender Dateiname:** klein, mit Bindestrichen, ohne Umlaute, etwa `sommerfest-2027.jpg`.
 5. **Bessere Fassungen sind willkommen:** Taucht später ein besseres Foto desselben Motivs auf, ersetzt es das schwächere unter demselben Namen.
 

@@ -60,7 +60,11 @@ test('Bilder: Kameradaten werden gefunden', () => {
   assert.deepEqual(metadaten(png(pngChunk('iTXt', Buffer.from('XML:com.adobe.xmp\0'))), 'png'), ['XMP']);
   assert.deepEqual(metadaten(webp(webpChunk('VP8X', Buffer.alloc(10)), webpChunk('EXIF', Buffer.alloc(5))), 'webp'), ['EXIF']);
   assert.deepEqual(metadaten(webp(webpChunk('VP8 ', Buffer.alloc(4))), 'webp'), []);
-  assert.equal(pruefeBild('a.webp', webp(webpChunk('XMP ', Buffer.alloc(3)))).length, 1);
+});
+
+test('Bilder: Fotos mit Kameradaten sind erlaubt', () => {
+  assert.deepEqual(pruefeBild('a.jpg', jpeg(segment(0xe1, Buffer.from('Exif\0\0rest')))), []);
+  assert.deepEqual(pruefeBild('a.webp', webp(webpChunk('XMP ', Buffer.alloc(3)))), []);
 });
 
 test('Rechte: mit Bildern beide Häkchen gesetzt', () => {

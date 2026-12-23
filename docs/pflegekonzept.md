@@ -90,7 +90,7 @@ Die Stufe ergibt sich aus dem Konto, von dem der Pull-Request kommt; GitHub lief
 | Dateitypen | Nur `.md` und Bilder (`.jpg`, `.jpeg`, `.png`, `.webp`) unter `src/content/` |
 | Markdown | Kein HTML, keine Skripte, keine `javascript:`-Links, kein Import |
 | Schema | Der Build mit `.strict()`-Schemas läuft durch |
-| Bilder | Echte Bilder (Inhalt passt zur Endung), unter einer Größengrenze, ohne GPS- und Kameradaten (EXIF) |
+| Bilder | Echte Bilder (Inhalt passt zur Endung), unter einer Größengrenze; Kameradaten bleiben erhalten |
 | Rechte | Enthält der Pull-Request Bilder, sind die Häkchen zu den Rechten gesetzt (siehe unten) |
 
 Die Prüfungen sind eigener, kleiner Code im Repository, ohne zusätzliche Abhängigkeiten (`scripts/pruefung/`, mit Tests). Sie kommen immer aus dem Basis-Commit: Wer sie im Pull-Request ändert, ändert nicht, wonach geprüft wird. Die Häkchen zu den Rechten verlangt die Prüfung von allen außer den Maintainern; wer im Editor ein Foto einstellt, bestätigt die Rechte an jedem Foto in einem Pflichtfeld.
