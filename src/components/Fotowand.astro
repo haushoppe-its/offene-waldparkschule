@@ -1,5 +1,5 @@
 ---
-// Ein bis drei Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js), ohne JavaScript
+// Ein bis vier Fotos an der Wand, nie beschnitten. Ein Klick öffnet die Lightbox (fotowand.js), ohne JavaScript
 // das große Foto selbst. Fotos aus dem Archiv (Designsystem, Sammlungen der Redaktion) rechnet Astro beim Bauen
 // in AVIF und WebP in mehreren Breiten um, nie größer als das Original; die Lightbox zeigt eine WebP-Fassung bis
 // 1600 px. Bilder von Instagram kommen fertig und werden so ausgeliefert, wie sie sind.
@@ -12,7 +12,7 @@ interface Props {
   fotos: ({ datei: string } | { bild: ImageMetadata | Fertig })[] & { alt: string; satz: string }[];
 }
 const { fotos } = Astro.props;
-if (fotos.length < 1 || fotos.length > 3) throw new Error('Eine Fotowand zeigt ein bis drei Fotos.');
+if (fotos.length < 1 || fotos.length > 4) throw new Error('Eine Fotowand zeigt ein bis vier Fotos.');
 
 const BREITEN = [480, 800, 1200, 1600];
 const GROSS = 1600;

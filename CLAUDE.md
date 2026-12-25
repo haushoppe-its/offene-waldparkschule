@@ -37,7 +37,7 @@ Why: Die Website ist öffentlich und offen für Beiträge; über den Inhalt darf
 
 - Zeig die Waldparktiere nie verzerrt, gespiegelt, umgefärbt oder vom Fensterrand beschnitten, immer mit `.tier`.
 - Leg jedes Foto in der besten verfügbaren Fassung ab, mit ihren Kameradaten, nie hochskaliert; Web-Fassungen erzeugt nur der Build (`docs/fotos.md`).
-- Zeig Fotos in der Fotowand, höchstens drei je Stelle, nie beschnitten.
+- Zeig Fotos in der Fotowand, höchstens vier je Stelle, nie beschnitten.
 - Zeig Lehrkräfte und andere Beschäftigte nie einzeln im Foto.
 - Von Schülerinnen und Schülern erscheinen höchstens Vornamen oder Klassen.
 

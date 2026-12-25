@@ -17,7 +17,7 @@ const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ZIEL = process.env.ZIEL ?? path.join(WURZEL, 'public/instagram');
 const API = process.env.INSTAGRAM_API ?? 'https://graph.instagram.com/v24.0';
 const SEITE = process.env.SEITE ?? SITE;
-const ANZAHL = 3; // eine Fotowand zeigt höchstens drei Fotos
+const ANZAHL = 3; // drei Fotos füllen die Fotowand neben den Highlights
 
 /** Breite und Höhe aus dem Kopf eines JPEG oder PNG, damit sich beim Laden nichts verschiebt. */
 export function bildmasse(bytes) {

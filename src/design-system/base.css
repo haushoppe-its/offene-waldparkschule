@@ -32,13 +32,19 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Silbentrennung nur, wo der Platz knapp ist: unter 600 px trennt der Browser lange deutsche Wörter
-   (lang="de" am html), je Teil mindestens fünf Zeichen. Breiter wird nie getrennt. Links und
-   Adressen werden nie getrennt; eine Mailadresse mit Trennstrich würde falsch abgeschrieben. */
-@media (width < 600px) {
-  body {
-    hyphens: auto;
-    hyphenate-limit-chars: 12 5 5;
+/* Silbentrennung: Der Browser trennt lange deutsche Wörter (lang="de" am html) auf jeder Breite, je Teil
+   mindestens fünf Zeichen; Titel nur unter 900 px, breiter ist Platz für das ganze Wort. Links und Adressen werden nie getrennt; eine Mailadresse mit Trennstrich
+   würde falsch abgeschrieben. */
+body {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+@media (width >= 900px) {
+  h1,
+  h2,
+  h3 {
+    hyphens: manual;
   }
 }
 
@@ -60,7 +66,7 @@ svg {
   height: auto;
 }
 
-/* Titel brechen nie mitten im Wort (Trennung am Telefon ausgenommen); ein schmaler Titel wird nie
+/* Titel brechen nie mitten im Wort (Silbentrennung unter 900 px ausgenommen); ein schmaler Titel wird nie
    schmaler als sein längstes Wort. */
 h1,
 h2,

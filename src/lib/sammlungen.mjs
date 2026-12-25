@@ -16,7 +16,7 @@ export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
  * - auswahl: genau eine der `optionen`; `beschriftungen` zeigt der Editor statt der gespeicherten Werte
  * - email, zahl
  * - link: Beschriftung und Ziel
- * - fotos: höchstens drei Fotos mit Beschreibung für Blinde (alt), Bildunterschrift und der Bestätigung der Rechte
+ * - fotos: höchstens vier Fotos mit Beschreibung für Blinde (alt), Bildunterschrift und der Bestätigung der Rechte
  */
 
 /** Wer ein Foto einstellt, bestätigt das an jedem Foto; der Pull-Request mit Person und Datum ist der Nachweis. */
@@ -147,7 +147,7 @@ function zodFeld(feld, image) {
         alt: z.string().trim().min(10, 'Beschreibung des Fotos: mindestens 10 Zeichen'),
         satz: z.string().trim().min(3).max(60),
         rechte: z.enum(['ja', 'schulfoto'], { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
-      }).strict()).max(3, 'Höchstens drei Fotos');
+      }).strict()).max(4, 'Höchstens vier Fotos');
       break;
     default:
       throw new Error(`Unbekannter Feldtyp: ${feld.typ}`);
@@ -176,7 +176,7 @@ function editorFeld(feld) {
       { name: 'text', label: 'Beschriftung', widget: 'string', minlength: 3, maxlength: 40 },
       { name: 'ziel', label: 'Ziel (https://…, mailto:…, tel:… oder /seite/)', widget: 'string', pattern: [LINKZIEL.source, 'Das Ziel beginnt mit /, https://, mailto: oder tel:'] },
     ] };
-    case 'fotos': return { ...basis, widget: 'list', max: 3, fields: [
+    case 'fotos': return { ...basis, widget: 'list', max: 4, fields: [
       { name: 'bild', label: 'Foto', widget: 'image' },
       { name: 'alt', label: 'Was ist zu sehen? (für Menschen, die das Foto nicht sehen)', widget: 'string', minlength: 10 },
       { name: 'satz', label: 'Bildunterschrift', widget: 'string', minlength: 3, maxlength: 60 },

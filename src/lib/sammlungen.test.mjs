@@ -49,7 +49,7 @@ test('Links nur zu Seiten, https, Mail und Telefon', () => {
   }
 });
 
-test('Fotos nur mit bestätigten Rechten, höchstens drei', () => {
+test('Fotos nur mit bestätigten Rechten, höchstens vier', () => {
   const schema = zodSchema(SAMMLUNGEN.beitraege, image);
   const basis = { titel: 'Ein Titel', datum: '2027-01-01', anriss: 'Eine Kurzfassung mit genug Zeichen.' };
   const foto = { bild: './a.webp', alt: 'Kinder auf dem Schulhof', satz: 'Pause' };
@@ -57,5 +57,6 @@ test('Fotos nur mit bestätigten Rechten, höchstens drei', () => {
   assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: 'schulfoto' }] }).success, true);
   assert.equal(schema.safeParse({ ...basis, fotos: [foto] }).success, false);
   assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: true }] }).success, false);
-  assert.equal(schema.safeParse({ ...basis, fotos: Array(4).fill({ ...foto, rechte: 'ja' }) }).success, false);
+  assert.equal(schema.safeParse({ ...basis, fotos: Array(4).fill({ ...foto, rechte: 'ja' }) }).success, true);
+  assert.equal(schema.safeParse({ ...basis, fotos: Array(5).fill({ ...foto, rechte: 'ja' }) }).success, false);
 });

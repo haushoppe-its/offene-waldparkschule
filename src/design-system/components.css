@@ -438,7 +438,7 @@ body[data-tier="igel"] {
   padding-block: var(--wps-space-4);
 }
 
-/* Ist ein Wort des Titels breiter als die halbe Bühne, bekommt der Text den Platz und das Tier wird kleiner. */
+/* Passt ein Wort des Titels auch getrennt nicht in die halbe Bühne, bekommt der Text den Platz und das Tier wird kleiner. */
 @media (width >= 600px) {
   .hero-text {
     min-width: min-content;
@@ -929,7 +929,7 @@ body[data-tier="igel"] {
 }
 
 /* ---------- Fotowand ----------
-   Ein bis drei Fotos, locker an die Wand geklebt: weißer Papierrand, leicht schief, je zwei Streifen
+   Ein bis vier Fotos, locker an die Wand geklebt: weißer Papierrand, leicht schief, je zwei Streifen
    Klebeband an den oberen Ecken, darunter ein Satz in Handschrift. Die Anordnung folgt aus der Zahl
    der Fotos; jedes Foto bleibt ganz (nie beschnitten). Unter 600 px stehen sie untereinander, im
    Wechsel etwas nach links und rechts gerückt. */
@@ -1031,6 +1031,16 @@ body[data-tier="igel"] {
   justify-self: end;
 }
 
+.foto:nth-child(4) {
+  --foto-drehung: 1.5deg;
+  --band-links: 70px;
+  --band-rechts: 58px;
+  --band-winkel-links: -35deg;
+  --band-winkel-rechts: 37deg;
+  z-index: 3;
+  grid-column: 2 / 13;
+}
+
 @media (width < 600px) {
   .foto {
     --band-mass: 0.8;
@@ -1060,20 +1070,46 @@ body[data-tier="igel"] {
   }
 
   /* Drei Fotos: ein großes links, zwei kleinere rechts, übereinander versetzt. */
-  .fotowand:has(> :nth-child(3)) > :nth-child(1) {
+  .fotowand:has(> :nth-child(3):last-child) > :nth-child(1) {
     grid-column: 1 / 8;
     grid-row: 1 / 3;
     align-self: center;
   }
 
-  .fotowand:has(> :nth-child(3)) > :nth-child(2) {
+  .fotowand:has(> :nth-child(3):last-child) > :nth-child(2) {
     grid-column: 7 / 12;
     grid-row: 1;
   }
 
-  .fotowand:has(> :nth-child(3)) > :nth-child(3) {
+  .fotowand:has(> :nth-child(3):last-child) > :nth-child(3) {
     grid-column: 8 / 13;
     grid-row: 2;
+  }
+
+  /* Vier Fotos: zwei Reihen, gegeneinander versetzt; oben ist das linke größer, unten das rechte. */
+  .fotowand:has(> :nth-child(4)) {
+    align-items: center;
+  }
+
+  .fotowand:has(> :nth-child(4)) > :nth-child(1) {
+    grid-column: 1 / 8;
+    grid-row: 1;
+  }
+
+  .fotowand:has(> :nth-child(4)) > :nth-child(2) {
+    grid-column: 8 / 13;
+    grid-row: 1;
+  }
+
+  .fotowand:has(> :nth-child(4)) > :nth-child(3) {
+    grid-column: 1 / 6;
+    grid-row: 2;
+  }
+
+  .fotowand:has(> :nth-child(4)) > :nth-child(4) {
+    grid-column: 6 / 13;
+    grid-row: 2;
+    justify-self: end;
   }
 }
 
