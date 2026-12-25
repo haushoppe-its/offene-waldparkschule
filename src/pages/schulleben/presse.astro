@@ -1,0 +1,44 @@
+---
+// Was andere über die Schule berichten: Sendungen, dann Artikel nach Jahren. Jeder Eintrag führt zum Original.
+import Seite from '../../layouts/Seite.astro';
+import Buehne from '../../components/Buehne.astro';
+import Berichte from '../../components/Berichte.astro';
+import { presse } from '../../lib/inhalte';
+import { gruppiere, jahr } from '../../lib/zeitraum.mjs';
+
+const sendungen = await presse('sendung');
+const jahre = gruppiere(await presse('artikel'), (p) => jahr(p.data.datum));
+---
+<Seite bereich="schulleben" unterseite titel="Presse und Fernsehen" beschreibung="Die Waldparkschule Heidelberg im Fernsehen, im Film, im Podcast und in der Zeitung, mit Links zu den Berichten.">
+  <Buehne tier="dachs" ton="gelb" titel="Presse und Fernsehen."
+    satz="Was andere über uns berichten: im Fernsehen, im Film, im Podcast und in der Zeitung."
+    knopf={['Im Fernsehen', '#fernsehen']} knopf2={['In der Zeitung', '#zeitung']} />
+
+  <section class="section" id="fernsehen" aria-labelledby="fernsehen-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="fernsehen-titel">Fernsehen, Film und Podcast.</h2>
+        <p class="lead">Kamera läuft: Hier sehen und hören Sie die Waldparkschule.</p>
+      </div>
+      <Berichte berichte={sendungen} mitJahr />
+    </div>
+  </section>
+
+  <section class="section" id="zeitung" aria-labelledby="zeitung-titel">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="zeitung-titel">In der Zeitung und im Netz.</h2>
+        <p class="lead">Die Links führen zu den Seiten der Redaktionen. Einige Artikel lesen Sie dort mit einem Abo.</p>
+      </div>
+      <nav class="linkreihe" aria-label="Jahre">
+        {jahre.map((j) => <a class="link-arrow" href={`#jahr-${j.name}`}>{j.name}</a>)}
+      </nav>
+      {jahre.map((j) => (
+        <Fragment>
+          <h3 class="titel-s" id={`jahr-${j.name}`}>{j.name}</h3>
+          <Berichte berichte={j.eintraege} />
+        </Fragment>
+      ))}
+    </div>
+  </section>
+</Seite>

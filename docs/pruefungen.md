@@ -10,7 +10,7 @@ Die Regeln für Beiträge laufen als Erstes und aus dem Basis-Commit, nicht aus 
 | --- | --- | --- |
 | Regeln für Beiträge | `scripts/pruefung/pr-pruefen.mjs`, Stufen in `scripts/pruefung/stufen.mjs`, Inhalte in `scripts/pruefung/regeln.mjs` | Was die Stufe des Autors erlaubt (alle, Schulteam, Maintainer): für alle nur neue Beiträge und Termine, kleine Korrekturen und reine Textkorrekturen in Seiten bis zu einer Grenze, nichts löschen, keine Kontaktangaben, Bankverbindungen oder bestehenden Links ändern; für alle Stufen keine symbolischen Links oder Submodule und keine unsichtbaren oder die Leserichtung umkehrenden Zeichen. Dazu unter `src/content/` nur Markdown und Bilder, kein HTML, keine Skript-Links, echte Bilder unter 8 MB, Häkchen zu den Rechten. Läuft auch, wenn nur die Beschreibung geändert wird |
 | Typografie | `scripts/typografie-pruefen.mjs` | Kein Geviertstrich (U+2014), kein Mittelpunkt (U+00B7) in Quelltext und Doku |
-| Tests | `npm run check`, Dateien `*.test.mjs` | Die Regeln oben, Schema und Editor deckungsgleich, Titel- und Textlängen, sicheres JSON-LD, Bereinigen von Fotos, Instagram-Hilfen |
+| Tests | `npm run check`, Dateien `*.test.mjs` | Die Regeln oben, Schema und Editor deckungsgleich, Titel- und Textlängen, sicheres JSON-LD, Bereinigen von Fotos, Instagram-Feed vom Abruf bis zur Ablage (gegen einen eigenen Server), Ordnung nach Jahr und Schuljahr |
 
 ## Beim Bauen
 

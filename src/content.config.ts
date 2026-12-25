@@ -12,6 +12,7 @@ const sammlung = (name: keyof typeof SAMMLUNGEN) =>
 export const collections = {
   beitraege: sammlung('beitraege'),
   termine: sammlung('termine'),
+  presse: sammlung('presse'),
   kollegium: sammlung('kollegium'),
   meilensteine: sammlung('meilensteine'),
   highlights: sammlung('highlights'),

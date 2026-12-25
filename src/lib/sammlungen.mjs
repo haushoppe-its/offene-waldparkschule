@@ -42,13 +42,29 @@ export const SAMMLUNGEN = {
   termine: {
     titel: 'Termine',
     einzeln: 'Termin',
-    hinweis: 'Termine für Schulleben und Startseite. Vergangene Termine verschwinden von selbst.',
+    hinweis: 'Termine für Schulleben und Startseite. Vergangene Termine wandern von selbst zu den bisherigen Terminen.',
     ordner: 'src/content/termine',
     text: false,
     felder: [
       { name: 'titel', label: 'Was', typ: 'text', pflicht: true, min: 3, max: 60 },
       { name: 'datum', label: 'Datum', typ: 'datum', pflicht: true },
       { name: 'zeit', label: 'Uhrzeit (zum Beispiel „10 bis 12 Uhr“)', typ: 'text', pflicht: false, max: 30 },
+    ],
+  },
+  presse: {
+    titel: 'Presse und Fernsehen',
+    einzeln: 'Bericht',
+    hinweis: 'Berichte anderer über die Schule, immer als Link zum Original. Nie einen Artikel einscannen oder abschreiben: Das Urheberrecht liegt bei der Redaktion.',
+    ordner: 'src/content/presse',
+    text: false,
+    felder: [
+      { name: 'titel', label: 'Überschrift des Berichts', typ: 'text', pflicht: true, min: 5, max: 120 },
+      { name: 'medium', label: 'Wo erschienen (zum Beispiel „Rhein-Neckar-Zeitung“)', typ: 'text', pflicht: true, min: 2, max: 50 },
+      { name: 'datum', label: 'Erschienen am', typ: 'datum', pflicht: true },
+      { name: 'ausgabe', label: 'Monat, wenn das Heft keinen Tag nennt (zum Beispiel „Okt.“)', typ: 'text', pflicht: false, max: 5 },
+      { name: 'art', label: 'Art', typ: 'auswahl', optionen: ['sendung', 'artikel'], beschriftungen: { sendung: 'Fernsehen, Film oder Podcast', artikel: 'Zeitung oder Internet' }, pflicht: true },
+      { name: 'satz', label: 'Worum es geht, ein Satz in eigenen Worten', typ: 'mehrzeilig', pflicht: true, min: 20, max: 200 },
+      { name: 'link', label: 'Adresse des Originals', typ: 'text', pflicht: true, muster: [String.raw`^https://[^\s]+$`, 'Die Adresse beginnt mit https://'] },
     ],
   },
   kollegium: {

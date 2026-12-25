@@ -22,7 +22,7 @@ Why: Die Website ist öffentlich und offen für Beiträge; über den Inhalt darf
 
 - Teil die Website in fünf Bereiche, jeder mit seinem Waldparktier (`src/lib/seiten.ts`).
 - Setz höchstens fünf Sektionen auf eine Seite und höchstens fünf Einträge in jede Liste, Spaltenreihe, Navigation oder Fragengruppe; teil weiter auf, statt einen sechsten anzuhängen.
-- Ausnahme sind Verzeichnisse von Personen (Kollegium): Sie zeigen alle, im Register nach Anfangsbuchstaben.
+- Ausnahme sind Verzeichnisse: Das Kollegium zeigt alle, im Register nach Anfangsbuchstaben; Beiträge, bisherige Termine und Presse zeigen alle, nach Jahren geordnet und mit Sprungmarken.
 - Bau genau eine Navigation, in einer Zeile, ohne Untermenüs.
 
 ## RULE: Gestalte nur mit dem Designsystem
@@ -60,6 +60,7 @@ Why: Ein Fremd-Request überträgt IP und User-Agent an Dritte; auf einer Schuls
 - Echte Umlaute, keine Geviertstriche (U+2014), kein Mittelpunkt (U+00B7) als Trenner; `npm run check` prüft das.
 - Sieze Erwachsene; was Kinder lesen, im du.
 - Übernimm Fakten von waldparkschule.de unverändert; erfinde keine Fakten, Daten oder Namen.
+- Verlinke Presseberichte immer im Original und fass sie in eigenen Worten zusammen; stell nie einen Scan oder den Text eines Artikels ein. Verlinke keine Seiten von Parteien, Fraktionen oder Wählergruppen.
 - Formuliere aktiv, freundlich und zugewandt, ohne Amtsdeutsch und ohne Unterton, als wäre Schule eine Last: „der Ganztag endet um 16 Uhr“, nie „um 16 Uhr ist Schluss“; „wer unseren Unterricht erleben möchte“, nie „wie bei uns wirklich gearbeitet wird“.
 - Kennzeichne Fehlendes: ein Hinweis mit „Entwurf:“, ein Eintrag mit „Platzhalter:“.
 - Beschreibe in Code, Kommentaren und Doku nur den Ist-Zustand.

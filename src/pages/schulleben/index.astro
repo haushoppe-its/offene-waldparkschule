@@ -6,11 +6,12 @@ import Marker from '../../components/Marker.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
 import Instagram from '../../components/Instagram.astro';
-import { datumIso, meilensteine, termine } from '../../lib/inhalte';
+import { bisherigeTermine, datumIso, meilensteine, termine } from '../../lib/inhalte';
 import { SCHULE, adresse } from '../../lib/schule';
 import { adresseLd, schuleRef } from '../../lib/seo';
 
 const stufen = await meilensteine();
+const hatVergangene = (await bisherigeTermine()).length > 0;
 const site = adresse(Astro.site);
 // Termine als Veranstaltungen, damit Suchmaschinen sie anzeigen können.
 const veranstaltungen = (await termine(5)).map((t) => ({
@@ -35,6 +36,7 @@ const veranstaltungen = (await termine(5)).map((t) => ({
       <div class="haupt">
         <div class="head"><h2 id="aktuelles-titel">Aktuelles.</h2></div>
         <Beitraege anzahl={5} />
+        <p class="linkreihe"><a class="link-arrow" href="/schulleben/beitraege/">Alle Beiträge</a><a class="link-arrow" href="/schulleben/presse/">Presse und Fernsehen</a></p>
         <Fotowand fotos={[
           { datei: 'talentwettbewerb', alt: 'Viele Kinder sitzen auf Matten und Stufen in der Aula und schauen nach vorn', satz: 'Gespannt beim Talentwettbewerb' },
           { datei: 'fasching', alt: 'Verkleidete Kinder als Ritter, Hexe und mit Masken reißen die Arme hoch', satz: 'Helau beim Schulfasching' },
@@ -44,6 +46,7 @@ const veranstaltungen = (await termine(5)).map((t) => ({
       <aside class="neben" id="termine" aria-labelledby="termine-titel">
         <h2 class="titel-s" id="termine-titel">Termine.</h2>
         <Termine anzahl={5} />
+        {hatVergangene && <p class="linkreihe"><a class="link-arrow" href="/schulleben/beitraege/#bisherige-termine">Bisherige Termine</a></p>}
       </aside>
     </div>
   </section>

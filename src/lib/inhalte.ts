@@ -21,12 +21,30 @@ export async function beitraege(anzahl?: number) {
 
 export const beitragPfad = (b: Beitrag) => `/schulleben/${b.id}/`;
 
+function heute() {
+  const d = new Date();
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
+}
+
+/** Termine vor heute, die jüngsten zuerst. */
+export async function bisherigeTermine() {
+  return (await getCollection('termine'))
+    .filter((t) => t.data.datum < heute())
+    .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime() || a.id.localeCompare(b.id));
+}
+
+/** Berichte über die Schule, die neuesten zuerst: Sendungen (Fernsehen, Film, Podcast) oder Artikel. */
+export async function presse(art: CollectionEntry<'presse'>['data']['art']) {
+  return (await getCollection('presse'))
+    .filter((p) => p.data.art === art)
+    .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime() || a.id.localeCompare(b.id));
+}
+
 /** Termine ab heute, die nächsten zuerst. Der nächtliche Build hält die Liste aktuell. */
 export async function termine(anzahl?: number) {
-  const heute = new Date();
-  heute.setUTCHours(0, 0, 0, 0);
   const kommende = (await getCollection('termine'))
-    .filter((t) => t.data.datum >= heute)
+    .filter((t) => t.data.datum >= heute())
     .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime() || a.id.localeCompare(b.id));
   return anzahl ? kommende.slice(0, anzahl) : kommende;
 }

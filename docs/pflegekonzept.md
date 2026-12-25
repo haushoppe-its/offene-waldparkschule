@@ -29,7 +29,7 @@ Die Website hat keinen Administrationsbereich. Alles liegt öffentlich in einem 
 
 | Stufe | Was | Wer | Wie |
 | --- | --- | --- | --- |
-| 1, Redaktion | News, Termine, Kollegium, Meilensteine, bei Bedarf weitere Sammlungen | Lehrkräfte, Redaktion, ältere Schülerinnen und Schüler | im Editor (Sveltia CMS), ohne Vorkenntnisse; alternativ direkt auf GitHub oder mit einem KI-Assistenten |
+| 1, Redaktion | News, Termine, Presseberichte, Kollegium, Meilensteine, bei Bedarf weitere Sammlungen | Lehrkräfte, Redaktion, ältere Schülerinnen und Schüler | im Editor (Sveltia CMS), ohne Vorkenntnisse; alternativ direkt auf GitHub oder mit einem KI-Assistenten |
 | 2, Entwicklung | Seiten, Bausteine, Layout, Navigation, Funktionen, Konfiguration | Maintainer, also Programmierer oder ein KI-Assistent unter ihrer Aufsicht | über Git mit Code-Review |
 
 Einfaches soll keine Kenntnisse in Git oder KI verlangen und kaum falsch zu bedienen sein. Komplexes verlangt Erfahrung und bleibt bei den Maintainern.

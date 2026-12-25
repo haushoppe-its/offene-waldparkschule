@@ -1,0 +1,21 @@
+---
+// Berichte anderer über die Schule: links Tag, Monat der Ausgabe oder Jahr, rechts Überschrift als Link zum Original, Medium und ein Satz.
+import { datumIso, datumKurz } from '../lib/inhalte';
+import type { CollectionEntry } from 'astro:content';
+import { jahr } from '../lib/zeitraum.mjs';
+
+interface Props {
+  berichte: CollectionEntry<'presse'>[];
+  /** Links das Jahr statt des Tages, für eine Liste über mehrere Jahre. */
+  mitJahr?: boolean;
+}
+const { berichte, mitJahr = false } = Astro.props;
+---
+<ul class="termine">
+  {berichte.map(({ data: { titel, medium, datum, ausgabe, satz, link } }) => (
+    <li>
+      <time class="datum" datetime={datumIso(datum)}>{mitJahr ? jahr(datum) : (ausgabe ?? datumKurz(datum))}</time>
+      <span class="text"><a href={link}>{titel}</a><br>{medium}: {satz}</span>
+    </li>
+  ))}
+</ul>

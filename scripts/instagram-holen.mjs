@@ -8,12 +8,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bildformat, metadaten } from './pruefung/regeln.mjs';
+import { bereinige } from './foto-bereinigen.mjs';
+import { bildformat } from './pruefung/regeln.mjs';
 import { SITE } from '../site.mjs';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ZIEL = path.join(WURZEL, 'public/instagram');
-const API = 'https://graph.instagram.com/v24.0';
+// ZIEL und INSTAGRAM_API lassen sich setzen, damit der Test den ganzen Weg gegen einen eigenen Server geht.
+const ZIEL = process.env.ZIEL ?? path.join(WURZEL, 'public/instagram');
+const API = process.env.INSTAGRAM_API ?? 'https://graph.instagram.com/v24.0';
 const SEITE = process.env.SEITE ?? SITE;
 const ANZAHL = 3; // eine Fotowand zeigt höchstens drei Fotos
 
@@ -52,11 +54,11 @@ async function holeBild(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-/** Speichert ein Vorschaubild, wenn es ein echtes Bild ohne Kameradaten ist; gibt seine Maße zurück. */
+/** Speichert ein Vorschaubild ohne Kameradaten, wenn es ein echtes JPEG ist; gibt seine Maße zurück. */
 function speichere(shortcode, bytes) {
-  const masse = bildmasse(bytes);
-  if (!masse || metadaten(bytes, bildformat(bytes)).length) return null;
-  fs.writeFileSync(path.join(ZIEL, `${shortcode}.jpg`), bytes);
+  const masse = bildformat(bytes) === 'jpeg' && bildmasse(bytes);
+  if (!masse) throw new Error('kein lesbares JPEG');
+  fs.writeFileSync(path.join(ZIEL, `${shortcode}.jpg`), bereinige(bytes));
   return masse;
 }
 
@@ -75,7 +77,6 @@ async function vonInstagram(token) {
     if (!bild || !/^[A-Za-z0-9_-]+$/.test(m.shortcode ?? '')) continue;
     try {
       const masse = speichere(m.shortcode, await holeBild(bild));
-      if (!masse) continue;
       const satz = unterschrift(m.caption) || 'Auf Instagram';
       beitraege.push({ shortcode: m.shortcode, url: m.permalink, datum: m.timestamp, satz, alt: glaette(m.alt_text?.trim()) || `Beitrag auf Instagram: ${satz}`, ...masse });
     } catch (e) {

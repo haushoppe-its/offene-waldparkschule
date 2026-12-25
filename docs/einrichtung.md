@@ -19,6 +19,25 @@ Was einmal eingerichtet wird, damit Website, Vorschau, Editor und Instagram lauf
 
 ## Instagram
 
+Die Website zeigt die drei neuesten Beiträge und Reels im Schulleben. Sie holt sie beim nächtlichen Bauen; ohne Token fehlt der Bereich einfach.
+
+**Einmal einrichten** (etwa eine halbe Stunde, am Rechner, mit Zugriff auf das Instagram-Konto der Schule):
+
+1. In der Instagram-App das Konto der Schule auf ein professionelles Konto umstellen: Einstellungen, „Kontotyp und Tools“. Eine Facebook-Seite braucht es nicht.
+2. Auf https://developers.facebook.com mit dem Konto der Person anmelden, die das künftig betreut, und eine neue App anlegen, Anwendungsfall „Messaging und Content auf Instagram verwalten“. Die Schule bekommt ihre eigene App; nie die App oder den Token eines anderen Projekts mitbenutzen.
+3. In der App unter „App-Rollen“ das Konto der Schule als Instagram-Tester eintragen. Die Einladung danach auf instagram.com annehmen: Einstellungen, „Apps und Websites“, „Tester-Einladungen“.
+4. Im Anwendungsfall den Bereich „API-Einrichtung mit Instagram-Login“ öffnen und nur die Berechtigung `instagram_business_basic` hinzufügen. Sie erlaubt Lesen, sonst nichts. Eine App-Prüfung durch Meta ist für das eigene Konto nicht nötig.
+5. Unter „Zugriffstokens generieren“ das Konto der Schule verbinden und den Token erzeugen. Er gilt 60 Tage.
+6. Den Token direkt bei GitHub eintragen, nie per Mail oder Chat verschicken: Settings, „Secrets and variables“, „Actions“, „New repository secret“, Name `INSTAGRAM_TOKEN`.
+7. Für die Verlängerung ein zweites Secret `GH_SECRETS_TOKEN` anlegen (unten beschrieben).
+8. Unter „Actions“ den Workflow „Deploy“ von Hand starten. Danach steht der Bereich „Auf Instagram“ im Schulleben.
+
+**Danach läuft es von selbst:** Der nächtliche Lauf verlängert den Token und speichert ihn. Fällt das länger als 60 Tage aus oder ändert sich das Passwort des Kontos, die Schritte 5 und 6 wiederholen. Bis dahin zeigt die Website den zuletzt veröffentlichten Stand.
+
+**Für die Schule:** Was auf Instagram als Beitrag oder Reel erscheint, steht in der nächsten Nacht auch auf der Website, die ersten Wörter des Textes als Bildunterschrift. Die Einwilligungen für Fotos müssen darum auch die Website umfassen.
+
+**Die beiden Secrets:**
+
 - `INSTAGRAM_TOKEN`: Token der Instagram-API mit Instagram-Login für das Konto der Schule.
 - `GH_SECRETS_TOKEN`: fine-grained Token nur für dieses Repository mit „Secrets: Read and write“, damit der nächtliche Lauf den verlängerten Instagram-Token zurückschreiben kann. Der eingebaute Token der Workflows kann keine Secrets schreiben; für alles andere auf GitHub (Kommentare, Labels, Vorschau-Link) reicht er.
 

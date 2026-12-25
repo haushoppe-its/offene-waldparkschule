@@ -1,23 +1,47 @@
 ---
+// Archiv: alle Beiträge nach Jahren, dazu die nächsten und die bisherigen Termine.
 import Seite from '../../layouts/Seite.astro';
 import Buehne from '../../components/Buehne.astro';
 import Beitraege from '../../components/Beitraege.astro';
 import Termine from '../../components/Termine.astro';
----
-<Seite bereich="schulleben" unterseite titel="Alle Beiträge" beschreibung="Alle Neuigkeiten und Berichte aus dem Schulleben der Waldparkschule Heidelberg, die neuesten zuerst.">
-  <Buehne tier="dachs" ton="gelb" titel="Alle Beiträge."
-    satz="Neuigkeiten und Berichte aus dem Schulleben, die neuesten zuerst."
-    knopf={['Zum Schulleben', '/schulleben/']} />
+import { beitraege, bisherigeTermine, datumIso, datumKurz } from '../../lib/inhalte';
+import { gruppiere, jahr, schuljahr } from '../../lib/zeitraum.mjs';
 
-  <section class="section" id="beitraege" aria-labelledby="beitraege-titel">
+const jahre = gruppiere(await beitraege(), (b) => jahr(b.data.datum));
+const vergangen = gruppiere(await bisherigeTermine(), (t) => schuljahr(t.data.datum));
+---
+<Seite bereich="schulleben" unterseite titel="Alle Beiträge" beschreibung="Alle Neuigkeiten und Berichte aus dem Schulleben der Waldparkschule Heidelberg, nach Jahren geordnet.">
+  <Buehne tier="dachs" ton="gelb" titel="Alle Beiträge."
+    satz="Neuigkeiten und Berichte aus dem Schulleben, nach Jahren geordnet."
+    knopf={['Zum Schulleben', '/schulleben/']} knopf2={['Presse und Fernsehen', '/schulleben/presse/']} />
+
+  <section class="section" id="beitraege" aria-label="Beiträge nach Jahren">
     <div class="wrap haupt-neben">
       <div class="haupt">
-        <div class="head"><h2 id="beitraege-titel">Aus dem Schulleben.</h2></div>
-        <Beitraege />
+        <nav class="linkreihe" aria-label="Jahre">
+          {jahre.map((j) => <a class="link-arrow" href={`#jahr-${j.name}`}>{j.name}</a>)}
+        </nav>
+        {jahre.map((j) => (
+          <Fragment>
+            <h2 class="titel-s" id={`jahr-${j.name}`}>{j.name}.</h2>
+            <Beitraege jahr={j.name} />
+          </Fragment>
+        ))}
       </div>
       <aside class="neben" aria-labelledby="termine-titel">
         <h2 class="titel-s" id="termine-titel">Termine.</h2>
         <Termine anzahl={5} />
+        {vergangen.length > 0 && <h2 class="titel-s" id="bisherige-termine">Bisherige Termine.</h2>}
+        {vergangen.map((s) => (
+          <Fragment>
+            <h3>Schuljahr {s.name}</h3>
+            <ul class="termine">
+              {s.eintraege.map((t) => (
+                <li><time class="datum" datetime={datumIso(t.data.datum)}>{datumKurz(t.data.datum)}</time><span class="text">{t.data.titel}</span></li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
       </aside>
     </div>
   </section>

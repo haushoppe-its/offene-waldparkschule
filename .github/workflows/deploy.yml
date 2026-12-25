@@ -1,7 +1,7 @@
 name: Deploy
 
 # Baut die Website und lädt sie auf Cloudflare Pages: nach jeder grünen CI auf main (nie an der CI vorbei) und jede
-# Nacht, damit vergangene Termine verschwinden und neue Instagram-Beiträge erscheinen. Ohne Token
+# Nacht, damit vergangene Termine zu den bisherigen wandern und neue Instagram-Beiträge erscheinen. Ohne Token
 # (CLOUDFLARE_API_TOKEN, nur Cloudflare Pages Edit) wird nur gebaut. Der Token steht nur im Schritt, der hochlädt,
 # nicht beim Bauen.
 #

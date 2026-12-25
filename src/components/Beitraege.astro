@@ -1,15 +1,19 @@
 ---
-// Die neuesten Beiträge (oder alle) als Liste: Schildchen (Termin oder Stichwort), Titel, Kurzfassung und ein Link.
+// Die neuesten Beiträge (oder alle) als Liste: Schildchen (Termin oder Stichwort), Titel, Kurzfassung und ein Link:
+// zum Beitrag, wenn er einen Text hat, sonst zum weiterführenden Ziel.
 import { beitraege, beitragPfad, datumIso, datumLang } from '../lib/inhalte';
+import { jahr } from '../lib/zeitraum.mjs';
 
 interface Props {
   /** Wie viele, höchstens fünf; ohne Angabe alle (Übersicht aller Beiträge). */
   anzahl?: number;
+  /** Nur Beiträge aus diesem Jahr (Archiv). */
+  jahr?: string;
   /** Beitrag, der nicht in der Liste stehen soll (auf seiner eigenen Seite). */
   ohne?: string;
 }
-const { anzahl, ohne } = Astro.props;
-const liste = (await beitraege()).filter((b) => b.id !== ohne).slice(0, anzahl === undefined ? undefined : Math.min(anzahl, 5));
+const { anzahl, ohne, jahr: nurJahr } = Astro.props;
+const liste = (await beitraege()).filter((b) => b.id !== ohne && (!nurJahr || String(jahr(b.data.datum)) === nurJahr)).slice(0, anzahl === undefined ? undefined : Math.min(anzahl, 5));
 ---
 <ol class="beitraege">
   {liste.map((b) => {
@@ -20,7 +24,7 @@ const liste = (await beitraege()).filter((b) => b.id !== ohne).slice(0, anzahl =
           : schild && <span class={`chip ton-${ton ?? 'gruen'}`}>{schild}</span>}
         <h3><a href={beitragPfad(b)}>{titel}</a></h3>
         <p class="text">{anriss}</p>
-        {link ? <a class="link-arrow" href={link.ziel}>{link.text}</a> : <a class="link-arrow" href={beitragPfad(b)}>Weiterlesen</a>}
+        {link && !b.body?.trim() ? <a class="link-arrow" href={link.ziel}>{link.text}</a> : <a class="link-arrow" href={beitragPfad(b)}>Weiterlesen</a>}
       </li>
     );
   })}

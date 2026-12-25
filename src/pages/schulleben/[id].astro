@@ -14,7 +14,11 @@ import { schuleRef } from '../../lib/seo';
 import { vorschaubildFuer } from '../../lib/vorschaubild.mjs';
 
 export async function getStaticPaths() {
-  return (await beitraege()).map((b) => ({ params: { id: b.id }, props: { b } }));
+  const alle = await beitraege();
+  // Ein Beitrag mit dem Namen einer festen Seite wäre unter seiner Adresse nie zu sehen.
+  const belegt = alle.find((b) => ['beitraege', 'presse'].includes(b.id));
+  if (belegt) throw new Error(`Beitrag ${belegt.id}.md: Diese Adresse gehört einer festen Seite. Bitte die Datei umbenennen.`);
+  return alle.map((b) => ({ params: { id: b.id }, props: { b } }));
 }
 
 const { b } = Astro.props as { b: Beitrag };
@@ -50,6 +54,7 @@ const artikel = {
   {(hatText || fotos.length > 0) && (
     <section class="section" aria-label={titel}>
       <div class="wrap">
+        <p><time class="chip" datetime={datumIso(b.data.datum)}>{datumLang(b.data.datum)}</time></p>
         {hatText && <div class="flow" set:html={text} />}
         {fotos.length > 0 && <Fotowand fotos={fotos} />}
       </div>

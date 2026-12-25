@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-// Die festen Seiten und alle Beitragsseiten aus der Sitemap des Builds: Jeder Beitrag hat seine eigene Bühne, und
+// Die festen Seiten und alle Seiten unter /schulleben/ aus der Sitemap des Builds: Jeder Beitrag hat seine eigene Bühne, und
 // erst ein langer Titel oder eine lange Kurzfassung der Redaktion zeigt, ob das Tier Platz behält.
 const FEST = ['/', '/schule/', '/neu/', '/schulleben/', '/eltern/', '/kollegium/', '/impressum/', '/datenschutz/', '/404.html'];
 const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
