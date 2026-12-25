@@ -13,8 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
       <title>${esc(b.data.titel)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${b.data.datum.toUTCString()}</pubDate>
-      <description>${esc(b.data.anriss)}</description>
+${b.data.zeitraum ? '' : `      <pubDate>${b.data.datum.toUTCString()}</pubDate>\n`}      <description>${esc(b.data.anriss)}</description>
     </item>`;
   });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

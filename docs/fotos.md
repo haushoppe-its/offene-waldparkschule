@@ -29,6 +29,8 @@ Die Fotos dieser Website sind ein Archiv der Schule. Jedes Foto liegt im Reposit
 ## Rechte und Löschen
 
 - Wer ein Foto einreicht, bestätigt die Rechte daran (Pflichtfeld im Editor, Häkchen im Pull-Request); siehe [Pflegekonzept](pflegekonzept.md).
+- Fotos, die die Schule schon auf www.waldparkschule.de veröffentlicht hat, tragen im Beitrag `rechte: "schulfoto"`. Sie stehen nicht unter CC BY 4.0.
+- Namen von Kindern im Bild, etwa auf Plakaten oder Namenskärtchen, werden vor dem Einstellen unkenntlich gemacht. Ein solches Foto kommt ohne Kameradaten ins Repository, denn darin steckt oft ein kleines Vorschaubild ohne die Änderung.
 - Wird eine Einwilligung zurückgezogen, verschwindet das Foto aus der ganzen Historie: [Foto löschen](loeschen.md).
 - Fotos der Schule und Werke Dritter stehen nicht unter der offenen Lizenz der Website (`README.md`).
 

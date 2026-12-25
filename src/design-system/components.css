@@ -438,6 +438,13 @@ body[data-tier="igel"] {
   padding-block: var(--wps-space-4);
 }
 
+/* Ist ein Wort des Titels breiter als die halbe Bühne, bekommt der Text den Platz und das Tier wird kleiner. */
+@media (width >= 600px) {
+  .hero-text {
+    min-width: min-content;
+  }
+}
+
 .hero h1 {
   max-width: 9ch;
   min-width: min-content;

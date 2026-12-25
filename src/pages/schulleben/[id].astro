@@ -22,7 +22,7 @@ export async function getStaticPaths() {
 }
 
 const { b } = Astro.props as { b: Beitrag };
-const { titel, anriss, termin, link, fotos = [] } = b.data;
+const { titel, anriss, termin, zeitraum, link, fotos = [] } = b.data;
 // Der Text des Beitrags, gesäubert: nur die Tags des Editors und sichere Links (src/lib/html-sicher.mjs).
 const text = saeubereHtml(b.rendered?.html ?? '');
 const hatText = Boolean(text.trim());
@@ -38,7 +38,8 @@ const artikel = {
   '@type': 'NewsArticle',
   headline: titel,
   description: anriss,
-  datePublished: datumIso(b.data.datum),
+  // Steht der Tag nicht fest, nennt auch der Kopf für Suchmaschinen keinen.
+  ...(!zeitraum && { datePublished: datumIso(b.data.datum) }),
   inLanguage: 'de',
   url: new URL(Astro.url.pathname, site).href,
   image: new URL(vorschau?.src ?? vorschaubildFuer(Astro.url.pathname), site).href,
@@ -54,7 +55,7 @@ const artikel = {
   {(hatText || fotos.length > 0) && (
     <section class="section" aria-label={titel}>
       <div class="wrap">
-        <p><time class="chip" datetime={datumIso(b.data.datum)}>{datumLang(b.data.datum)}</time></p>
+        <p>{zeitraum ? <span class="chip">{zeitraum}</span> : <time class="chip" datetime={datumIso(b.data.datum)}>{datumLang(b.data.datum)}</time>}</p>
         {hatText && <div class="flow" set:html={text} />}
         {fotos.length > 0 && <Fotowand fotos={fotos} />}
       </div>

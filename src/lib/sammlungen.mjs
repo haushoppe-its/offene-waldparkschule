@@ -21,6 +21,10 @@ export const TOENE = ['gruen', 'tuerkis', 'gelb', 'orange'];
 
 /** Wer ein Foto einstellt, bestätigt das an jedem Foto; der Pull-Request mit Person und Datum ist der Nachweis. */
 export const RECHTE_FOTO = 'Ich darf das Foto unter CC BY 4.0 veröffentlichen, und alle erkennbaren Personen sind einverstanden (bei Schülerinnen und Schülern über die Einwilligung der Schule).';
+
+/** Fotos, die die Schule schon auf ihrer Website www.waldparkschule.de veröffentlicht hat; sie stehen nicht unter CC BY 4.0. */
+export const RECHTE_SCHULFOTO = 'Foto der Schule von www.waldparkschule.de, nicht unter CC BY 4.0';
+
 export const SAMMLUNGEN = {
   beitraege: {
     titel: 'Beiträge',
@@ -31,6 +35,7 @@ export const SAMMLUNGEN = {
     felder: [
       { name: 'titel', label: 'Titel', typ: 'text', pflicht: true, min: 5, max: 80 },
       { name: 'datum', label: 'Veröffentlicht am', typ: 'datum', pflicht: true },
+      { name: 'zeitraum', label: 'Zeitraum, falls der Tag nicht feststeht (zum Beispiel „Mai 2016“, erscheint statt des Datums)', typ: 'text', pflicht: false, min: 4, max: 30 },
       { name: 'anriss', label: 'Kurzfassung (ein bis zwei Sätze für die Übersicht)', typ: 'mehrzeilig', pflicht: true, min: 20, max: 300 },
       { name: 'termin', label: 'Termin (falls der Beitrag einen ankündigt)', typ: 'datum', pflicht: false },
       { name: 'schild', label: 'Schildchen (zum Beispiel „Im Fernsehen“)', typ: 'text', pflicht: false, max: 24 },
@@ -141,7 +146,7 @@ function zodFeld(feld, image) {
         bild: image(),
         alt: z.string().trim().min(10, 'Beschreibung des Fotos: mindestens 10 Zeichen'),
         satz: z.string().trim().min(3).max(60),
-        rechte: z.literal('ja', { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
+        rechte: z.enum(['ja', 'schulfoto'], { message: `Bitte bestätigen: ${RECHTE_FOTO}` }),
       }).strict()).max(3, 'Höchstens drei Fotos');
       break;
     default:
@@ -175,9 +180,9 @@ function editorFeld(feld) {
       { name: 'bild', label: 'Foto', widget: 'image' },
       { name: 'alt', label: 'Was ist zu sehen? (für Menschen, die das Foto nicht sehen)', widget: 'string', minlength: 10 },
       { name: 'satz', label: 'Bildunterschrift', widget: 'string', minlength: 3, maxlength: 60 },
-      // Auswahl mit genau einer Möglichkeit und Pflicht: Der Editor speichert erst, wenn bestätigt ist (ein Häkchen
-      // ließe sich leer speichern).
-      { name: 'rechte', label: RECHTE_FOTO, widget: 'select', required: true, options: [{ label: 'Ja, bestätigt', value: 'ja' }] },
+      // Auswahl und Pflicht: Der Editor speichert erst, wenn die Rechte angegeben sind (ein Häkchen ließe sich leer
+      // speichern).
+      { name: 'rechte', label: RECHTE_FOTO, widget: 'select', required: true, options: [{ label: 'Ja, bestätigt', value: 'ja' }, { label: RECHTE_SCHULFOTO, value: 'schulfoto' }] },
     ] };
     default: throw new Error(`Unbekannter Feldtyp: ${feld.typ}`);
   }

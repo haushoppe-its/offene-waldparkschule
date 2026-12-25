@@ -54,6 +54,8 @@ test('Fotos nur mit bestätigten Rechten, höchstens drei', () => {
   const basis = { titel: 'Ein Titel', datum: '2027-01-01', anriss: 'Eine Kurzfassung mit genug Zeichen.' };
   const foto = { bild: './a.webp', alt: 'Kinder auf dem Schulhof', satz: 'Pause' };
   assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: 'ja' }] }).success, true);
+  assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: 'schulfoto' }] }).success, true);
+  assert.equal(schema.safeParse({ ...basis, fotos: [foto] }).success, false);
   assert.equal(schema.safeParse({ ...basis, fotos: [{ ...foto, rechte: true }] }).success, false);
   assert.equal(schema.safeParse({ ...basis, fotos: Array(4).fill({ ...foto, rechte: 'ja' }) }).success, false);
 });

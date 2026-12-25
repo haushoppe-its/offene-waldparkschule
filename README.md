@@ -77,7 +77,7 @@ Die Regeln für Menschen und KI-Assistenten stehen in [`CLAUDE.md`](CLAUDE.md), 
 - **Fotos in Beiträgen** (`src/content/`): CC BY 4.0, eingeräumt von der Person, die sie gemacht hat (Häkchen im Pull-Request oder Pflichtfeld im Editor). Die Rechte abgebildeter Personen bleiben davon unberührt.
 - **Ausgenommen** sind bestehende Inhalte der Schule und Werke Dritter. Sie stehen unter den Bedingungen ihrer Urheber:
   - die Zeichnungen der Waldparktiere von Mehrdad Zaeri (`src/design-system/tiere/`), auch im Vorschaubild beim Teilen und in den Favicons (`public/og/`, `public/favicon.ico`, `public/apple-touch-icon.png`),
-  - die Fotos der Schule (`src/design-system/fotos/`) und ihre Formulare (`public/dokumente/`),
+  - die Fotos der Schule (`src/design-system/fotos/`, dazu jedes Foto in `src/content/`, bei dem im Beitrag `rechte: "schulfoto"` steht) und ihre Formulare (`public/dokumente/`),
   - die Logos von IServ und Untis (`src/design-system/logos/`),
   - der Vogelgesang auf der Seite „Neu bei uns“, eine Aufnahme von duck37fm (Freesound), gemeinfrei unter CC0 1.0 (`public/audio/LIZENZ.txt`),
   - die Schriften Inter und Patrick Hand (SIL Open Font License, `src/design-system/fonts/LIZENZEN.txt`),

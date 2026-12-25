@@ -22,7 +22,7 @@ Die Website hat keinen Administrationsbereich. Alles liegt öffentlich in einem 
 - Code: MIT.
 - Inhalte, die im Projekt neu entstehen (Texte, Grafiken, Gestaltung): CC0 1.0 Universell. Soweit ein Verzicht gesetzlich nicht möglich ist, gilt ein unentgeltliches, unwiderrufliches und inhaltlich, zeitlich und räumlich unbeschränktes Nutzungsrecht für jedermann.
 - Bestehende Inhalte der Schule bleiben davon unberührt.
-- Fotos: CC BY 4.0, eingeräumt von der Person, die sie gemacht hat (siehe „Bilder und Rechte“). Die Rechte abgebildeter Personen bleiben davon unberührt.
+- Fotos: CC BY 4.0, eingeräumt von der Person, die sie gemacht hat (siehe „Bilder und Rechte“). Die Rechte abgebildeter Personen bleiben davon unberührt. Ausgenommen sind Fotos von www.waldparkschule.de, im Beitrag mit `rechte: "schulfoto"` gekennzeichnet.
 - Die Zeichnungen der Waldparktiere und andere Werke Dritter stehen unter den Bedingungen ihrer Urheber, nicht unter einer offenen Lizenz; das Repository nennt sie ausdrücklich als Ausnahme.
 
 ## Zwei Stufen der Pflege
